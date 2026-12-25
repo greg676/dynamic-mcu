@@ -14,7 +14,7 @@ Vitis is not used.
 | 0 | Minimal VexRiscv, UART, BRAM only, fast heartbeat LED, CSR LEDs, csr.csv | verified on Pt V2 hardware (SRAM load): litex> BIOS, BRAM memtest OK |
 | 1 | LiteDRAM DDR3 + memory test | verified on Pt V2 hardware (SRAM load): 256 MiB DDR3 @ 800 MT/s, symmetric read leveling `20+-06`, 1 MiB & 16 MiB memtests OK, 37.0 MiB/s W / 48.7 MiB/s R |
 | 2 | LiteDRAM copy DMA + external CMSIS-DAP JTAG + mirrored probe UART | verified on Pt V2 hardware (`stage2_dma_jtag.py` v7): 16 MiB `LiteDRAMCopyDMA` copy verified with fresh pre-fill & matching CRC32 `176f681e`, bidirectional CMSIS-DAP probe UART `/dev/ttyACM0`, CMSIS-DAP JTAG TAP `0x10001fff` @ 1 MHz + live JTAG-to-Wishbone read of `leds_out` |
-| 3 | Reusable board-agnostic MCU core with optional MicroBlaze-style AXI interfaces (`S_AXI_DDR`, `M_AXI_DP`, `S_AXIS`/`M_AXIS`) + packaged Vivado 2025.2 IP catalog block & configuration wizard | next |
+| 3 | Reusable board-agnostic MCU core with optional MicroBlaze-style AXI interfaces (`S_AXI_DDR`, `M_AXI_DP`, `S_AXIS`/`M_AXIS`) + packaged Vivado 2025.2 IP catalog block & configuration wizard | verified on Pt V2 hardware (SRAM load): packaged `greg676:user:dynamic_mcu:1.0`, `STAGE_ID` `1000`, internal 16 MiB copy DMA 471.79 MiB/s, external AMD `axi_dma_0` 1 MiB loopback, `axi_gpio_0`, both UARTs, CMSIS-DAP JTAG |
 
 Board tests are SRAM-load only. Nothing in this repo programs flash.
 
@@ -147,3 +147,38 @@ CSR addresses (v7):
 Vivado 2025.2 post-route (v7): WNS +0.225 ns, WHS +0.066 ns, 0 DRC errors, 5,895 LUTs, 4,412 registers, 32 BRAM tiles, 4 DSPs.
 
 Hardware (SRAM load only): 16 MiB `LiteDRAMCopyDMA` copy verified after a fresh destination pre-fill, matching CRC32 `176f681e`. Bidirectional probe UART on `/dev/ttyACM0`. CMSIS-DAP JTAG found TAP `0x10001fff` at 1 MHz and completed a live JTAG-to-Wishbone read of `leds_out`.
+
+## Stage 3: packaged Vivado IP and Pt V2 IP Integrator wrapper
+
+Stage 3 packages the board-agnostic MCU core as Vivado IP and instantiates it in a Pt V2 IP Integrator wrapper. Stage 0, Stage 1, and Stage 2 stay unchanged as fallbacks. Board pins stay in the wrapper and its XDC, not in the IP.
+
+Packaged IP: `ip_repo/dynamic_mcu_1.0` (`greg676:user:dynamic_mcu:1.0`). The configuration wizard (`xgui/dynamic_mcu_v1_0.tcl`) has 5 pages: Clock / Reset, CPU and Debug JTAG, Memory / DDR3, AXI and DMA Interfaces, and Peripherals. `ipx::check_integrity` reported 0 errors.
+
+MicroBlaze-style optional bus interfaces:
+
+- `S_AXI_DDR`: 64-bit AXI4 slave on the LiteDRAM crossbar at `0x40000000` (256 MiB).
+- `M_AXI_DP`: 32-bit AXI4-Lite master at `0x80000000` (64 MiB window).
+- `S_AXIS` and `M_AXIS`: 32-bit AXI4-Stream DMA.
+- Optional internal `LiteDRAMCopyDMA`, with a hardware `dma_cycles` counter at `0xf0001830`.
+
+Pt V2 wrapper: `migen-soc/targets/stage3_ptv2_ip/` (`ptv2_stage3_top.v`, `ptv2_stage3.xdc`, `build_stage3_ptv2.tcl`). `STAGE_ID` = 8, so led[4..7] show `1000`. led[0] blinks at 15.0 Hz.
+
+Vivado 2025.2 post-route: WNS +0.747 ns, WHS +0.036 ns, 0 DRC errors, 11,464 LUTs (18.08%), 11,260 registers (8.88%), 38.5 BRAM tiles, 4 DSPs.
+
+Hardware on the Pt V2 (`PT_ALPHA`, SRAM-only load of `ptv2_stage3_top.bit`):
+
+- DDR3 read leveling `20+-06`, symmetric (256 MiB @ 800 MT/s). 2 MiB boot memtest OK (CPU 36.8 MiB/s write, 48.7 MiB/s read). `leds_out` (`0xf0002800`) = `0x08`.
+- Both UARTs verified bidirectionally: `/dev/ttyUSB1` (FTDI) and `/dev/ttyACM0` (CMSIS-DAP probe).
+- `M_AXI_DP` to `axi_gpio_0` (`0x80010000`): wrote and read back `0x12345678`. PASS.
+- Internal `LiteDRAMCopyDMA`, 16 MiB, `0x41000000` -> `0x42000000`: `dma_cycles` = 3,391,329 (33.913 ms @ 100 MHz) = **471.79 MiB/s copy rate / 943.58 MiB/s total DDR3 bandwidth**. CRC32 `14c43ac8` and `mem_cmp` PASS.
+- External AMD `axi_dma_0` Simple Mode loopback, 1 MiB, `0x43000000` -> `0x44000000`, via `M_AXI_DP` (`0x80000000`) and `S_AXI_DDR` (`0x40000000`): `MM2S_DMASR` and `S2MM_DMASR` = `0x00001002` (Idle, IOC_Irq, 0 errors). CRC32 `aad233c6` and `mem_cmp` PASS.
+- CMSIS-DAP JTAG at 1 MHz: TAP `0x10001fff`, live JTAG-to-Wishbone read of `0xf0002800` = `0x00000008`.
+
+Package the IP, then build the Pt V2 wrapper (gj-007). Neither step programs the FPGA:
+
+    cd ~/projects/dynamic-mcu
+    export PYTHONPATH="/home/greg-jack/litex-venv/lib/python3.12/site-packages:/home/greg-jack/litex-src/migen:/home/greg-jack/litex-src/litex:/home/greg-jack/litex-src/litex-boards:/home/greg-jack/litex-src/litedram:/home/greg-jack/litex-src/pythondata-cpu-vexriscv:/home/greg-jack/litex-src/pythondata-software-picolibc:/home/greg-jack/litex-src/pythondata-software-compiler_rt"
+    /usr/bin/python3.12 migen-soc/scripts/package_vivado_ip.py
+    ./migen-soc/scripts/build_stage3.sh
+
+Outputs (not committed): `migen-soc/build/stage3_ptv2_ip/ptv2_stage3_top.bit`. The packaged IP sources under `ip_repo/dynamic_mcu_1.0/` are committed.
