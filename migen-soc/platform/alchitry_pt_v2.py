@@ -83,6 +83,54 @@ _io = [
         Subsignal("tms", Pins("AB1")),
         IOStandard("LVCMOS33"),
     ),
+
+    # Bank A (Br Wide) external CMSIS-DAP JTAG, used by Stage 2 from the Bank A revision on.
+    # Pt V2 Rev A schematic, Bank A connector J4 -> Br Wide header:
+    #   A3 = AB22 (TCK), A4 = AB18 (TMS), A5 = AB21 (TDI), A6 = AA18 (TDO).
+    # TMS/TDI pulled up so a disconnected probe cannot clock spurious shifts.
+    ("jtag_bank_a", 0,
+        Subsignal("tck", Pins("AB22")),
+        Subsignal("tms", Pins("AB18"), Misc("PULLUP TRUE")),
+        Subsignal("tdi", Pins("AB21"), Misc("PULLUP TRUE")),
+        Subsignal("tdo", Pins("AA18")),
+        IOStandard("LVCMOS33"),
+    ),
+
+    # Bank A (Br Wide) alternate console UART for a debug probe's UART.
+    #   A10 = N2 (probe_uart_tx, FPGA -> probe RX), A11 = F3 (probe_uart_rx, probe TX -> FPGA).
+    #   (Moved from A9/A10 to match the Br Wide layout order.)
+    # RX pulled up so the mirrored console still works when no probe is attached.
+    ("probe_serial", 0,
+        Subsignal("tx", Pins("N2")),
+        Subsignal("rx", Pins("F3"), Misc("PULLUP TRUE")),
+        IOStandard("LVCMOS33"),
+    ),
+
+    # Br Wide mated to the Pt V2 BOTTOM-side Bank C connector (J6).
+    # The Br Wide mates upside-down onto J6, so every odd/even pin pair is
+    # mirrored (A3<->4, A4<->3, A5<->6, A6<->5, A9<->10, A11<->12).
+    # Hardware-proven (Stage 2 v6 pin_sense + Gregory's wire check), Pt V2 Rev A:
+    #   A3 TCK = AB1 (J6 pin 4), A4 TMS = AA3 (J6 pin 3),
+    #   A5 TDI = AA1 (J6 pin 6), A6 TDO = Y3  (J6 pin 5).
+    # TMS/TDI pulled up so a disconnected probe cannot clock spurious shifts.
+    ("jtag_br_bank_c", 0,
+        Subsignal("tck", Pins("AB1")),
+        Subsignal("tms", Pins("AA3"), Misc("PULLUP TRUE")),
+        Subsignal("tdi", Pins("AA1"), Misc("PULLUP TRUE")),
+        Subsignal("tdo", Pins("Y3")),
+        IOStandard("LVCMOS33"),
+    ),
+
+    # Br Wide on bottom-side Bank C (J6): alternate console UART for a probe.
+    # Odd/even-mirrored, hardware-proven:
+    #   A9  = D16 (J6 pin 10, probe_uart_tx, FPGA -> probe RX)
+    #   A11 = E16 (J6 pin 12, probe_uart_rx, probe TX -> FPGA)
+    # RX pulled up so the mirrored console still works when no probe is attached.
+    ("probe_serial_br_bank_c", 0,
+        Subsignal("tx", Pins("D16")),
+        Subsignal("rx", Pins("E16"), Misc("PULLUP TRUE")),
+        IOStandard("LVCMOS33"),
+    ),
 ]
 
 
