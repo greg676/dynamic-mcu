@@ -33,7 +33,10 @@ mkdir -p "$OUT"
 
 echo
 echo "===== timing summary ====="
-TIM=$(find "$OUT" -name '*timing_summary*.rpt' | sed -n '1p' || true)
+TIM=$(find "$OUT" -name 'alchitry_pt_v2_timing.rpt' | sed -n '1p' || true)
+if [ -z "${TIM}" ]; then
+  TIM=$(find "$OUT" -name '*timing_summary*.rpt' | sed -n '1p' || true)
+fi
 if [ -n "${TIM}" ]; then
   echo "report: $TIM"
   sed -n '/Design Timing Summary/,+8p' "$TIM" | sed -n '1,16p'

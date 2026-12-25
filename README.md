@@ -11,7 +11,7 @@ Vitis is not used.
 
 | Stage | Scope | Status |
 | --- | --- | --- |
-| 0 | Minimal VexRiscv, UART, BRAM only, fast heartbeat LED, CSR LEDs, csr.csv | built on gj-007, not loaded |
+| 0 | Minimal VexRiscv, UART, BRAM only, fast heartbeat LED, CSR LEDs, csr.csv | pinout corrected to onboard LEDs and USB serial |
 | 1 | LiteDRAM DDR3 + memory test | not started |
 | 2 | DMA + external CMSIS-DAP JTAG (TCK=Y3, TDI=AA3, TDO=AA1, TMS=AB1) | not started |
 
@@ -19,29 +19,32 @@ Stage 0 is SRAM-load only when it is eventually tested. Nothing in this repo pro
 
 ## Verified Pt V2 pins
 
-From ptv2_basic.xdc (NeoRV32 platform constraints):
+From `~/Desktop/designs/ptv2/alchitry.xdc` and upstream litex-boards `alchitry_pt_v2`:
 
 | Signal | Pin | IOSTANDARD | Stage 0 use |
 | --- | --- | --- | --- |
 | clk 100 MHz | W19 | LVCMOS33 | clk100 |
-| resetn (active low) | N15 | LVCMOS33 | cpu_reset_n |
-| uart0_rxd_i | F19 | LVCMOS33 | serial.rx (host -> FPGA) |
-| uart0_txd_o | B15 | LVCMOS33 | serial.tx (FPGA -> host) |
-| gpio_o[0] | E13 | LVCMOS33 | hardware heartbeat, ~11.9 Hz blink |
-| gpio_o[1] | E14 | LVCMOS33 | CSR LED 0 |
-| gpio_o[2] | D14 | LVCMOS33 | CSR LED 1 |
-| gpio_o[3] | T5 | LVCMOS33 | unused in Stage 0 |
-| gpio_o[4] | U5 | LVCMOS33 | unused in Stage 0 |
+| rst_n (active low) | N15 | LVCMOS33 | cpu_reset_n |
+| usb_tx (FPGA -> host) | AA21 | LVCMOS33 | serial.tx, FTDI USB serial `/dev/ttyUSB1` |
+| usb_rx (host -> FPGA) | AA20 | LVCMOS33 | serial.rx, FTDI USB serial `/dev/ttyUSB1` |
+| led[0] | P19 | LVCMOS33 | hardware heartbeat, ~11.9 Hz blink |
+| led[1] | P20 | LVCMOS33 | hardware heartbeat, ~11.9 Hz blink |
+| led[2] | T21 | LVCMOS33 | hardware heartbeat, ~11.9 Hz blink |
+| led[3] | R19 | LVCMOS33 | hardware heartbeat, ~11.9 Hz blink |
+| led[4] | V22 | LVCMOS33 | CSR LED 0 (LedChaser) |
+| led[5] | U21 | LVCMOS33 | CSR LED 1 (LedChaser) |
+| led[6] | T20 | LVCMOS33 | CSR LED 2 (LedChaser) |
+| led[7] | W20 | LVCMOS33 | CSR LED 3 (LedChaser) |
 | JTAG TCK / TDI / TDO / TMS | Y3 / AA3 / AA1 / AB1 | LVCMOS33 | documented, Stage 2 |
 
-The older LiteX prototypes and upstream litex-boards map the FTDI console to AA21/AA20 and call F19/B15 a touch UART. Stage 0 follows the NeoRV32 console pins, because that is the UART that answered the bootloader.
+F19 (`t_rx`) and B15 (`t_tx`) are the touch UART, not the USB console. E13, E14, D14, T5, and U5 are touch-header pins, not the onboard LEDs.
 
 ## LED rule
 
 Any image we run must blink an LED at a clearly different rate from the NeoRV32 bootloader (about 1 Hz).
 
-- E13: free-running hardware heartbeat. counter[22] at 100 MHz toggles at about 23.8 Hz, so the full on/off blink is about 11.9 Hz. It runs even if the CPU is stuck.
-- E14 and D14: LiteX LedChaser CSRs. Until firmware writes the control CSR they chase; a BIOS write switches them to direct CPU control.
+- P19, P20, T21, R19 (onboard led[0..3]): free-running hardware heartbeat. counter[22] at 100 MHz toggles at about 23.8 Hz, so the full on/off blink is about 11.9 Hz. It runs even if the CPU is stuck.
+- V22, U21, T20, W20 (onboard led[4..7]): LiteX LedChaser CSRs (`leds_out` at 0xf0001000). Until firmware writes that CSR they chase; a write switches them to direct CPU control.
 
 ## Build Stage 0 (gj-007)
 

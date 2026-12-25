@@ -7,12 +7,12 @@ BRAM only, no DDR3:
   integrated main RAM  64 KiB
 Boots to the litex> BIOS prompt over UART at 115200 baud.
 
-LEDs:
-  E13  hardware heartbeat. counter[22] at 100 MHz toggles at about 23.8 Hz,
-       so the LED completes an on/off blink about 11.9 Hz. That is clearly
-       faster than the NeoRV32 bootloader blink (about 1 Hz).
-  E14  CSR LED 0 (LedChaser)
-  D14  CSR LED 1 (LedChaser)
+LEDs (Pt V2 onboard led[0..7]):
+  P19, P20, T21, R19  hardware heartbeat on led[0..3]. counter[22] at 100 MHz
+       toggles at about 23.8 Hz, so the LEDs complete an on/off blink about
+       11.9 Hz. Independent of the CPU, and clearly faster than the NeoRV32
+       bootloader blink (about 1 Hz).
+  V22, U21, T20, W20  CSR LEDs on led[4..7] (LedChaser)
 """
 
 import argparse
@@ -48,10 +48,10 @@ class CRG(LiteXModule):
 class Heartbeat(LiteXModule):
     """Free-running blinker. Independent of the CPU."""
 
-    def __init__(self, pad, bit=22):
+    def __init__(self, pads, bit=22):
         counter = Signal(bit + 1)
         self.sync += counter.eq(counter + 1)
-        self.comb += pad.eq(counter[bit])
+        self.comb += pads.eq(counter[bit])
 
 
 class Stage0SoC(SoCCore):
@@ -67,15 +67,15 @@ class Stage0SoC(SoCCore):
             **kwargs,
         )
 
-        # FPGA-alive heartbeat on E13.
-        self.heartbeat = Heartbeat(platform.request("user_led", 0), bit=22)
+        # FPGA-alive heartbeat on onboard led[0..3]: P19, P20, T21, R19.
+        self.heartbeat = Heartbeat(
+            Cat(*[platform.request("user_led", i) for i in range(4)]),
+            bit=22,
+        )
 
-        # CPU-controllable LEDs on E14 and D14.
+        # CPU-controllable LEDs on onboard led[4..7]: V22, U21, T20, W20.
         self.leds = LedChaser(
-            pads=Cat(
-                platform.request("user_led", 1),
-                platform.request("user_led", 2),
-            ),
+            pads=Cat(*[platform.request("user_led", i) for i in range(4, 8)]),
             sys_clk_freq=sys_clk_freq,
         )
 
