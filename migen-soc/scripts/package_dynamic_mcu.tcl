@@ -20,7 +20,7 @@ set core [ipx::current_core]
 set_property name dynamic_mcu $core
 set_property version 1.0 $core
 set_property display_name {dynamic-mcu VexRiscv MCU} $core
-set_property description {Board-agnostic Migen/LiteX VexRiscv MCU core with LiteDRAM DDR3, optional AXI4 slave to DDR3 (S_AXI_DDR), AXI4-Lite peripheral master (M_AXI_DP), AXI4-Stream DMA, copy DMA with cycle counter, JTAG debug and UART.} $core
+set_property description {Board-agnostic Migen/LiteX VexRiscv MCU core with LiteDRAM DDR3, optional AXI4 slave to DDR3 (S_AXI_DDR), AXI4-Lite peripheral master (M_AXI_DP), AXI4-Stream DMA, copy DMA with cycle counter, JTAG debug, UART and 8-bit external interrupt bus (ext_irq).} $core
 set_property vendor_display_name {greg676} $core
 set_property company_url {https://github.com/greg676/dynamic-mcu} $core
 
@@ -120,6 +120,23 @@ foreach n {ddram_clk_p ddram_clk_n} {
     if {$b ne ""} { ipx::remove_bus_interface $n $core }
 }
 
+# External interrupt bus (8-bit active-high level-sensitive)
+if {[ipx::get_ports -quiet ext_irq -of_objects $core] ne ""} {
+    ipx::infer_bus_interface ext_irq xilinx.com:signal:interrupt_rtl:1.0 $core
+    set irq_b [ipx::get_bus_interfaces -quiet ext_irq -of_objects $core]
+    if {$irq_b ne ""} {
+        set_property interface_mode slave $irq_b
+        if {[ipx::get_bus_parameters -quiet SENSITIVITY -of_objects $irq_b] eq ""} {
+            ipx::add_bus_parameter SENSITIVITY $irq_b
+        }
+        set_property value LEVEL_HIGH [ipx::get_bus_parameters SENSITIVITY -of_objects $irq_b]
+        if {[ipx::get_bus_parameters -quiet PortWidth -of_objects $irq_b] eq ""} {
+            ipx::add_bus_parameter PortWidth $irq_b
+        }
+        set_property value 8 [ipx::get_bus_parameters PortWidth -of_objects $irq_b]
+    }
+}
+
 # Parameters -------------------------------------------------------------------------------
 # ENABLE_* stay integer (0/1) parameters.
 array set enable_of {
@@ -127,6 +144,7 @@ array set enable_of {
     M_AXI_DP  ENABLE_M_AXI_DP
     S_AXIS    ENABLE_AXIS_DMA
     M_AXIS    ENABLE_AXIS_DMA
+    ext_irq   ENABLE_EXT_IRQ
 }
 foreach name [array names enable_of] {
     set b [ipx::get_bus_interfaces -quiet $name -of_objects $core]
@@ -134,7 +152,7 @@ foreach name [array names enable_of] {
         set_property enablement_dependency "\$$enable_of($name) = 1" $b
     }
 }
-foreach {prefix param} {s_axi_ddr_ ENABLE_S_AXI_DDR m_axi_dp_ ENABLE_M_AXI_DP s_axis_ ENABLE_AXIS_DMA m_axis_ ENABLE_AXIS_DMA ddram_ ENABLE_DDR3 jtag_ ENABLE_JTAG uart_ ENABLE_UART leds ENABLE_GPIO} {
+foreach {prefix param} {s_axi_ddr_ ENABLE_S_AXI_DDR m_axi_dp_ ENABLE_M_AXI_DP s_axis_ ENABLE_AXIS_DMA m_axis_ ENABLE_AXIS_DMA ddram_ ENABLE_DDR3 jtag_ ENABLE_JTAG uart_ ENABLE_UART leds ENABLE_GPIO ext_irq ENABLE_EXT_IRQ} {
     foreach pp [ipx::get_ports -quiet "$prefix*" -of_objects $core] {
         set_property enablement_dependency "\$$param = 1" $pp
     }

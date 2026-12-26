@@ -160,10 +160,11 @@ MicroBlaze-style optional bus interfaces:
 - `M_AXI_DP`: 32-bit AXI4-Lite master at `0x80000000` (64 MiB window).
 - `S_AXIS` and `M_AXIS`: 32-bit AXI4-Stream DMA.
 - Optional internal `LiteDRAMCopyDMA`, with a hardware `dma_cycles` counter at `0xf0001830`.
+- `ext_irq[7:0]`: optional 8-bit active-high level-sensitive external interrupt bus (`ENABLE_EXT_IRQ` wizard toggle, `SENSITIVITY=LEVEL_HIGH`, `PortWidth=8`, default `driver_value=0` when unconnected). Exposed as a LiteX `EventManager` on VexRiscv IRQ 2 with CSRs `ext_irq_ev_status` (`0xf0002000`), `ext_irq_ev_pending` (`0xf0002004`), and `ext_irq_ev_enable` (`0xf0002008`). (`leds_out` is at `0xf0003000`.)
 
-Pt V2 wrapper: `migen-soc/targets/stage3_ptv2_ip/` (`ptv2_stage3_top.v`, `ptv2_stage3.xdc`, `build_stage3_ptv2.tcl`). `STAGE_ID` = 8, so led[4..7] show `1000`. led[0] blinks at 15.0 Hz.
+Pt V2 wrapper: `migen-soc/targets/stage3_ptv2_ip/` (`ptv2_stage3_top.v`, `ptv2_stage3.xdc`, `build_stage3_ptv2.tcl`). `STAGE_ID` = 8, so led[4..7] show `1000`. led[0] blinks at 15.0 Hz. `axi_dma_0/mm2s_introut` and `s2mm_introut` are wired into `dynamic_mcu_0/ext_irq[1:0]` via `xlconcat_0` (bits `[7:2]` tied 0). Companion 4-bit SDR SDIO IP lives in its own repo: [`greg676/dynamic-sdio`](https://github.com/greg676/dynamic-sdio).
 
-Vivado 2025.2 post-route: WNS +0.747 ns, WHS +0.036 ns, 0 DRC errors, 11,464 LUTs (18.08%), 11,260 registers (8.88%), 38.5 BRAM tiles, 4 DSPs.
+Vivado 2025.2 post-route (with `ext_irq[7:0]`): WNS +0.471 ns, WHS +0.036 ns, 0 failing endpoints, 0 DRC errors, 11,478 LUTs (18.10%), 11,278 registers (8.89%), 38.5 BRAM tiles, 4 DSPs, 21,058/21,058 nets routed.
 
 Hardware on the Pt V2 (`PT_ALPHA`, SRAM-only load of `ptv2_stage3_top.bit`):
 

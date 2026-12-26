@@ -44,6 +44,7 @@ WRAPPER_PARAMS = [
     "ENABLE_JTAG",
     "ENABLE_UART",
     "ENABLE_GPIO",
+    "ENABLE_EXT_IRQ",
     "STAGE_ID",
     "SYS_CLK_FREQ_HZ",
 ]
@@ -64,6 +65,8 @@ def group(name):
         return "ENABLE_UART"
     if name == "leds":
         return "ENABLE_GPIO"
+    if name == "ext_irq":
+        return "ENABLE_EXT_IRQ"
     return None
 
 
@@ -87,7 +90,7 @@ def write_wrapper(core_v, out_v, cfg):
     for p, attr in [("ENABLE_DDR3", "with_ddr3"), ("ENABLE_S_AXI_DDR", "with_s_axi_ddr"),
                     ("ENABLE_M_AXI_DP", "with_m_axi_dp"), ("ENABLE_AXIS_DMA", "with_axis_dma"),
                     ("ENABLE_COPY_DMA", "with_copy_dma"), ("ENABLE_JTAG", "with_jtag"),
-                    ("ENABLE_UART", "with_uart"), ("ENABLE_GPIO", "with_gpio")]:
+                    ("ENABLE_UART", "with_uart"), ("ENABLE_GPIO", "with_gpio"), ("ENABLE_EXT_IRQ", "with_ext_irq")]:
         params[p] = int(getattr(cfg, attr))
 
     L = []

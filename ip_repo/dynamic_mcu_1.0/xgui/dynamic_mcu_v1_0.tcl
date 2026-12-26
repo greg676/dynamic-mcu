@@ -34,6 +34,8 @@ proc init_gui { IPINST } {
   ipgui::add_param $IPINST -name "ENABLE_GPIO" -parent $pg_per -widget checkBox
   ipgui::add_param $IPINST -name "STAGE_ID" -parent $pg_per -widget textEdit
   ipgui::add_static_text $IPINST -name "led_txt" -parent $pg_per -text "leds[0] 15 Hz heartbeat, leds[1] PLL lock, leds[2] copy DMA done, leds[3] spare, leds[7:4] STAGE_ID (leds[4] = LSB)."
+  ipgui::add_param $IPINST -name "ENABLE_EXT_IRQ" -parent $pg_per -widget checkBox
+  ipgui::add_static_text $IPINST -name "irq_txt" -parent $pg_per -text "8-bit active-high level-sensitive external interrupt bus ext_irq[7:0] (EventManager CSRs ext_irq_ev_status/pending/enable, tied 0 if unconnected)."
 }
 
 proc update_PARAM_VALUE.ENABLE_AXIS_DMA { PARAM_VALUE.ENABLE_AXIS_DMA } {
@@ -60,6 +62,15 @@ proc update_PARAM_VALUE.ENABLE_DDR3 { PARAM_VALUE.ENABLE_DDR3 } {
 
 proc validate_PARAM_VALUE.ENABLE_DDR3 { PARAM_VALUE.ENABLE_DDR3 } {
 	# Procedure called to validate ENABLE_DDR3
+	return true
+}
+
+proc update_PARAM_VALUE.ENABLE_EXT_IRQ { PARAM_VALUE.ENABLE_EXT_IRQ } {
+	# Procedure called to update ENABLE_EXT_IRQ when any of the dependent parameters in the arguments change
+}
+
+proc validate_PARAM_VALUE.ENABLE_EXT_IRQ { PARAM_VALUE.ENABLE_EXT_IRQ } {
+	# Procedure called to validate ENABLE_EXT_IRQ
 	return true
 }
 
@@ -193,6 +204,11 @@ proc update_MODELPARAM_VALUE.ENABLE_UART { MODELPARAM_VALUE.ENABLE_UART PARAM_VA
 proc update_MODELPARAM_VALUE.ENABLE_GPIO { MODELPARAM_VALUE.ENABLE_GPIO PARAM_VALUE.ENABLE_GPIO } {
 	# Procedure called to set VHDL generic/Verilog parameter value(s) based on TCL parameter value
 	set_property value [get_property value ${PARAM_VALUE.ENABLE_GPIO}] ${MODELPARAM_VALUE.ENABLE_GPIO}
+}
+
+proc update_MODELPARAM_VALUE.ENABLE_EXT_IRQ { MODELPARAM_VALUE.ENABLE_EXT_IRQ PARAM_VALUE.ENABLE_EXT_IRQ } {
+	# Procedure called to set VHDL generic/Verilog parameter value(s) based on TCL parameter value
+	set_property value [get_property value ${PARAM_VALUE.ENABLE_EXT_IRQ}] ${MODELPARAM_VALUE.ENABLE_EXT_IRQ}
 }
 
 proc update_MODELPARAM_VALUE.STAGE_ID { MODELPARAM_VALUE.STAGE_ID PARAM_VALUE.STAGE_ID } {

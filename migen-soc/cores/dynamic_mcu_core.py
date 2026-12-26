@@ -13,6 +13,7 @@ board constraints. Every external connection is a logical port:
   m_axi_dp_*                     AXI4-Lite master, CPU window 0x80000000 + 64 MiB
   s_axis_*                       AXI4-Stream slave  -> DDR3 (stream writer DMA)
   m_axis_*                       AXI4-Stream master <- DDR3 (stream reader DMA)
+  ext_irq[7:0]                   8-bit active-high level-sensitive external IRQs
 
 Board wrappers supply pin LOCs, IOSTANDARDs and board
 clocking outside this core.
@@ -31,6 +32,7 @@ from litex.build.xilinx import XilinxPlatform
 from litex.soc.cores.clock import S7PLL, S7IDELAYCTRL
 from litex.soc.interconnect import stream, wishbone
 from litex.soc.interconnect.csr import CSRStorage, CSRStatus
+from litex.soc.interconnect.csr_eventmanager import EventManager, EventSourceLevel
 from litex.soc.interconnect.axi import AXILiteInterface, AXIStreamInterface, Wishbone2AXILite
 from litex.soc.integration.soc import SoCCore, SoCRegion
 from litex.soc.integration.builder import Builder
@@ -67,6 +69,8 @@ class DynamicMCUConfig:
     with_jtag: bool = True
     with_uart: bool = True
     with_gpio: bool = True
+    with_ext_irq: bool = True
+    num_ext_irqs: int = 8
     stage_id: int = 8
     rom_size: int = 0x10000
     sram_size: int = 0x8000
@@ -77,6 +81,8 @@ class DynamicMCUConfig:
             raise ValueError("s_axi_ddr_data_width must be 64 or 128")
         if not (0 <= self.stage_id <= 15):
             raise ValueError("stage_id must be 0..15")
+        if not (1 <= self.num_ext_irqs <= 32):
+            raise ValueError("num_ext_irqs must be 1..32")
         if not self.with_ddr3:
             # DRAM-backed engines need DDR3.
             self.with_s_axi_ddr = False
@@ -121,6 +127,8 @@ def core_io(cfg):
         ))
     if cfg.with_gpio:
         io.append(("leds", 0, Pins(8)))
+    if cfg.with_ext_irq:
+        io.append(("ext_irq", 0, Pins(cfg.num_ext_irqs)))
     return io
 
 
@@ -251,6 +259,27 @@ class StreamDMA(LiteXModule):
         ]
 
 
+# External Interrupts ------------------------------------------------------------------------------
+
+class ExternalIRQ(LiteXModule):
+    """Active-high level-sensitive external interrupt aggregator (ext_irq[N-1:0]).
+
+    Exposes standard LiteX EventManager CSRs (ev_status, ev_pending, ev_enable)
+    where bit i maps to ext_irq[i], wired to a single VexRiscv IRQ line.
+    """
+
+    def __init__(self, pads):
+        self.ev = EventManager()
+        for i in range(len(pads)):
+            src = EventSourceLevel(
+                name=f"ext{i}",
+                description=f"External active-high level interrupt {i}.",
+            )
+            setattr(self.ev, f"ext{i}", src)
+            self.comb += src.trigger.eq(pads[i])
+        self.ev.finalize()
+
+
 # Core ---------------------------------------------------------------------------------------------
 
 class DynamicMCUCore(SoCCore):
@@ -324,6 +353,10 @@ class DynamicMCUCore(SoCCore):
         if cfg.with_gpio:
             self.leds = StatusLEDs(platform.request("leds"), cfg.sys_clk_freq,
                 cfg.stage_id, self.crg.locked, dma_done)
+
+        if cfg.with_ext_irq:
+            self.ext_irq = ExternalIRQ(platform.request("ext_irq"))
+            self.irq.add("ext_irq")
 
     def _connect_pads(self, bus, name, mode):
         self.platform.add_extension(bus.get_ios(name))

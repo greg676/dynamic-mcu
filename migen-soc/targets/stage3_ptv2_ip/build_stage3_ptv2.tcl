@@ -153,6 +153,16 @@ connect_bd_intf_net [get_bd_intf_pins dynamic_mcu_0/M_AXI_DP] [get_bd_intf_pins 
 connect_bd_intf_net [get_bd_intf_pins smartconnect_1/M00_AXI] [get_bd_intf_pins axi_dma_0/S_AXI_LITE]
 connect_bd_intf_net [get_bd_intf_pins smartconnect_1/M01_AXI] [get_bd_intf_pins axi_gpio_0/S_AXI]
 
+# External interrupts: axi_dma_0 MM2S -> ext_irq[0], S2MM -> ext_irq[1], bits [7:2] tied 0.
+set irq_zero [create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 xlconstant_irq_zero]
+set_property -dict [list CONFIG.CONST_WIDTH {6} CONFIG.CONST_VAL {0}] $irq_zero
+set irq_cat [create_bd_cell -type ip -vlnv xilinx.com:ip:xlconcat:2.1 xlconcat_0]
+set_property -dict [list CONFIG.NUM_PORTS {3} CONFIG.IN0_WIDTH {1} CONFIG.IN1_WIDTH {1} CONFIG.IN2_WIDTH {6}] $irq_cat
+connect_bd_net [get_bd_pins axi_dma_0/mm2s_introut] [get_bd_pins xlconcat_0/In0]
+connect_bd_net [get_bd_pins axi_dma_0/s2mm_introut] [get_bd_pins xlconcat_0/In1]
+connect_bd_net [get_bd_pins xlconstant_irq_zero/dout] [get_bd_pins xlconcat_0/In2]
+connect_bd_net [get_bd_pins xlconcat_0/dout] [get_bd_pins dynamic_mcu_0/ext_irq]
+
 # Address map
 assign_bd_address
 foreach sp [list [get_bd_addr_spaces axi_dma_0/Data_MM2S] [get_bd_addr_spaces axi_dma_0/Data_S2MM]] {

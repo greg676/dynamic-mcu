@@ -4,11 +4,12 @@
         "ctrl": 4026533888,
         "ddrphy": 4026535936,
         "dma": 4026537984,
-        "identifier_mem": 4026540032,
-        "leds": 4026542080,
-        "sdram": 4026544128,
-        "timer0": 4026546176,
-        "uart": 4026548224
+        "ext_irq": 4026540032,
+        "identifier_mem": 4026542080,
+        "leds": 4026544128,
+        "sdram": 4026546176,
+        "timer0": 4026548224,
+        "uart": 4026550272
     },
     "csr_registers": {
         "axis_dma_writer_base": {
@@ -216,213 +217,228 @@
             "size": 1,
             "type": "ro"
         },
-        "leds_out": {
-            "addr": 4026542080,
+        "ext_irq_ev_status": {
+            "addr": 4026540032,
+            "size": 1,
+            "type": "ro"
+        },
+        "ext_irq_ev_pending": {
+            "addr": 4026540036,
             "size": 1,
             "type": "rw"
         },
-        "sdram_dfii_control": {
+        "ext_irq_ev_enable": {
+            "addr": 4026540040,
+            "size": 1,
+            "type": "rw"
+        },
+        "leds_out": {
             "addr": 4026544128,
             "size": 1,
             "type": "rw"
         },
-        "sdram_dfii_pi0_command": {
-            "addr": 4026544132,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi0_command_issue": {
-            "addr": 4026544136,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi0_address": {
-            "addr": 4026544140,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi0_baddress": {
-            "addr": 4026544144,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi0_wrdata": {
-            "addr": 4026544148,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi0_rddata": {
-            "addr": 4026544152,
-            "size": 1,
-            "type": "ro"
-        },
-        "sdram_dfii_pi1_command": {
-            "addr": 4026544156,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi1_command_issue": {
-            "addr": 4026544160,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi1_address": {
-            "addr": 4026544164,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi1_baddress": {
-            "addr": 4026544168,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi1_wrdata": {
-            "addr": 4026544172,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi1_rddata": {
-            "addr": 4026544176,
-            "size": 1,
-            "type": "ro"
-        },
-        "sdram_dfii_pi2_command": {
-            "addr": 4026544180,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi2_command_issue": {
-            "addr": 4026544184,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi2_address": {
-            "addr": 4026544188,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi2_baddress": {
-            "addr": 4026544192,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi2_wrdata": {
-            "addr": 4026544196,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi2_rddata": {
-            "addr": 4026544200,
-            "size": 1,
-            "type": "ro"
-        },
-        "sdram_dfii_pi3_command": {
-            "addr": 4026544204,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi3_command_issue": {
-            "addr": 4026544208,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi3_address": {
-            "addr": 4026544212,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi3_baddress": {
-            "addr": 4026544216,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi3_wrdata": {
-            "addr": 4026544220,
-            "size": 1,
-            "type": "rw"
-        },
-        "sdram_dfii_pi3_rddata": {
-            "addr": 4026544224,
-            "size": 1,
-            "type": "ro"
-        },
-        "timer0_load": {
+        "sdram_dfii_control": {
             "addr": 4026546176,
             "size": 1,
             "type": "rw"
         },
-        "timer0_reload": {
+        "sdram_dfii_pi0_command": {
             "addr": 4026546180,
             "size": 1,
             "type": "rw"
         },
-        "timer0_en": {
+        "sdram_dfii_pi0_command_issue": {
             "addr": 4026546184,
             "size": 1,
             "type": "rw"
         },
-        "timer0_update_value": {
+        "sdram_dfii_pi0_address": {
             "addr": 4026546188,
             "size": 1,
             "type": "rw"
         },
-        "timer0_value": {
+        "sdram_dfii_pi0_baddress": {
             "addr": 4026546192,
-            "size": 1,
-            "type": "ro"
-        },
-        "timer0_ev_status": {
-            "addr": 4026546196,
-            "size": 1,
-            "type": "ro"
-        },
-        "timer0_ev_pending": {
-            "addr": 4026546200,
             "size": 1,
             "type": "rw"
         },
-        "timer0_ev_enable": {
+        "sdram_dfii_pi0_wrdata": {
+            "addr": 4026546196,
+            "size": 1,
+            "type": "rw"
+        },
+        "sdram_dfii_pi0_rddata": {
+            "addr": 4026546200,
+            "size": 1,
+            "type": "ro"
+        },
+        "sdram_dfii_pi1_command": {
             "addr": 4026546204,
             "size": 1,
             "type": "rw"
         },
-        "uart_rxtx": {
+        "sdram_dfii_pi1_command_issue": {
+            "addr": 4026546208,
+            "size": 1,
+            "type": "rw"
+        },
+        "sdram_dfii_pi1_address": {
+            "addr": 4026546212,
+            "size": 1,
+            "type": "rw"
+        },
+        "sdram_dfii_pi1_baddress": {
+            "addr": 4026546216,
+            "size": 1,
+            "type": "rw"
+        },
+        "sdram_dfii_pi1_wrdata": {
+            "addr": 4026546220,
+            "size": 1,
+            "type": "rw"
+        },
+        "sdram_dfii_pi1_rddata": {
+            "addr": 4026546224,
+            "size": 1,
+            "type": "ro"
+        },
+        "sdram_dfii_pi2_command": {
+            "addr": 4026546228,
+            "size": 1,
+            "type": "rw"
+        },
+        "sdram_dfii_pi2_command_issue": {
+            "addr": 4026546232,
+            "size": 1,
+            "type": "rw"
+        },
+        "sdram_dfii_pi2_address": {
+            "addr": 4026546236,
+            "size": 1,
+            "type": "rw"
+        },
+        "sdram_dfii_pi2_baddress": {
+            "addr": 4026546240,
+            "size": 1,
+            "type": "rw"
+        },
+        "sdram_dfii_pi2_wrdata": {
+            "addr": 4026546244,
+            "size": 1,
+            "type": "rw"
+        },
+        "sdram_dfii_pi2_rddata": {
+            "addr": 4026546248,
+            "size": 1,
+            "type": "ro"
+        },
+        "sdram_dfii_pi3_command": {
+            "addr": 4026546252,
+            "size": 1,
+            "type": "rw"
+        },
+        "sdram_dfii_pi3_command_issue": {
+            "addr": 4026546256,
+            "size": 1,
+            "type": "rw"
+        },
+        "sdram_dfii_pi3_address": {
+            "addr": 4026546260,
+            "size": 1,
+            "type": "rw"
+        },
+        "sdram_dfii_pi3_baddress": {
+            "addr": 4026546264,
+            "size": 1,
+            "type": "rw"
+        },
+        "sdram_dfii_pi3_wrdata": {
+            "addr": 4026546268,
+            "size": 1,
+            "type": "rw"
+        },
+        "sdram_dfii_pi3_rddata": {
+            "addr": 4026546272,
+            "size": 1,
+            "type": "ro"
+        },
+        "timer0_load": {
             "addr": 4026548224,
             "size": 1,
             "type": "rw"
         },
-        "uart_txfull": {
+        "timer0_reload": {
             "addr": 4026548228,
+            "size": 1,
+            "type": "rw"
+        },
+        "timer0_en": {
+            "addr": 4026548232,
+            "size": 1,
+            "type": "rw"
+        },
+        "timer0_update_value": {
+            "addr": 4026548236,
+            "size": 1,
+            "type": "rw"
+        },
+        "timer0_value": {
+            "addr": 4026548240,
+            "size": 1,
+            "type": "ro"
+        },
+        "timer0_ev_status": {
+            "addr": 4026548244,
+            "size": 1,
+            "type": "ro"
+        },
+        "timer0_ev_pending": {
+            "addr": 4026548248,
+            "size": 1,
+            "type": "rw"
+        },
+        "timer0_ev_enable": {
+            "addr": 4026548252,
+            "size": 1,
+            "type": "rw"
+        },
+        "uart_rxtx": {
+            "addr": 4026550272,
+            "size": 1,
+            "type": "rw"
+        },
+        "uart_txfull": {
+            "addr": 4026550276,
             "size": 1,
             "type": "ro"
         },
         "uart_rxempty": {
-            "addr": 4026548232,
+            "addr": 4026550280,
             "size": 1,
             "type": "ro"
         },
         "uart_ev_status": {
-            "addr": 4026548236,
+            "addr": 4026550284,
             "size": 1,
             "type": "ro"
         },
         "uart_ev_pending": {
-            "addr": 4026548240,
+            "addr": 4026550288,
             "size": 1,
             "type": "rw"
         },
         "uart_ev_enable": {
-            "addr": 4026548244,
+            "addr": 4026550292,
             "size": 1,
             "type": "rw"
         },
         "uart_txempty": {
-            "addr": 4026548248,
+            "addr": 4026550296,
             "size": 1,
             "type": "ro"
         },
         "uart_rxfull": {
-            "addr": 4026548252,
+            "addr": 4026550300,
             "size": 1,
             "type": "ro"
         }
@@ -450,7 +466,8 @@
         "config_bus_data_width": 32,
         "config_bus_address_width": 32,
         "config_bus_bursting": 0,
-        "config_cpu_interrupts": 2,
+        "config_cpu_interrupts": 3,
+        "ext_irq_interrupt": 2,
         "timer0_interrupt": 0,
         "uart_interrupt": 1
     },
@@ -491,6 +508,7 @@
         "ctrl": "SoCController",
         "ddrphy": "A7DDRPHY",
         "dma": "CopyDMAWithCycles",
+        "ext_irq": "ExternalIRQ",
         "leds": "StatusLEDs",
         "sdram": "LiteDRAMCore",
         "timer0": "Timer",

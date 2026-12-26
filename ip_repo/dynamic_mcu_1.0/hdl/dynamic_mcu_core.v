@@ -11,7 +11,7 @@
 // Device     : xc7a100t
 // Hierarchy  : disabled
 // LiteX sha1 : 95cb5ff
-// Date       : 2026-12-25 09:24:38
+// Date       : 2026-12-25 17:10:10
 //------------------------------------------------------------------------------
 
 `timescale 1ns / 1ps
@@ -36,6 +36,7 @@ module dynamic_mcu_core (
     output wire          ddram_ras_n,
     output wire          ddram_reset_n,
     output wire          ddram_we_n,
+    input  wire    [7:0] ext_irq,
     input  wire          jtag_tck,
     input  wire          jtag_tdi,
     output wire          jtag_tdo,
@@ -240,6 +241,18 @@ DynamicMCUCore
 │    ├── [BB:ISERDESE2]
 │    ├── [BB:IDELAYE2]
 │    ├── [BB:IOBUF]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
 │    ├── [BB:OSERDESE2]
 │    ├── [BB:ISERDESE2]
 │    ├── [BB:IDELAYE2]
@@ -261,6 +274,17 @@ DynamicMCUCore
 │    ├── [BB:IDELAYE2]
 │    ├── [BB:IOBUF]
 │    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
 │    ├── [BB:OSERDESE2]
 │    ├── [BB:OBUFDS]
 │    ├── [BB:OSERDESE2]
@@ -285,6 +309,8 @@ DynamicMCUCore
 │    ├── [BB:OSERDESE2]
 │    ├── [BB:OSERDESE2]
 │    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
 │    ├── [BB:IOBUFDS]
 │    ├── [BB:OSERDESE2]
 │    ├── [BB:IOBUFDS]
@@ -296,32 +322,7 @@ DynamicMCUCore
 │    ├── [BB:IDELAYE2]
 │    ├── [BB:IOBUF]
 │    ├── [BB:OSERDESE2]
-│    ├── [BB:ISERDESE2]
-│    ├── [BB:IDELAYE2]
-│    ├── [BB:IOBUF]
-│    ├── [BB:OSERDESE2]
-│    ├── [BB:ISERDESE2]
-│    ├── [BB:IDELAYE2]
-│    ├── [BB:IOBUF]
-│    ├── [BB:OSERDESE2]
-│    ├── [BB:ISERDESE2]
-│    ├── [BB:IDELAYE2]
-│    ├── [BB:IOBUF]
-│    ├── [BB:OSERDESE2]
-│    ├── [BB:ISERDESE2]
-│    ├── [BB:IDELAYE2]
-│    ├── [BB:IOBUF]
-│    ├── [BB:OSERDESE2]
-│    ├── [BB:ISERDESE2]
-│    ├── [BB:IDELAYE2]
-│    ├── [BB:IOBUF]
-│    ├── [BB:OSERDESE2]
-│    ├── [BB:ISERDESE2]
-│    ├── [BB:IDELAYE2]
-│    ├── [BB:IOBUF]
-│    ├── [BB:OSERDESE2]
-│    ├── [BB:ISERDESE2]
-│    └── [BB:OSERDESE2]
+│    └── [BB:ISERDESE2]
 ├── sdram (LiteDRAMCore)
 │    ├── dfii (DFIInjector)
 │    │    ├── pi0 (PhaseInjector)
@@ -515,6 +516,16 @@ DynamicMCUCore
 │                   └── fifo (SyncFIFO)
 ├── jtag_bridge (VexRiscvJTAGBridge)
 ├── leds (StatusLEDs)
+├── ext_irq (ExternalIRQ)
+│    └── ev (EventManager)
+│         ├── eventsourcelevel_0 (EventSourceLevel) [Gen]
+│         ├── eventsourcelevel_1 (EventSourceLevel) [Gen]
+│         ├── eventsourcelevel_2 (EventSourceLevel) [Gen]
+│         ├── eventsourcelevel_3 (EventSourceLevel) [Gen]
+│         ├── eventsourcelevel_4 (EventSourceLevel) [Gen]
+│         ├── eventsourcelevel_5 (EventSourceLevel) [Gen]
+│         ├── eventsourcelevel_6 (EventSourceLevel) [Gen]
+│         └── eventsourcelevel_7 (EventSourceLevel) [Gen]
 ├── csr_bridge (Wishbone2CSR)
 │    └── fsm (FSM)
 ├── csr_bankarray (CSRBankArray)
@@ -556,10 +567,14 @@ DynamicMCUCore
 │    │    ├── csrstorage_7 (CSRStorage) [Gen]
 │    │    ├── csrstatus_3 (CSRStatus) [Gen]
 │    │    └── csrstatus_4 (CSRStatus) [Gen]
-│    ├── sram_0 (SRAM) [Gen]
 │    ├── csrbank_4 (CSRBank) [Gen]
+│    │    ├── csrstatus_0 (CSRStatus) [Gen]
+│    │    ├── csrstatus_1 (CSRStatus) [Gen]
 │    │    └── csrstorage_0 (CSRStorage) [Gen]
+│    ├── sram_0 (SRAM) [Gen]
 │    ├── csrbank_5 (CSRBank) [Gen]
+│    │    └── csrstorage_0 (CSRStorage) [Gen]
+│    ├── csrbank_6 (CSRBank) [Gen]
 │    │    ├── csrstorage_0 (CSRStorage) [Gen]
 │    │    ├── csrstorage_1 (CSRStorage) [Gen]
 │    │    ├── csrstorage_2 (CSRStorage) [Gen]
@@ -581,7 +596,7 @@ DynamicMCUCore
 │    │    ├── csrstorage_15 (CSRStorage) [Gen]
 │    │    ├── csrstorage_16 (CSRStorage) [Gen]
 │    │    └── csrstatus_3 (CSRStatus) [Gen]
-│    ├── csrbank_6 (CSRBank) [Gen]
+│    ├── csrbank_7 (CSRBank) [Gen]
 │    │    ├── csrstorage_0 (CSRStorage) [Gen]
 │    │    ├── csrstorage_1 (CSRStorage) [Gen]
 │    │    ├── csrstorage_2 (CSRStorage) [Gen]
@@ -590,7 +605,7 @@ DynamicMCUCore
 │    │    ├── csrstatus_1 (CSRStatus) [Gen]
 │    │    ├── csrstatus_2 (CSRStatus) [Gen]
 │    │    └── csrstorage_4 (CSRStorage) [Gen]
-│    └── csrbank_7 (CSRBank) [Gen]
+│    └── csrbank_8 (CSRBank) [Gen]
 │         ├── csrstatus_0 (CSRStatus) [Gen]
 │         ├── csrstatus_1 (CSRStatus) [Gen]
 │         ├── csrstatus_2 (CSRStatus) [Gen]
@@ -1012,7 +1027,6 @@ wire          build_core_axis_dma_reader_fifo_syncfifo_readable;
 wire          build_core_axis_dma_reader_fifo_syncfifo_we;
 wire          build_core_axis_dma_reader_fifo_syncfifo_writable;
 reg     [4:0] build_core_axis_dma_reader_fifo_wrport_adr = 5'd0;
-wire  [129:0] build_core_axis_dma_reader_fifo_wrport_dat_r;
 wire  [129:0] build_core_axis_dma_reader_fifo_wrport_dat_w;
 wire          build_core_axis_dma_reader_fifo_wrport_we;
 wire   [23:0] build_core_axis_dma_reader_length;
@@ -1056,7 +1070,6 @@ wire          build_core_axis_dma_reader_res_fifo_syncfifo_readable;
 wire          build_core_axis_dma_reader_res_fifo_syncfifo_we;
 wire          build_core_axis_dma_reader_res_fifo_syncfifo_writable;
 reg     [4:0] build_core_axis_dma_reader_res_fifo_wrport_adr = 5'd0;
-wire    [2:0] build_core_axis_dma_reader_res_fifo_wrport_dat_r;
 wire    [2:0] build_core_axis_dma_reader_res_fifo_wrport_dat_w;
 wire          build_core_axis_dma_reader_res_fifo_wrport_we;
 wire          build_core_axis_dma_reader_reset;
@@ -1129,7 +1142,6 @@ wire          build_core_axis_dma_writer_fifo_syncfifo_readable;
 wire          build_core_axis_dma_writer_fifo_syncfifo_we;
 wire          build_core_axis_dma_writer_fifo_syncfifo_writable;
 reg     [4:0] build_core_axis_dma_writer_fifo_wrport_adr = 5'd0;
-wire  [129:0] build_core_axis_dma_writer_fifo_wrport_dat_r;
 wire  [129:0] build_core_axis_dma_writer_fifo_wrport_dat_w;
 wire          build_core_axis_dma_writer_fifo_wrport_we;
 wire   [23:0] build_core_axis_dma_writer_litedramdmawriter_base;
@@ -1262,7 +1274,6 @@ wire          build_core_dma_reader_fifo_syncfifo_readable;
 wire          build_core_dma_reader_fifo_syncfifo_we;
 wire          build_core_dma_reader_fifo_syncfifo_writable;
 reg     [5:0] build_core_dma_reader_fifo_wrport_adr = 6'd0;
-wire  [129:0] build_core_dma_reader_fifo_wrport_dat_r;
 wire  [129:0] build_core_dma_reader_fifo_wrport_dat_w;
 wire          build_core_dma_reader_fifo_wrport_we;
 wire   [23:0] build_core_dma_reader_length;
@@ -1306,7 +1317,6 @@ wire          build_core_dma_reader_res_fifo_syncfifo_readable;
 wire          build_core_dma_reader_res_fifo_syncfifo_we;
 wire          build_core_dma_reader_res_fifo_syncfifo_writable;
 reg     [5:0] build_core_dma_reader_res_fifo_wrport_adr = 6'd0;
-wire    [2:0] build_core_dma_reader_res_fifo_wrport_dat_r;
 wire    [2:0] build_core_dma_reader_res_fifo_wrport_dat_w;
 wire          build_core_dma_reader_res_fifo_wrport_we;
 wire          build_core_dma_reader_reset;
@@ -1380,7 +1390,6 @@ wire          build_core_dma_writer_fifo_syncfifo_readable;
 wire          build_core_dma_writer_fifo_syncfifo_we;
 wire          build_core_dma_writer_fifo_syncfifo_writable;
 reg     [5:0] build_core_dma_writer_fifo_wrport_adr = 6'd0;
-wire  [129:0] build_core_dma_writer_fifo_wrport_dat_r;
 wire  [129:0] build_core_dma_writer_fifo_wrport_dat_w;
 wire          build_core_dma_writer_fifo_wrport_we;
 wire   [23:0] build_core_dma_writer_litedramdmawriter_base;
@@ -1414,7 +1423,6 @@ reg   [127:0] build_core_dma_writer_sink_sink_payload_data = 128'd0;
 wire          build_core_dma_writer_sink_sink_ready;
 reg           build_core_dma_writer_sink_sink_valid = 1'd0;
 reg     [5:0] build_core_dma_wrport_adr = 6'd0;
-wire  [129:0] build_core_dma_wrport_dat_r;
 wire  [129:0] build_core_dma_wrport_dat_w;
 wire          build_core_dma_wrport_we;
 reg    [31:0] build_core_dr_id = 32'd0;
@@ -1667,7 +1675,6 @@ reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine0_twtpcon_count = 3'd0;
 reg           build_core_dynamicmcucore_sdram_bankmachine0_twtpcon_ready = 1'd0;
 wire          build_core_dynamicmcucore_sdram_bankmachine0_twtpcon_valid;
 reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine0_wrport_adr = 3'd0;
-wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine0_wrport_dat_r;
 wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine0_wrport_dat_w;
 wire          build_core_dynamicmcucore_sdram_bankmachine0_wrport_we;
 reg           build_core_dynamicmcucore_sdram_bankmachine1_auto_precharge = 1'd0;
@@ -1766,7 +1773,6 @@ reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine1_twtpcon_count = 3'd0;
 reg           build_core_dynamicmcucore_sdram_bankmachine1_twtpcon_ready = 1'd0;
 wire          build_core_dynamicmcucore_sdram_bankmachine1_twtpcon_valid;
 reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine1_wrport_adr = 3'd0;
-wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine1_wrport_dat_r;
 wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine1_wrport_dat_w;
 wire          build_core_dynamicmcucore_sdram_bankmachine1_wrport_we;
 reg           build_core_dynamicmcucore_sdram_bankmachine2_auto_precharge = 1'd0;
@@ -1865,7 +1871,6 @@ reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine2_twtpcon_count = 3'd0;
 reg           build_core_dynamicmcucore_sdram_bankmachine2_twtpcon_ready = 1'd0;
 wire          build_core_dynamicmcucore_sdram_bankmachine2_twtpcon_valid;
 reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine2_wrport_adr = 3'd0;
-wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine2_wrport_dat_r;
 wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine2_wrport_dat_w;
 wire          build_core_dynamicmcucore_sdram_bankmachine2_wrport_we;
 reg           build_core_dynamicmcucore_sdram_bankmachine3_auto_precharge = 1'd0;
@@ -1964,7 +1969,6 @@ reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine3_twtpcon_count = 3'd0;
 reg           build_core_dynamicmcucore_sdram_bankmachine3_twtpcon_ready = 1'd0;
 wire          build_core_dynamicmcucore_sdram_bankmachine3_twtpcon_valid;
 reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine3_wrport_adr = 3'd0;
-wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine3_wrport_dat_r;
 wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine3_wrport_dat_w;
 wire          build_core_dynamicmcucore_sdram_bankmachine3_wrport_we;
 reg           build_core_dynamicmcucore_sdram_bankmachine4_auto_precharge = 1'd0;
@@ -2063,7 +2067,6 @@ reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine4_twtpcon_count = 3'd0;
 reg           build_core_dynamicmcucore_sdram_bankmachine4_twtpcon_ready = 1'd0;
 wire          build_core_dynamicmcucore_sdram_bankmachine4_twtpcon_valid;
 reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine4_wrport_adr = 3'd0;
-wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine4_wrport_dat_r;
 wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine4_wrport_dat_w;
 wire          build_core_dynamicmcucore_sdram_bankmachine4_wrport_we;
 reg           build_core_dynamicmcucore_sdram_bankmachine5_auto_precharge = 1'd0;
@@ -2162,7 +2165,6 @@ reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine5_twtpcon_count = 3'd0;
 reg           build_core_dynamicmcucore_sdram_bankmachine5_twtpcon_ready = 1'd0;
 wire          build_core_dynamicmcucore_sdram_bankmachine5_twtpcon_valid;
 reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine5_wrport_adr = 3'd0;
-wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine5_wrport_dat_r;
 wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine5_wrport_dat_w;
 wire          build_core_dynamicmcucore_sdram_bankmachine5_wrport_we;
 reg           build_core_dynamicmcucore_sdram_bankmachine6_auto_precharge = 1'd0;
@@ -2261,7 +2263,6 @@ reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine6_twtpcon_count = 3'd0;
 reg           build_core_dynamicmcucore_sdram_bankmachine6_twtpcon_ready = 1'd0;
 wire          build_core_dynamicmcucore_sdram_bankmachine6_twtpcon_valid;
 reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine6_wrport_adr = 3'd0;
-wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine6_wrport_dat_r;
 wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine6_wrport_dat_w;
 wire          build_core_dynamicmcucore_sdram_bankmachine6_wrport_we;
 reg           build_core_dynamicmcucore_sdram_bankmachine7_auto_precharge = 1'd0;
@@ -2360,7 +2361,6 @@ reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine7_twtpcon_count = 3'd0;
 reg           build_core_dynamicmcucore_sdram_bankmachine7_twtpcon_ready = 1'd0;
 wire          build_core_dynamicmcucore_sdram_bankmachine7_twtpcon_valid;
 reg     [2:0] build_core_dynamicmcucore_sdram_bankmachine7_wrport_adr = 3'd0;
-wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine7_wrport_dat_r;
 wire   [23:0] build_core_dynamicmcucore_sdram_bankmachine7_wrport_dat_w;
 wire          build_core_dynamicmcucore_sdram_bankmachine7_wrport_we;
 wire          build_core_dynamicmcucore_sdram_cas_allowed;
@@ -3015,7 +3015,6 @@ wire          build_core_dynamicmcucore_uart_core_rx_fifo_syncfifo_readable;
 wire          build_core_dynamicmcucore_uart_core_rx_fifo_syncfifo_we;
 wire          build_core_dynamicmcucore_uart_core_rx_fifo_syncfifo_writable;
 reg     [3:0] build_core_dynamicmcucore_uart_core_rx_fifo_wrport_adr = 4'd0;
-wire    [9:0] build_core_dynamicmcucore_uart_core_rx_fifo_wrport_dat_r;
 wire    [9:0] build_core_dynamicmcucore_uart_core_rx_fifo_wrport_dat_w;
 wire          build_core_dynamicmcucore_uart_core_rx_fifo_wrport_we;
 wire          build_core_dynamicmcucore_uart_core_rx_pending;
@@ -3088,7 +3087,6 @@ wire          build_core_dynamicmcucore_uart_core_tx_fifo_syncfifo_readable;
 wire          build_core_dynamicmcucore_uart_core_tx_fifo_syncfifo_we;
 wire          build_core_dynamicmcucore_uart_core_tx_fifo_syncfifo_writable;
 reg     [3:0] build_core_dynamicmcucore_uart_core_tx_fifo_wrport_adr = 4'd0;
-wire    [9:0] build_core_dynamicmcucore_uart_core_tx_fifo_wrport_dat_r;
 wire    [9:0] build_core_dynamicmcucore_uart_core_tx_fifo_wrport_dat_w;
 wire          build_core_dynamicmcucore_uart_core_tx_fifo_wrport_we;
 wire          build_core_dynamicmcucore_uart_core_tx_pending;
@@ -3133,11 +3131,70 @@ wire          build_core_dynamicmcucore_wb_sdram_we;
 reg           build_core_dynamicmcucore_word_clr = 1'd0;
 reg           build_core_dynamicmcucore_word_inc = 1'd0;
 reg           build_core_dynamicmcucore_write_from_slave = 1'd0;
+reg     [7:0] build_core_enable_storage = 8'd0;
+reg           build_core_enable_wr_stb = 1'd0;
+reg           build_core_eventsourcelevel0_clear = 1'd0;
+wire          build_core_eventsourcelevel0_pending;
+wire          build_core_eventsourcelevel0_status;
+wire          build_core_eventsourcelevel0_trigger;
+reg           build_core_eventsourcelevel1_clear = 1'd0;
+wire          build_core_eventsourcelevel1_pending;
+wire          build_core_eventsourcelevel1_status;
+wire          build_core_eventsourcelevel1_trigger;
+reg           build_core_eventsourcelevel2_clear = 1'd0;
+wire          build_core_eventsourcelevel2_pending;
+wire          build_core_eventsourcelevel2_status;
+wire          build_core_eventsourcelevel2_trigger;
+reg           build_core_eventsourcelevel3_clear = 1'd0;
+wire          build_core_eventsourcelevel3_pending;
+wire          build_core_eventsourcelevel3_status;
+wire          build_core_eventsourcelevel3_trigger;
+reg           build_core_eventsourcelevel4_clear = 1'd0;
+wire          build_core_eventsourcelevel4_pending;
+wire          build_core_eventsourcelevel4_status;
+wire          build_core_eventsourcelevel4_trigger;
+reg           build_core_eventsourcelevel5_clear = 1'd0;
+wire          build_core_eventsourcelevel5_pending;
+wire          build_core_eventsourcelevel5_status;
+wire          build_core_eventsourcelevel5_trigger;
+reg           build_core_eventsourcelevel6_clear = 1'd0;
+wire          build_core_eventsourcelevel6_pending;
+wire          build_core_eventsourcelevel6_status;
+wire          build_core_eventsourcelevel6_trigger;
+reg           build_core_eventsourcelevel7_clear = 1'd0;
+wire          build_core_eventsourcelevel7_pending;
+wire          build_core_eventsourcelevel7_status;
+wire          build_core_eventsourcelevel7_trigger;
+wire          build_core_ext00;
+wire          build_core_ext01;
+wire          build_core_ext02;
+wire          build_core_ext10;
+wire          build_core_ext11;
+wire          build_core_ext12;
+wire          build_core_ext20;
+wire          build_core_ext21;
+wire          build_core_ext22;
+wire          build_core_ext30;
+wire          build_core_ext31;
+wire          build_core_ext32;
+wire          build_core_ext40;
+wire          build_core_ext41;
+wire          build_core_ext42;
+wire          build_core_ext50;
+wire          build_core_ext51;
+wire          build_core_ext52;
+wire          build_core_ext60;
+wire          build_core_ext61;
+wire          build_core_ext62;
+wire          build_core_ext70;
+wire          build_core_ext71;
+wire          build_core_ext72;
 wire          build_core_fall;
 reg           build_core_grant = 1'd0;
 reg           build_core_ic_reset = 1'd1;
 reg     [3:0] build_core_ir = 4'd1;
 reg     [3:0] build_core_ir_shift = 4'd0;
+wire          build_core_irq;
 reg    [21:0] build_core_leds_counter = 22'd0;
 reg           build_core_leds_hb = 1'd0;
 reg     [3:0] build_core_leds_storage = 4'd8;
@@ -3177,6 +3234,10 @@ reg     [1:0] build_core_mem_size = 2'd0;
 reg           build_core_mem_start = 1'd0;
 reg           build_core_mem_wr = 1'd0;
 reg     [3:0] build_core_nxt = 4'd0;
+wire          build_core_pending_rd_stb;
+reg     [7:0] build_core_pending_status = 8'd0;
+reg     [7:0] build_core_pending_wr_data = 8'd0;
+reg           build_core_pending_wr_stb = 1'd0;
 wire          build_core_port_litedramnativeportconverter_addr_changed;
 reg    [24:0] build_core_port_litedramnativeportconverter_cmd_addr = 25'd0;
 reg    [24:0] build_core_port_litedramnativeportconverter_cmd_addr_litedramcore_next_value0 = 25'd0;
@@ -3375,7 +3436,6 @@ wire          build_core_read_id_buffer_syncfifo_readable;
 wire          build_core_read_id_buffer_syncfifo_we;
 wire          build_core_read_id_buffer_syncfifo_writable;
 reg     [3:0] build_core_read_id_buffer_wrport_adr = 4'd0;
-wire    [5:0] build_core_read_id_buffer_wrport_dat_r;
 wire    [5:0] build_core_read_id_buffer_wrport_dat_w;
 wire          build_core_read_id_buffer_wrport_we;
 wire          build_core_read_pipe_valid_sink_first;
@@ -3463,7 +3523,6 @@ wire          build_core_read_r_buffer_syncfifo_readable;
 wire          build_core_read_r_buffer_syncfifo_we;
 wire          build_core_read_r_buffer_syncfifo_writable;
 reg     [3:0] build_core_read_r_buffer_wrport_adr = 4'd0;
-wire   [73:0] build_core_read_r_buffer_wrport_dat_r;
 wire   [73:0] build_core_read_r_buffer_wrport_dat_w;
 wire          build_core_read_r_buffer_wrport_we;
 wire          build_core_read_sink_sink_first;
@@ -3575,6 +3634,9 @@ reg     [3:0] build_core_sel = 4'd0;
 wire   [74:0] build_core_shifted;
 reg    [74:0] build_core_shreg = 75'd0;
 reg     [3:0] build_core_state = 4'd0;
+wire          build_core_status_rd_stb;
+reg     [7:0] build_core_status_status = 8'd0;
+reg           build_core_status_wr_stb = 1'd0;
 reg           build_core_tck_d = 1'd0;
 wire          build_core_tck_s;
 wire          build_core_tdi_s;
@@ -3637,7 +3699,6 @@ wire          build_core_write_id_buffer_syncfifo_readable;
 wire          build_core_write_id_buffer_syncfifo_we;
 wire          build_core_write_id_buffer_syncfifo_writable;
 reg     [3:0] build_core_write_id_buffer_wrport_adr = 4'd0;
-wire    [5:0] build_core_write_id_buffer_wrport_dat_r;
 wire    [5:0] build_core_write_id_buffer_wrport_dat_w;
 wire          build_core_write_id_buffer_wrport_we;
 wire          build_core_write_pipe_valid_sink_first;
@@ -3706,7 +3767,6 @@ wire          build_core_write_resp_buffer_syncfifo_readable;
 wire          build_core_write_resp_buffer_syncfifo_we;
 wire          build_core_write_resp_buffer_syncfifo_writable;
 reg     [3:0] build_core_write_resp_buffer_wrport_adr = 4'd0;
-wire    [7:0] build_core_write_resp_buffer_wrport_dat_r;
 wire    [7:0] build_core_write_resp_buffer_wrport_dat_w;
 wire          build_core_write_resp_buffer_wrport_we;
 wire          build_core_write_sink_sink_first;
@@ -3795,7 +3855,6 @@ wire          build_core_write_w_buffer_syncfifo_readable;
 wire          build_core_write_w_buffer_syncfifo_we;
 wire          build_core_write_w_buffer_syncfifo_writable;
 reg     [3:0] build_core_write_w_buffer_wrport_adr = 4'd0;
-wire   [79:0] build_core_write_w_buffer_wrport_dat_r;
 wire   [79:0] build_core_write_w_buffer_wrport_dat_w;
 wire          build_core_write_w_buffer_wrport_we;
 reg    [31:0] builder_basiclowerer_self = 32'd0;
@@ -3945,158 +4004,171 @@ reg           builder_csr_bankarray_csrbank3_engine_writer_offset_re = 1'd0;
 wire   [31:0] builder_csr_bankarray_csrbank3_engine_writer_offset_w;
 reg           builder_csr_bankarray_csrbank3_engine_writer_offset_we = 1'd0;
 wire          builder_csr_bankarray_csrbank3_sel;
-wire    [3:0] builder_csr_bankarray_csrbank4_out_r;
-reg           builder_csr_bankarray_csrbank4_out_re = 1'd0;
-wire    [3:0] builder_csr_bankarray_csrbank4_out_w;
-reg           builder_csr_bankarray_csrbank4_out_we = 1'd0;
+wire    [7:0] builder_csr_bankarray_csrbank4_ev_enable_r;
+reg           builder_csr_bankarray_csrbank4_ev_enable_re = 1'd0;
+wire    [7:0] builder_csr_bankarray_csrbank4_ev_enable_w;
+reg           builder_csr_bankarray_csrbank4_ev_enable_we = 1'd0;
+wire    [7:0] builder_csr_bankarray_csrbank4_ev_pending_r;
+reg           builder_csr_bankarray_csrbank4_ev_pending_re = 1'd0;
+wire    [7:0] builder_csr_bankarray_csrbank4_ev_pending_w;
+reg           builder_csr_bankarray_csrbank4_ev_pending_we = 1'd0;
+wire    [7:0] builder_csr_bankarray_csrbank4_ev_status_r;
+reg           builder_csr_bankarray_csrbank4_ev_status_re = 1'd0;
+wire    [7:0] builder_csr_bankarray_csrbank4_ev_status_w;
+reg           builder_csr_bankarray_csrbank4_ev_status_we = 1'd0;
 wire          builder_csr_bankarray_csrbank4_sel;
-wire    [3:0] builder_csr_bankarray_csrbank5_dfii_control_r;
-reg           builder_csr_bankarray_csrbank5_dfii_control_re = 1'd0;
-wire    [3:0] builder_csr_bankarray_csrbank5_dfii_control_w;
-reg           builder_csr_bankarray_csrbank5_dfii_control_we = 1'd0;
-wire   [13:0] builder_csr_bankarray_csrbank5_dfii_pi0_address_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi0_address_re = 1'd0;
-wire   [13:0] builder_csr_bankarray_csrbank5_dfii_pi0_address_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi0_address_we = 1'd0;
-wire    [2:0] builder_csr_bankarray_csrbank5_dfii_pi0_baddress_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi0_baddress_re = 1'd0;
-wire    [2:0] builder_csr_bankarray_csrbank5_dfii_pi0_baddress_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi0_baddress_we = 1'd0;
-wire    [7:0] builder_csr_bankarray_csrbank5_dfii_pi0_command_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi0_command_re = 1'd0;
-wire    [7:0] builder_csr_bankarray_csrbank5_dfii_pi0_command_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi0_command_we = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi0_rddata_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi0_rddata_re = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi0_rddata_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi0_rddata_we = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi0_wrdata_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi0_wrdata_re = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi0_wrdata_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi0_wrdata_we = 1'd0;
-wire   [13:0] builder_csr_bankarray_csrbank5_dfii_pi1_address_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi1_address_re = 1'd0;
-wire   [13:0] builder_csr_bankarray_csrbank5_dfii_pi1_address_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi1_address_we = 1'd0;
-wire    [2:0] builder_csr_bankarray_csrbank5_dfii_pi1_baddress_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi1_baddress_re = 1'd0;
-wire    [2:0] builder_csr_bankarray_csrbank5_dfii_pi1_baddress_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi1_baddress_we = 1'd0;
-wire    [7:0] builder_csr_bankarray_csrbank5_dfii_pi1_command_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi1_command_re = 1'd0;
-wire    [7:0] builder_csr_bankarray_csrbank5_dfii_pi1_command_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi1_command_we = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi1_rddata_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi1_rddata_re = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi1_rddata_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi1_rddata_we = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi1_wrdata_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi1_wrdata_re = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi1_wrdata_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi1_wrdata_we = 1'd0;
-wire   [13:0] builder_csr_bankarray_csrbank5_dfii_pi2_address_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi2_address_re = 1'd0;
-wire   [13:0] builder_csr_bankarray_csrbank5_dfii_pi2_address_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi2_address_we = 1'd0;
-wire    [2:0] builder_csr_bankarray_csrbank5_dfii_pi2_baddress_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi2_baddress_re = 1'd0;
-wire    [2:0] builder_csr_bankarray_csrbank5_dfii_pi2_baddress_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi2_baddress_we = 1'd0;
-wire    [7:0] builder_csr_bankarray_csrbank5_dfii_pi2_command_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi2_command_re = 1'd0;
-wire    [7:0] builder_csr_bankarray_csrbank5_dfii_pi2_command_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi2_command_we = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi2_rddata_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi2_rddata_re = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi2_rddata_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi2_rddata_we = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi2_wrdata_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi2_wrdata_re = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi2_wrdata_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi2_wrdata_we = 1'd0;
-wire   [13:0] builder_csr_bankarray_csrbank5_dfii_pi3_address_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi3_address_re = 1'd0;
-wire   [13:0] builder_csr_bankarray_csrbank5_dfii_pi3_address_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi3_address_we = 1'd0;
-wire    [2:0] builder_csr_bankarray_csrbank5_dfii_pi3_baddress_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi3_baddress_re = 1'd0;
-wire    [2:0] builder_csr_bankarray_csrbank5_dfii_pi3_baddress_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi3_baddress_we = 1'd0;
-wire    [7:0] builder_csr_bankarray_csrbank5_dfii_pi3_command_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi3_command_re = 1'd0;
-wire    [7:0] builder_csr_bankarray_csrbank5_dfii_pi3_command_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi3_command_we = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi3_rddata_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi3_rddata_re = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi3_rddata_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi3_rddata_we = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi3_wrdata_r;
-reg           builder_csr_bankarray_csrbank5_dfii_pi3_wrdata_re = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank5_dfii_pi3_wrdata_w;
-reg           builder_csr_bankarray_csrbank5_dfii_pi3_wrdata_we = 1'd0;
+wire    [3:0] builder_csr_bankarray_csrbank5_out_r;
+reg           builder_csr_bankarray_csrbank5_out_re = 1'd0;
+wire    [3:0] builder_csr_bankarray_csrbank5_out_w;
+reg           builder_csr_bankarray_csrbank5_out_we = 1'd0;
 wire          builder_csr_bankarray_csrbank5_sel;
-wire          builder_csr_bankarray_csrbank6_en_r;
-reg           builder_csr_bankarray_csrbank6_en_re = 1'd0;
-wire          builder_csr_bankarray_csrbank6_en_w;
-reg           builder_csr_bankarray_csrbank6_en_we = 1'd0;
-wire          builder_csr_bankarray_csrbank6_ev_enable_r;
-reg           builder_csr_bankarray_csrbank6_ev_enable_re = 1'd0;
-wire          builder_csr_bankarray_csrbank6_ev_enable_w;
-reg           builder_csr_bankarray_csrbank6_ev_enable_we = 1'd0;
-wire          builder_csr_bankarray_csrbank6_ev_pending_r;
-reg           builder_csr_bankarray_csrbank6_ev_pending_re = 1'd0;
-wire          builder_csr_bankarray_csrbank6_ev_pending_w;
-reg           builder_csr_bankarray_csrbank6_ev_pending_we = 1'd0;
-wire          builder_csr_bankarray_csrbank6_ev_status_r;
-reg           builder_csr_bankarray_csrbank6_ev_status_re = 1'd0;
-wire          builder_csr_bankarray_csrbank6_ev_status_w;
-reg           builder_csr_bankarray_csrbank6_ev_status_we = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank6_load_r;
-reg           builder_csr_bankarray_csrbank6_load_re = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank6_load_w;
-reg           builder_csr_bankarray_csrbank6_load_we = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank6_reload_r;
-reg           builder_csr_bankarray_csrbank6_reload_re = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank6_reload_w;
-reg           builder_csr_bankarray_csrbank6_reload_we = 1'd0;
+wire    [3:0] builder_csr_bankarray_csrbank6_dfii_control_r;
+reg           builder_csr_bankarray_csrbank6_dfii_control_re = 1'd0;
+wire    [3:0] builder_csr_bankarray_csrbank6_dfii_control_w;
+reg           builder_csr_bankarray_csrbank6_dfii_control_we = 1'd0;
+wire   [13:0] builder_csr_bankarray_csrbank6_dfii_pi0_address_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi0_address_re = 1'd0;
+wire   [13:0] builder_csr_bankarray_csrbank6_dfii_pi0_address_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi0_address_we = 1'd0;
+wire    [2:0] builder_csr_bankarray_csrbank6_dfii_pi0_baddress_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi0_baddress_re = 1'd0;
+wire    [2:0] builder_csr_bankarray_csrbank6_dfii_pi0_baddress_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi0_baddress_we = 1'd0;
+wire    [7:0] builder_csr_bankarray_csrbank6_dfii_pi0_command_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi0_command_re = 1'd0;
+wire    [7:0] builder_csr_bankarray_csrbank6_dfii_pi0_command_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi0_command_we = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi0_rddata_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi0_rddata_re = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi0_rddata_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi0_rddata_we = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi0_wrdata_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi0_wrdata_re = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi0_wrdata_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi0_wrdata_we = 1'd0;
+wire   [13:0] builder_csr_bankarray_csrbank6_dfii_pi1_address_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi1_address_re = 1'd0;
+wire   [13:0] builder_csr_bankarray_csrbank6_dfii_pi1_address_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi1_address_we = 1'd0;
+wire    [2:0] builder_csr_bankarray_csrbank6_dfii_pi1_baddress_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi1_baddress_re = 1'd0;
+wire    [2:0] builder_csr_bankarray_csrbank6_dfii_pi1_baddress_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi1_baddress_we = 1'd0;
+wire    [7:0] builder_csr_bankarray_csrbank6_dfii_pi1_command_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi1_command_re = 1'd0;
+wire    [7:0] builder_csr_bankarray_csrbank6_dfii_pi1_command_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi1_command_we = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi1_rddata_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi1_rddata_re = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi1_rddata_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi1_rddata_we = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi1_wrdata_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi1_wrdata_re = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi1_wrdata_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi1_wrdata_we = 1'd0;
+wire   [13:0] builder_csr_bankarray_csrbank6_dfii_pi2_address_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi2_address_re = 1'd0;
+wire   [13:0] builder_csr_bankarray_csrbank6_dfii_pi2_address_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi2_address_we = 1'd0;
+wire    [2:0] builder_csr_bankarray_csrbank6_dfii_pi2_baddress_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi2_baddress_re = 1'd0;
+wire    [2:0] builder_csr_bankarray_csrbank6_dfii_pi2_baddress_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi2_baddress_we = 1'd0;
+wire    [7:0] builder_csr_bankarray_csrbank6_dfii_pi2_command_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi2_command_re = 1'd0;
+wire    [7:0] builder_csr_bankarray_csrbank6_dfii_pi2_command_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi2_command_we = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi2_rddata_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi2_rddata_re = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi2_rddata_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi2_rddata_we = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi2_wrdata_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi2_wrdata_re = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi2_wrdata_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi2_wrdata_we = 1'd0;
+wire   [13:0] builder_csr_bankarray_csrbank6_dfii_pi3_address_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi3_address_re = 1'd0;
+wire   [13:0] builder_csr_bankarray_csrbank6_dfii_pi3_address_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi3_address_we = 1'd0;
+wire    [2:0] builder_csr_bankarray_csrbank6_dfii_pi3_baddress_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi3_baddress_re = 1'd0;
+wire    [2:0] builder_csr_bankarray_csrbank6_dfii_pi3_baddress_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi3_baddress_we = 1'd0;
+wire    [7:0] builder_csr_bankarray_csrbank6_dfii_pi3_command_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi3_command_re = 1'd0;
+wire    [7:0] builder_csr_bankarray_csrbank6_dfii_pi3_command_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi3_command_we = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi3_rddata_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi3_rddata_re = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi3_rddata_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi3_rddata_we = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi3_wrdata_r;
+reg           builder_csr_bankarray_csrbank6_dfii_pi3_wrdata_re = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank6_dfii_pi3_wrdata_w;
+reg           builder_csr_bankarray_csrbank6_dfii_pi3_wrdata_we = 1'd0;
 wire          builder_csr_bankarray_csrbank6_sel;
-wire          builder_csr_bankarray_csrbank6_update_value_r;
-reg           builder_csr_bankarray_csrbank6_update_value_re = 1'd0;
-wire          builder_csr_bankarray_csrbank6_update_value_w;
-reg           builder_csr_bankarray_csrbank6_update_value_we = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank6_value_r;
-reg           builder_csr_bankarray_csrbank6_value_re = 1'd0;
-wire   [31:0] builder_csr_bankarray_csrbank6_value_w;
-reg           builder_csr_bankarray_csrbank6_value_we = 1'd0;
-wire    [1:0] builder_csr_bankarray_csrbank7_ev_enable_r;
+wire          builder_csr_bankarray_csrbank7_en_r;
+reg           builder_csr_bankarray_csrbank7_en_re = 1'd0;
+wire          builder_csr_bankarray_csrbank7_en_w;
+reg           builder_csr_bankarray_csrbank7_en_we = 1'd0;
+wire          builder_csr_bankarray_csrbank7_ev_enable_r;
 reg           builder_csr_bankarray_csrbank7_ev_enable_re = 1'd0;
-wire    [1:0] builder_csr_bankarray_csrbank7_ev_enable_w;
+wire          builder_csr_bankarray_csrbank7_ev_enable_w;
 reg           builder_csr_bankarray_csrbank7_ev_enable_we = 1'd0;
-wire    [1:0] builder_csr_bankarray_csrbank7_ev_pending_r;
+wire          builder_csr_bankarray_csrbank7_ev_pending_r;
 reg           builder_csr_bankarray_csrbank7_ev_pending_re = 1'd0;
-wire    [1:0] builder_csr_bankarray_csrbank7_ev_pending_w;
+wire          builder_csr_bankarray_csrbank7_ev_pending_w;
 reg           builder_csr_bankarray_csrbank7_ev_pending_we = 1'd0;
-wire    [1:0] builder_csr_bankarray_csrbank7_ev_status_r;
+wire          builder_csr_bankarray_csrbank7_ev_status_r;
 reg           builder_csr_bankarray_csrbank7_ev_status_re = 1'd0;
-wire    [1:0] builder_csr_bankarray_csrbank7_ev_status_w;
+wire          builder_csr_bankarray_csrbank7_ev_status_w;
 reg           builder_csr_bankarray_csrbank7_ev_status_we = 1'd0;
-wire          builder_csr_bankarray_csrbank7_rxempty_r;
-reg           builder_csr_bankarray_csrbank7_rxempty_re = 1'd0;
-wire          builder_csr_bankarray_csrbank7_rxempty_w;
-reg           builder_csr_bankarray_csrbank7_rxempty_we = 1'd0;
-wire          builder_csr_bankarray_csrbank7_rxfull_r;
-reg           builder_csr_bankarray_csrbank7_rxfull_re = 1'd0;
-wire          builder_csr_bankarray_csrbank7_rxfull_w;
-reg           builder_csr_bankarray_csrbank7_rxfull_we = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank7_load_r;
+reg           builder_csr_bankarray_csrbank7_load_re = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank7_load_w;
+reg           builder_csr_bankarray_csrbank7_load_we = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank7_reload_r;
+reg           builder_csr_bankarray_csrbank7_reload_re = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank7_reload_w;
+reg           builder_csr_bankarray_csrbank7_reload_we = 1'd0;
 wire          builder_csr_bankarray_csrbank7_sel;
-wire          builder_csr_bankarray_csrbank7_txempty_r;
-reg           builder_csr_bankarray_csrbank7_txempty_re = 1'd0;
-wire          builder_csr_bankarray_csrbank7_txempty_w;
-reg           builder_csr_bankarray_csrbank7_txempty_we = 1'd0;
-wire          builder_csr_bankarray_csrbank7_txfull_r;
-reg           builder_csr_bankarray_csrbank7_txfull_re = 1'd0;
-wire          builder_csr_bankarray_csrbank7_txfull_w;
-reg           builder_csr_bankarray_csrbank7_txfull_we = 1'd0;
+wire          builder_csr_bankarray_csrbank7_update_value_r;
+reg           builder_csr_bankarray_csrbank7_update_value_re = 1'd0;
+wire          builder_csr_bankarray_csrbank7_update_value_w;
+reg           builder_csr_bankarray_csrbank7_update_value_we = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank7_value_r;
+reg           builder_csr_bankarray_csrbank7_value_re = 1'd0;
+wire   [31:0] builder_csr_bankarray_csrbank7_value_w;
+reg           builder_csr_bankarray_csrbank7_value_we = 1'd0;
+wire    [1:0] builder_csr_bankarray_csrbank8_ev_enable_r;
+reg           builder_csr_bankarray_csrbank8_ev_enable_re = 1'd0;
+wire    [1:0] builder_csr_bankarray_csrbank8_ev_enable_w;
+reg           builder_csr_bankarray_csrbank8_ev_enable_we = 1'd0;
+wire    [1:0] builder_csr_bankarray_csrbank8_ev_pending_r;
+reg           builder_csr_bankarray_csrbank8_ev_pending_re = 1'd0;
+wire    [1:0] builder_csr_bankarray_csrbank8_ev_pending_w;
+reg           builder_csr_bankarray_csrbank8_ev_pending_we = 1'd0;
+wire    [1:0] builder_csr_bankarray_csrbank8_ev_status_r;
+reg           builder_csr_bankarray_csrbank8_ev_status_re = 1'd0;
+wire    [1:0] builder_csr_bankarray_csrbank8_ev_status_w;
+reg           builder_csr_bankarray_csrbank8_ev_status_we = 1'd0;
+wire          builder_csr_bankarray_csrbank8_rxempty_r;
+reg           builder_csr_bankarray_csrbank8_rxempty_re = 1'd0;
+wire          builder_csr_bankarray_csrbank8_rxempty_w;
+reg           builder_csr_bankarray_csrbank8_rxempty_we = 1'd0;
+wire          builder_csr_bankarray_csrbank8_rxfull_r;
+reg           builder_csr_bankarray_csrbank8_rxfull_re = 1'd0;
+wire          builder_csr_bankarray_csrbank8_rxfull_w;
+reg           builder_csr_bankarray_csrbank8_rxfull_we = 1'd0;
+wire          builder_csr_bankarray_csrbank8_sel;
+wire          builder_csr_bankarray_csrbank8_txempty_r;
+reg           builder_csr_bankarray_csrbank8_txempty_re = 1'd0;
+wire          builder_csr_bankarray_csrbank8_txempty_w;
+reg           builder_csr_bankarray_csrbank8_txempty_we = 1'd0;
+wire          builder_csr_bankarray_csrbank8_txfull_r;
+reg           builder_csr_bankarray_csrbank8_txfull_re = 1'd0;
+wire          builder_csr_bankarray_csrbank8_txfull_w;
+reg           builder_csr_bankarray_csrbank8_txfull_we = 1'd0;
 wire    [7:0] builder_csr_bankarray_dat_r;
 wire   [13:0] builder_csr_bankarray_interface0_bank_bus_adr;
 reg    [31:0] builder_csr_bankarray_interface0_bank_bus_dat_r = 32'd0;
@@ -4138,6 +4210,11 @@ reg    [31:0] builder_csr_bankarray_interface7_bank_bus_dat_r = 32'd0;
 wire   [31:0] builder_csr_bankarray_interface7_bank_bus_dat_w;
 wire          builder_csr_bankarray_interface7_bank_bus_re;
 wire          builder_csr_bankarray_interface7_bank_bus_we;
+wire   [13:0] builder_csr_bankarray_interface8_bank_bus_adr;
+reg    [31:0] builder_csr_bankarray_interface8_bank_bus_dat_r = 32'd0;
+wire   [31:0] builder_csr_bankarray_interface8_bank_bus_dat_w;
+wire          builder_csr_bankarray_interface8_bank_bus_re;
+wire          builder_csr_bankarray_interface8_bank_bus_we;
 wire          builder_csr_bankarray_sel;
 reg           builder_csr_bankarray_sel_r = 1'd0;
 wire   [13:0] builder_csr_bankarray_sram_bus_adr;
@@ -4581,6 +4658,7 @@ assign m_axis_tuser = build_core_m_axis_param_user;
 assign build_core_dynamicmcucore_dynamicmcucore_bus_error = builder_error;
 always @(*) begin
     build_core_dynamicmcucore_dynamicmcucore_interrupt = 32'd0;
+    build_core_dynamicmcucore_dynamicmcucore_interrupt[2] = build_core_irq;
     build_core_dynamicmcucore_dynamicmcucore_interrupt[0] = build_core_dynamicmcucore_dynamicmcucore_irq;
     build_core_dynamicmcucore_dynamicmcucore_interrupt[1] = build_core_dynamicmcucore_uart_core_irq;
 end
@@ -10978,6 +11056,95 @@ always @(*) begin
     leds[3] = 1'd0;
     leds[7:4] = build_core_leds_storage;
 end
+assign build_core_eventsourcelevel0_trigger = ext_irq[0];
+assign build_core_eventsourcelevel1_trigger = ext_irq[1];
+assign build_core_eventsourcelevel2_trigger = ext_irq[2];
+assign build_core_eventsourcelevel3_trigger = ext_irq[3];
+assign build_core_eventsourcelevel4_trigger = ext_irq[4];
+assign build_core_eventsourcelevel5_trigger = ext_irq[5];
+assign build_core_eventsourcelevel6_trigger = ext_irq[6];
+assign build_core_eventsourcelevel7_trigger = ext_irq[7];
+assign build_core_ext00 = build_core_eventsourcelevel0_status;
+assign build_core_ext01 = build_core_eventsourcelevel0_pending;
+always @(*) begin
+    build_core_eventsourcelevel0_clear = 1'd0;
+    if ((build_core_pending_wr_stb & build_core_pending_wr_data[0])) begin
+        build_core_eventsourcelevel0_clear = 1'd1;
+    end
+end
+assign build_core_ext10 = build_core_eventsourcelevel1_status;
+assign build_core_ext11 = build_core_eventsourcelevel1_pending;
+always @(*) begin
+    build_core_eventsourcelevel1_clear = 1'd0;
+    if ((build_core_pending_wr_stb & build_core_pending_wr_data[1])) begin
+        build_core_eventsourcelevel1_clear = 1'd1;
+    end
+end
+assign build_core_ext20 = build_core_eventsourcelevel2_status;
+assign build_core_ext21 = build_core_eventsourcelevel2_pending;
+always @(*) begin
+    build_core_eventsourcelevel2_clear = 1'd0;
+    if ((build_core_pending_wr_stb & build_core_pending_wr_data[2])) begin
+        build_core_eventsourcelevel2_clear = 1'd1;
+    end
+end
+assign build_core_ext30 = build_core_eventsourcelevel3_status;
+assign build_core_ext31 = build_core_eventsourcelevel3_pending;
+always @(*) begin
+    build_core_eventsourcelevel3_clear = 1'd0;
+    if ((build_core_pending_wr_stb & build_core_pending_wr_data[3])) begin
+        build_core_eventsourcelevel3_clear = 1'd1;
+    end
+end
+assign build_core_ext40 = build_core_eventsourcelevel4_status;
+assign build_core_ext41 = build_core_eventsourcelevel4_pending;
+always @(*) begin
+    build_core_eventsourcelevel4_clear = 1'd0;
+    if ((build_core_pending_wr_stb & build_core_pending_wr_data[4])) begin
+        build_core_eventsourcelevel4_clear = 1'd1;
+    end
+end
+assign build_core_ext50 = build_core_eventsourcelevel5_status;
+assign build_core_ext51 = build_core_eventsourcelevel5_pending;
+always @(*) begin
+    build_core_eventsourcelevel5_clear = 1'd0;
+    if ((build_core_pending_wr_stb & build_core_pending_wr_data[5])) begin
+        build_core_eventsourcelevel5_clear = 1'd1;
+    end
+end
+assign build_core_ext60 = build_core_eventsourcelevel6_status;
+assign build_core_ext61 = build_core_eventsourcelevel6_pending;
+always @(*) begin
+    build_core_eventsourcelevel6_clear = 1'd0;
+    if ((build_core_pending_wr_stb & build_core_pending_wr_data[6])) begin
+        build_core_eventsourcelevel6_clear = 1'd1;
+    end
+end
+assign build_core_ext70 = build_core_eventsourcelevel7_status;
+assign build_core_ext71 = build_core_eventsourcelevel7_pending;
+always @(*) begin
+    build_core_eventsourcelevel7_clear = 1'd0;
+    if ((build_core_pending_wr_stb & build_core_pending_wr_data[7])) begin
+        build_core_eventsourcelevel7_clear = 1'd1;
+    end
+end
+assign build_core_irq = ((((((((build_core_pending_status[0] & build_core_enable_storage[0]) | (build_core_pending_status[1] & build_core_enable_storage[1])) | (build_core_pending_status[2] & build_core_enable_storage[2])) | (build_core_pending_status[3] & build_core_enable_storage[3])) | (build_core_pending_status[4] & build_core_enable_storage[4])) | (build_core_pending_status[5] & build_core_enable_storage[5])) | (build_core_pending_status[6] & build_core_enable_storage[6])) | (build_core_pending_status[7] & build_core_enable_storage[7]));
+assign build_core_eventsourcelevel0_status = build_core_eventsourcelevel0_trigger;
+assign build_core_eventsourcelevel0_pending = build_core_eventsourcelevel0_trigger;
+assign build_core_eventsourcelevel1_status = build_core_eventsourcelevel1_trigger;
+assign build_core_eventsourcelevel1_pending = build_core_eventsourcelevel1_trigger;
+assign build_core_eventsourcelevel2_status = build_core_eventsourcelevel2_trigger;
+assign build_core_eventsourcelevel2_pending = build_core_eventsourcelevel2_trigger;
+assign build_core_eventsourcelevel3_status = build_core_eventsourcelevel3_trigger;
+assign build_core_eventsourcelevel3_pending = build_core_eventsourcelevel3_trigger;
+assign build_core_eventsourcelevel4_status = build_core_eventsourcelevel4_trigger;
+assign build_core_eventsourcelevel4_pending = build_core_eventsourcelevel4_trigger;
+assign build_core_eventsourcelevel5_status = build_core_eventsourcelevel5_trigger;
+assign build_core_eventsourcelevel5_pending = build_core_eventsourcelevel5_trigger;
+assign build_core_eventsourcelevel6_status = build_core_eventsourcelevel6_trigger;
+assign build_core_eventsourcelevel6_pending = build_core_eventsourcelevel6_trigger;
+assign build_core_eventsourcelevel7_status = build_core_eventsourcelevel7_trigger;
+assign build_core_eventsourcelevel7_pending = build_core_eventsourcelevel7_trigger;
 always @(*) begin
     builder_csr_data_width = 1'd0;
     builder_csr_data_width = 1'd0;
@@ -11461,7 +11628,70 @@ assign builder_csr_bankarray_csrbank3_engine_writer_offset_w = build_core_dma_wr
 assign build_core_dma_writer_litedramdmawriter_offset_rd_stb = builder_csr_bankarray_csrbank3_engine_writer_offset_we;
 assign builder_csr_bankarray_csrbank3_cycles_w = build_core_dma_status;
 assign build_core_dma_rd_stb = builder_csr_bankarray_csrbank3_cycles_we;
-assign builder_csr_bankarray_sel = (builder_csr_bankarray_sram_bus_adr[13:9] == 3'd4);
+assign builder_csr_bankarray_csrbank4_sel = (builder_csr_bankarray_interface4_bank_bus_adr[13:9] == 3'd4);
+assign builder_csr_bankarray_csrbank4_ev_status_r = builder_csr_bankarray_interface4_bank_bus_dat_w[7:0];
+always @(*) begin
+    builder_csr_bankarray_csrbank4_ev_status_re = 1'd0;
+    builder_csr_bankarray_csrbank4_ev_status_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank4_sel & (builder_csr_bankarray_interface4_bank_bus_adr[8:0] == 1'd0))) begin
+        builder_csr_bankarray_csrbank4_ev_status_re = builder_csr_bankarray_interface4_bank_bus_we;
+        builder_csr_bankarray_csrbank4_ev_status_we = builder_csr_bankarray_interface4_bank_bus_re;
+    end
+end
+assign builder_csr_bankarray_csrbank4_ev_pending_r = builder_csr_bankarray_interface4_bank_bus_dat_w[7:0];
+always @(*) begin
+    builder_csr_bankarray_csrbank4_ev_pending_re = 1'd0;
+    builder_csr_bankarray_csrbank4_ev_pending_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank4_sel & (builder_csr_bankarray_interface4_bank_bus_adr[8:0] == 1'd1))) begin
+        builder_csr_bankarray_csrbank4_ev_pending_re = builder_csr_bankarray_interface4_bank_bus_we;
+        builder_csr_bankarray_csrbank4_ev_pending_we = builder_csr_bankarray_interface4_bank_bus_re;
+    end
+end
+assign builder_csr_bankarray_csrbank4_ev_enable_r = builder_csr_bankarray_interface4_bank_bus_dat_w[7:0];
+always @(*) begin
+    builder_csr_bankarray_csrbank4_ev_enable_re = 1'd0;
+    builder_csr_bankarray_csrbank4_ev_enable_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank4_sel & (builder_csr_bankarray_interface4_bank_bus_adr[8:0] == 2'd2))) begin
+        builder_csr_bankarray_csrbank4_ev_enable_re = builder_csr_bankarray_interface4_bank_bus_we;
+        builder_csr_bankarray_csrbank4_ev_enable_we = builder_csr_bankarray_interface4_bank_bus_re;
+    end
+end
+always @(*) begin
+    build_core_status_status = 8'd0;
+    build_core_status_status[0] = build_core_ext00;
+    build_core_status_status[1] = build_core_ext10;
+    build_core_status_status[2] = build_core_ext20;
+    build_core_status_status[3] = build_core_ext30;
+    build_core_status_status[4] = build_core_ext40;
+    build_core_status_status[5] = build_core_ext50;
+    build_core_status_status[6] = build_core_ext60;
+    build_core_status_status[7] = build_core_ext70;
+end
+assign builder_csr_bankarray_csrbank4_ev_status_w = build_core_status_status;
+assign build_core_status_rd_stb = builder_csr_bankarray_csrbank4_ev_status_we;
+always @(*) begin
+    build_core_pending_status = 8'd0;
+    build_core_pending_status[0] = build_core_ext01;
+    build_core_pending_status[1] = build_core_ext11;
+    build_core_pending_status[2] = build_core_ext21;
+    build_core_pending_status[3] = build_core_ext31;
+    build_core_pending_status[4] = build_core_ext41;
+    build_core_pending_status[5] = build_core_ext51;
+    build_core_pending_status[6] = build_core_ext61;
+    build_core_pending_status[7] = build_core_ext71;
+end
+assign builder_csr_bankarray_csrbank4_ev_pending_w = build_core_pending_status;
+assign build_core_pending_rd_stb = builder_csr_bankarray_csrbank4_ev_pending_we;
+assign build_core_ext02 = build_core_enable_storage[0];
+assign build_core_ext12 = build_core_enable_storage[1];
+assign build_core_ext22 = build_core_enable_storage[2];
+assign build_core_ext32 = build_core_enable_storage[3];
+assign build_core_ext42 = build_core_enable_storage[4];
+assign build_core_ext52 = build_core_enable_storage[5];
+assign build_core_ext62 = build_core_enable_storage[6];
+assign build_core_ext72 = build_core_enable_storage[7];
+assign builder_csr_bankarray_csrbank4_ev_enable_w = build_core_enable_storage;
+assign builder_csr_bankarray_sel = (builder_csr_bankarray_sram_bus_adr[13:9] == 3'd5);
 always @(*) begin
     builder_csr_bankarray_sram_bus_dat_r = 32'd0;
     if (builder_csr_bankarray_sel_r) begin
@@ -11469,248 +11699,248 @@ always @(*) begin
     end
 end
 assign builder_csr_bankarray_adr = builder_csr_bankarray_sram_bus_adr[4:0];
-assign builder_csr_bankarray_csrbank4_sel = (builder_csr_bankarray_interface4_bank_bus_adr[13:9] == 3'd5);
-assign builder_csr_bankarray_csrbank4_out_r = builder_csr_bankarray_interface4_bank_bus_dat_w[3:0];
-always @(*) begin
-    builder_csr_bankarray_csrbank4_out_re = 1'd0;
-    builder_csr_bankarray_csrbank4_out_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank4_sel & (builder_csr_bankarray_interface4_bank_bus_adr[8:0] == 1'd0))) begin
-        builder_csr_bankarray_csrbank4_out_re = builder_csr_bankarray_interface4_bank_bus_we;
-        builder_csr_bankarray_csrbank4_out_we = builder_csr_bankarray_interface4_bank_bus_re;
-    end
-end
-assign builder_csr_bankarray_csrbank4_out_w = build_core_leds_storage;
 assign builder_csr_bankarray_csrbank5_sel = (builder_csr_bankarray_interface5_bank_bus_adr[13:9] == 3'd6);
-assign builder_csr_bankarray_csrbank5_dfii_control_r = builder_csr_bankarray_interface5_bank_bus_dat_w[3:0];
+assign builder_csr_bankarray_csrbank5_out_r = builder_csr_bankarray_interface5_bank_bus_dat_w[3:0];
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_control_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_control_we = 1'd0;
+    builder_csr_bankarray_csrbank5_out_re = 1'd0;
+    builder_csr_bankarray_csrbank5_out_we = 1'd0;
     if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 1'd0))) begin
-        builder_csr_bankarray_csrbank5_dfii_control_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_control_we = builder_csr_bankarray_interface5_bank_bus_re;
+        builder_csr_bankarray_csrbank5_out_re = builder_csr_bankarray_interface5_bank_bus_we;
+        builder_csr_bankarray_csrbank5_out_we = builder_csr_bankarray_interface5_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi0_command_r = builder_csr_bankarray_interface5_bank_bus_dat_w[7:0];
+assign builder_csr_bankarray_csrbank5_out_w = build_core_leds_storage;
+assign builder_csr_bankarray_csrbank6_sel = (builder_csr_bankarray_interface6_bank_bus_adr[13:9] == 3'd7);
+assign builder_csr_bankarray_csrbank6_dfii_control_r = builder_csr_bankarray_interface6_bank_bus_dat_w[3:0];
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi0_command_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi0_command_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 1'd1))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi0_command_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi0_command_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_control_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_control_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 1'd0))) begin
+        builder_csr_bankarray_csrbank6_dfii_control_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_control_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign build_core_dynamicmcucore_sdram_phaseinjector0_command_issue_r = builder_csr_bankarray_interface5_bank_bus_dat_w[0];
+assign builder_csr_bankarray_csrbank6_dfii_pi0_command_r = builder_csr_bankarray_interface6_bank_bus_dat_w[7:0];
+always @(*) begin
+    builder_csr_bankarray_csrbank6_dfii_pi0_command_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi0_command_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 1'd1))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi0_command_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi0_command_we = builder_csr_bankarray_interface6_bank_bus_re;
+    end
+end
+assign build_core_dynamicmcucore_sdram_phaseinjector0_command_issue_r = builder_csr_bankarray_interface6_bank_bus_dat_w[0];
 always @(*) begin
     build_core_dynamicmcucore_sdram_phaseinjector0_command_issue_re = 1'd0;
     build_core_dynamicmcucore_sdram_phaseinjector0_command_issue_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 2'd2))) begin
-        build_core_dynamicmcucore_sdram_phaseinjector0_command_issue_re = builder_csr_bankarray_interface5_bank_bus_we;
-        build_core_dynamicmcucore_sdram_phaseinjector0_command_issue_we = builder_csr_bankarray_interface5_bank_bus_re;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 2'd2))) begin
+        build_core_dynamicmcucore_sdram_phaseinjector0_command_issue_re = builder_csr_bankarray_interface6_bank_bus_we;
+        build_core_dynamicmcucore_sdram_phaseinjector0_command_issue_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi0_address_r = builder_csr_bankarray_interface5_bank_bus_dat_w[13:0];
+assign builder_csr_bankarray_csrbank6_dfii_pi0_address_r = builder_csr_bankarray_interface6_bank_bus_dat_w[13:0];
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi0_address_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi0_address_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 2'd3))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi0_address_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi0_address_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi0_address_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi0_address_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 2'd3))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi0_address_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi0_address_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi0_baddress_r = builder_csr_bankarray_interface5_bank_bus_dat_w[2:0];
+assign builder_csr_bankarray_csrbank6_dfii_pi0_baddress_r = builder_csr_bankarray_interface6_bank_bus_dat_w[2:0];
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi0_baddress_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi0_baddress_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 3'd4))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi0_baddress_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi0_baddress_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi0_baddress_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi0_baddress_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 3'd4))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi0_baddress_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi0_baddress_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi0_wrdata_r = builder_csr_bankarray_interface5_bank_bus_dat_w;
+assign builder_csr_bankarray_csrbank6_dfii_pi0_wrdata_r = builder_csr_bankarray_interface6_bank_bus_dat_w;
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi0_wrdata_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi0_wrdata_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 3'd5))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi0_wrdata_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi0_wrdata_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi0_wrdata_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi0_wrdata_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 3'd5))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi0_wrdata_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi0_wrdata_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi0_rddata_r = builder_csr_bankarray_interface5_bank_bus_dat_w;
+assign builder_csr_bankarray_csrbank6_dfii_pi0_rddata_r = builder_csr_bankarray_interface6_bank_bus_dat_w;
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi0_rddata_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi0_rddata_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 3'd6))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi0_rddata_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi0_rddata_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi0_rddata_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi0_rddata_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 3'd6))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi0_rddata_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi0_rddata_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi1_command_r = builder_csr_bankarray_interface5_bank_bus_dat_w[7:0];
+assign builder_csr_bankarray_csrbank6_dfii_pi1_command_r = builder_csr_bankarray_interface6_bank_bus_dat_w[7:0];
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi1_command_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi1_command_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 3'd7))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi1_command_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi1_command_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi1_command_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi1_command_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 3'd7))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi1_command_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi1_command_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign build_core_dynamicmcucore_sdram_phaseinjector1_command_issue_r = builder_csr_bankarray_interface5_bank_bus_dat_w[0];
+assign build_core_dynamicmcucore_sdram_phaseinjector1_command_issue_r = builder_csr_bankarray_interface6_bank_bus_dat_w[0];
 always @(*) begin
     build_core_dynamicmcucore_sdram_phaseinjector1_command_issue_re = 1'd0;
     build_core_dynamicmcucore_sdram_phaseinjector1_command_issue_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 4'd8))) begin
-        build_core_dynamicmcucore_sdram_phaseinjector1_command_issue_re = builder_csr_bankarray_interface5_bank_bus_we;
-        build_core_dynamicmcucore_sdram_phaseinjector1_command_issue_we = builder_csr_bankarray_interface5_bank_bus_re;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 4'd8))) begin
+        build_core_dynamicmcucore_sdram_phaseinjector1_command_issue_re = builder_csr_bankarray_interface6_bank_bus_we;
+        build_core_dynamicmcucore_sdram_phaseinjector1_command_issue_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi1_address_r = builder_csr_bankarray_interface5_bank_bus_dat_w[13:0];
+assign builder_csr_bankarray_csrbank6_dfii_pi1_address_r = builder_csr_bankarray_interface6_bank_bus_dat_w[13:0];
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi1_address_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi1_address_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 4'd9))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi1_address_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi1_address_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi1_address_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi1_address_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 4'd9))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi1_address_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi1_address_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi1_baddress_r = builder_csr_bankarray_interface5_bank_bus_dat_w[2:0];
+assign builder_csr_bankarray_csrbank6_dfii_pi1_baddress_r = builder_csr_bankarray_interface6_bank_bus_dat_w[2:0];
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi1_baddress_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi1_baddress_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 4'd10))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi1_baddress_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi1_baddress_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi1_baddress_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi1_baddress_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 4'd10))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi1_baddress_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi1_baddress_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi1_wrdata_r = builder_csr_bankarray_interface5_bank_bus_dat_w;
+assign builder_csr_bankarray_csrbank6_dfii_pi1_wrdata_r = builder_csr_bankarray_interface6_bank_bus_dat_w;
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi1_wrdata_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi1_wrdata_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 4'd11))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi1_wrdata_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi1_wrdata_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi1_wrdata_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi1_wrdata_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 4'd11))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi1_wrdata_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi1_wrdata_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi1_rddata_r = builder_csr_bankarray_interface5_bank_bus_dat_w;
+assign builder_csr_bankarray_csrbank6_dfii_pi1_rddata_r = builder_csr_bankarray_interface6_bank_bus_dat_w;
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi1_rddata_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi1_rddata_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 4'd12))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi1_rddata_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi1_rddata_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi1_rddata_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi1_rddata_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 4'd12))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi1_rddata_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi1_rddata_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi2_command_r = builder_csr_bankarray_interface5_bank_bus_dat_w[7:0];
+assign builder_csr_bankarray_csrbank6_dfii_pi2_command_r = builder_csr_bankarray_interface6_bank_bus_dat_w[7:0];
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi2_command_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi2_command_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 4'd13))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi2_command_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi2_command_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi2_command_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi2_command_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 4'd13))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi2_command_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi2_command_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign build_core_dynamicmcucore_sdram_phaseinjector2_command_issue_r = builder_csr_bankarray_interface5_bank_bus_dat_w[0];
+assign build_core_dynamicmcucore_sdram_phaseinjector2_command_issue_r = builder_csr_bankarray_interface6_bank_bus_dat_w[0];
 always @(*) begin
     build_core_dynamicmcucore_sdram_phaseinjector2_command_issue_re = 1'd0;
     build_core_dynamicmcucore_sdram_phaseinjector2_command_issue_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 4'd14))) begin
-        build_core_dynamicmcucore_sdram_phaseinjector2_command_issue_re = builder_csr_bankarray_interface5_bank_bus_we;
-        build_core_dynamicmcucore_sdram_phaseinjector2_command_issue_we = builder_csr_bankarray_interface5_bank_bus_re;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 4'd14))) begin
+        build_core_dynamicmcucore_sdram_phaseinjector2_command_issue_re = builder_csr_bankarray_interface6_bank_bus_we;
+        build_core_dynamicmcucore_sdram_phaseinjector2_command_issue_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi2_address_r = builder_csr_bankarray_interface5_bank_bus_dat_w[13:0];
+assign builder_csr_bankarray_csrbank6_dfii_pi2_address_r = builder_csr_bankarray_interface6_bank_bus_dat_w[13:0];
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi2_address_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi2_address_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 4'd15))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi2_address_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi2_address_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi2_address_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi2_address_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 4'd15))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi2_address_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi2_address_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi2_baddress_r = builder_csr_bankarray_interface5_bank_bus_dat_w[2:0];
+assign builder_csr_bankarray_csrbank6_dfii_pi2_baddress_r = builder_csr_bankarray_interface6_bank_bus_dat_w[2:0];
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi2_baddress_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi2_baddress_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 5'd16))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi2_baddress_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi2_baddress_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi2_baddress_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi2_baddress_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 5'd16))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi2_baddress_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi2_baddress_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi2_wrdata_r = builder_csr_bankarray_interface5_bank_bus_dat_w;
+assign builder_csr_bankarray_csrbank6_dfii_pi2_wrdata_r = builder_csr_bankarray_interface6_bank_bus_dat_w;
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi2_wrdata_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi2_wrdata_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 5'd17))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi2_wrdata_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi2_wrdata_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi2_wrdata_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi2_wrdata_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 5'd17))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi2_wrdata_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi2_wrdata_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi2_rddata_r = builder_csr_bankarray_interface5_bank_bus_dat_w;
+assign builder_csr_bankarray_csrbank6_dfii_pi2_rddata_r = builder_csr_bankarray_interface6_bank_bus_dat_w;
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi2_rddata_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi2_rddata_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 5'd18))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi2_rddata_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi2_rddata_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi2_rddata_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi2_rddata_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 5'd18))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi2_rddata_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi2_rddata_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi3_command_r = builder_csr_bankarray_interface5_bank_bus_dat_w[7:0];
+assign builder_csr_bankarray_csrbank6_dfii_pi3_command_r = builder_csr_bankarray_interface6_bank_bus_dat_w[7:0];
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi3_command_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi3_command_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 5'd19))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi3_command_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi3_command_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi3_command_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi3_command_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 5'd19))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi3_command_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi3_command_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign build_core_dynamicmcucore_sdram_phaseinjector3_command_issue_r = builder_csr_bankarray_interface5_bank_bus_dat_w[0];
+assign build_core_dynamicmcucore_sdram_phaseinjector3_command_issue_r = builder_csr_bankarray_interface6_bank_bus_dat_w[0];
 always @(*) begin
     build_core_dynamicmcucore_sdram_phaseinjector3_command_issue_re = 1'd0;
     build_core_dynamicmcucore_sdram_phaseinjector3_command_issue_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 5'd20))) begin
-        build_core_dynamicmcucore_sdram_phaseinjector3_command_issue_re = builder_csr_bankarray_interface5_bank_bus_we;
-        build_core_dynamicmcucore_sdram_phaseinjector3_command_issue_we = builder_csr_bankarray_interface5_bank_bus_re;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 5'd20))) begin
+        build_core_dynamicmcucore_sdram_phaseinjector3_command_issue_re = builder_csr_bankarray_interface6_bank_bus_we;
+        build_core_dynamicmcucore_sdram_phaseinjector3_command_issue_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi3_address_r = builder_csr_bankarray_interface5_bank_bus_dat_w[13:0];
+assign builder_csr_bankarray_csrbank6_dfii_pi3_address_r = builder_csr_bankarray_interface6_bank_bus_dat_w[13:0];
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi3_address_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi3_address_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 5'd21))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi3_address_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi3_address_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi3_address_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi3_address_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 5'd21))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi3_address_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi3_address_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi3_baddress_r = builder_csr_bankarray_interface5_bank_bus_dat_w[2:0];
+assign builder_csr_bankarray_csrbank6_dfii_pi3_baddress_r = builder_csr_bankarray_interface6_bank_bus_dat_w[2:0];
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi3_baddress_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi3_baddress_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 5'd22))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi3_baddress_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi3_baddress_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi3_baddress_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi3_baddress_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 5'd22))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi3_baddress_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi3_baddress_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi3_wrdata_r = builder_csr_bankarray_interface5_bank_bus_dat_w;
+assign builder_csr_bankarray_csrbank6_dfii_pi3_wrdata_r = builder_csr_bankarray_interface6_bank_bus_dat_w;
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi3_wrdata_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi3_wrdata_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 5'd23))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi3_wrdata_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi3_wrdata_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi3_wrdata_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi3_wrdata_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 5'd23))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi3_wrdata_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi3_wrdata_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank5_dfii_pi3_rddata_r = builder_csr_bankarray_interface5_bank_bus_dat_w;
+assign builder_csr_bankarray_csrbank6_dfii_pi3_rddata_r = builder_csr_bankarray_interface6_bank_bus_dat_w;
 always @(*) begin
-    builder_csr_bankarray_csrbank5_dfii_pi3_rddata_re = 1'd0;
-    builder_csr_bankarray_csrbank5_dfii_pi3_rddata_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank5_sel & (builder_csr_bankarray_interface5_bank_bus_adr[8:0] == 5'd24))) begin
-        builder_csr_bankarray_csrbank5_dfii_pi3_rddata_re = builder_csr_bankarray_interface5_bank_bus_we;
-        builder_csr_bankarray_csrbank5_dfii_pi3_rddata_we = builder_csr_bankarray_interface5_bank_bus_re;
+    builder_csr_bankarray_csrbank6_dfii_pi3_rddata_re = 1'd0;
+    builder_csr_bankarray_csrbank6_dfii_pi3_rddata_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 5'd24))) begin
+        builder_csr_bankarray_csrbank6_dfii_pi3_rddata_re = builder_csr_bankarray_interface6_bank_bus_we;
+        builder_csr_bankarray_csrbank6_dfii_pi3_rddata_we = builder_csr_bankarray_interface6_bank_bus_re;
     end
 end
 assign build_core_dynamicmcucore_sdram_sel = build_core_dynamicmcucore_sdram_storage[0];
 assign build_core_dynamicmcucore_sdram_cke = build_core_dynamicmcucore_sdram_storage[1];
 assign build_core_dynamicmcucore_sdram_odt = build_core_dynamicmcucore_sdram_storage[2];
 assign build_core_dynamicmcucore_sdram_reset_n = build_core_dynamicmcucore_sdram_storage[3];
-assign builder_csr_bankarray_csrbank5_dfii_control_w = build_core_dynamicmcucore_sdram_storage;
+assign builder_csr_bankarray_csrbank6_dfii_control_w = build_core_dynamicmcucore_sdram_storage;
 assign build_core_dynamicmcucore_sdram_phaseinjector0_cs = build_core_dynamicmcucore_sdram_phaseinjector0_command_storage[0];
 assign build_core_dynamicmcucore_sdram_phaseinjector0_we = build_core_dynamicmcucore_sdram_phaseinjector0_command_storage[1];
 assign build_core_dynamicmcucore_sdram_phaseinjector0_cas = build_core_dynamicmcucore_sdram_phaseinjector0_command_storage[2];
@@ -11719,12 +11949,12 @@ assign build_core_dynamicmcucore_sdram_phaseinjector0_wren = build_core_dynamicm
 assign build_core_dynamicmcucore_sdram_phaseinjector0_rden = build_core_dynamicmcucore_sdram_phaseinjector0_command_storage[5];
 assign build_core_dynamicmcucore_sdram_phaseinjector0_cs_top = build_core_dynamicmcucore_sdram_phaseinjector0_command_storage[6];
 assign build_core_dynamicmcucore_sdram_phaseinjector0_cs_bottom = build_core_dynamicmcucore_sdram_phaseinjector0_command_storage[7];
-assign builder_csr_bankarray_csrbank5_dfii_pi0_command_w = build_core_dynamicmcucore_sdram_phaseinjector0_command_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi0_address_w = build_core_dynamicmcucore_sdram_phaseinjector0_address_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi0_baddress_w = build_core_dynamicmcucore_sdram_phaseinjector0_baddress_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi0_wrdata_w = build_core_dynamicmcucore_sdram_phaseinjector0_wrdata_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi0_rddata_w = build_core_dynamicmcucore_sdram_phaseinjector0_rddata_status;
-assign build_core_dynamicmcucore_sdram_phaseinjector0_rddata_rd_stb = builder_csr_bankarray_csrbank5_dfii_pi0_rddata_we;
+assign builder_csr_bankarray_csrbank6_dfii_pi0_command_w = build_core_dynamicmcucore_sdram_phaseinjector0_command_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi0_address_w = build_core_dynamicmcucore_sdram_phaseinjector0_address_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi0_baddress_w = build_core_dynamicmcucore_sdram_phaseinjector0_baddress_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi0_wrdata_w = build_core_dynamicmcucore_sdram_phaseinjector0_wrdata_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi0_rddata_w = build_core_dynamicmcucore_sdram_phaseinjector0_rddata_status;
+assign build_core_dynamicmcucore_sdram_phaseinjector0_rddata_rd_stb = builder_csr_bankarray_csrbank6_dfii_pi0_rddata_we;
 assign build_core_dynamicmcucore_sdram_phaseinjector1_cs = build_core_dynamicmcucore_sdram_phaseinjector1_command_storage[0];
 assign build_core_dynamicmcucore_sdram_phaseinjector1_we = build_core_dynamicmcucore_sdram_phaseinjector1_command_storage[1];
 assign build_core_dynamicmcucore_sdram_phaseinjector1_cas = build_core_dynamicmcucore_sdram_phaseinjector1_command_storage[2];
@@ -11733,12 +11963,12 @@ assign build_core_dynamicmcucore_sdram_phaseinjector1_wren = build_core_dynamicm
 assign build_core_dynamicmcucore_sdram_phaseinjector1_rden = build_core_dynamicmcucore_sdram_phaseinjector1_command_storage[5];
 assign build_core_dynamicmcucore_sdram_phaseinjector1_cs_top = build_core_dynamicmcucore_sdram_phaseinjector1_command_storage[6];
 assign build_core_dynamicmcucore_sdram_phaseinjector1_cs_bottom = build_core_dynamicmcucore_sdram_phaseinjector1_command_storage[7];
-assign builder_csr_bankarray_csrbank5_dfii_pi1_command_w = build_core_dynamicmcucore_sdram_phaseinjector1_command_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi1_address_w = build_core_dynamicmcucore_sdram_phaseinjector1_address_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi1_baddress_w = build_core_dynamicmcucore_sdram_phaseinjector1_baddress_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi1_wrdata_w = build_core_dynamicmcucore_sdram_phaseinjector1_wrdata_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi1_rddata_w = build_core_dynamicmcucore_sdram_phaseinjector1_rddata_status;
-assign build_core_dynamicmcucore_sdram_phaseinjector1_rddata_rd_stb = builder_csr_bankarray_csrbank5_dfii_pi1_rddata_we;
+assign builder_csr_bankarray_csrbank6_dfii_pi1_command_w = build_core_dynamicmcucore_sdram_phaseinjector1_command_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi1_address_w = build_core_dynamicmcucore_sdram_phaseinjector1_address_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi1_baddress_w = build_core_dynamicmcucore_sdram_phaseinjector1_baddress_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi1_wrdata_w = build_core_dynamicmcucore_sdram_phaseinjector1_wrdata_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi1_rddata_w = build_core_dynamicmcucore_sdram_phaseinjector1_rddata_status;
+assign build_core_dynamicmcucore_sdram_phaseinjector1_rddata_rd_stb = builder_csr_bankarray_csrbank6_dfii_pi1_rddata_we;
 assign build_core_dynamicmcucore_sdram_phaseinjector2_cs = build_core_dynamicmcucore_sdram_phaseinjector2_command_storage[0];
 assign build_core_dynamicmcucore_sdram_phaseinjector2_we = build_core_dynamicmcucore_sdram_phaseinjector2_command_storage[1];
 assign build_core_dynamicmcucore_sdram_phaseinjector2_cas = build_core_dynamicmcucore_sdram_phaseinjector2_command_storage[2];
@@ -11747,12 +11977,12 @@ assign build_core_dynamicmcucore_sdram_phaseinjector2_wren = build_core_dynamicm
 assign build_core_dynamicmcucore_sdram_phaseinjector2_rden = build_core_dynamicmcucore_sdram_phaseinjector2_command_storage[5];
 assign build_core_dynamicmcucore_sdram_phaseinjector2_cs_top = build_core_dynamicmcucore_sdram_phaseinjector2_command_storage[6];
 assign build_core_dynamicmcucore_sdram_phaseinjector2_cs_bottom = build_core_dynamicmcucore_sdram_phaseinjector2_command_storage[7];
-assign builder_csr_bankarray_csrbank5_dfii_pi2_command_w = build_core_dynamicmcucore_sdram_phaseinjector2_command_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi2_address_w = build_core_dynamicmcucore_sdram_phaseinjector2_address_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi2_baddress_w = build_core_dynamicmcucore_sdram_phaseinjector2_baddress_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi2_wrdata_w = build_core_dynamicmcucore_sdram_phaseinjector2_wrdata_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi2_rddata_w = build_core_dynamicmcucore_sdram_phaseinjector2_rddata_status;
-assign build_core_dynamicmcucore_sdram_phaseinjector2_rddata_rd_stb = builder_csr_bankarray_csrbank5_dfii_pi2_rddata_we;
+assign builder_csr_bankarray_csrbank6_dfii_pi2_command_w = build_core_dynamicmcucore_sdram_phaseinjector2_command_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi2_address_w = build_core_dynamicmcucore_sdram_phaseinjector2_address_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi2_baddress_w = build_core_dynamicmcucore_sdram_phaseinjector2_baddress_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi2_wrdata_w = build_core_dynamicmcucore_sdram_phaseinjector2_wrdata_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi2_rddata_w = build_core_dynamicmcucore_sdram_phaseinjector2_rddata_status;
+assign build_core_dynamicmcucore_sdram_phaseinjector2_rddata_rd_stb = builder_csr_bankarray_csrbank6_dfii_pi2_rddata_we;
 assign build_core_dynamicmcucore_sdram_phaseinjector3_cs = build_core_dynamicmcucore_sdram_phaseinjector3_command_storage[0];
 assign build_core_dynamicmcucore_sdram_phaseinjector3_we = build_core_dynamicmcucore_sdram_phaseinjector3_command_storage[1];
 assign build_core_dynamicmcucore_sdram_phaseinjector3_cas = build_core_dynamicmcucore_sdram_phaseinjector3_command_storage[2];
@@ -11761,197 +11991,197 @@ assign build_core_dynamicmcucore_sdram_phaseinjector3_wren = build_core_dynamicm
 assign build_core_dynamicmcucore_sdram_phaseinjector3_rden = build_core_dynamicmcucore_sdram_phaseinjector3_command_storage[5];
 assign build_core_dynamicmcucore_sdram_phaseinjector3_cs_top = build_core_dynamicmcucore_sdram_phaseinjector3_command_storage[6];
 assign build_core_dynamicmcucore_sdram_phaseinjector3_cs_bottom = build_core_dynamicmcucore_sdram_phaseinjector3_command_storage[7];
-assign builder_csr_bankarray_csrbank5_dfii_pi3_command_w = build_core_dynamicmcucore_sdram_phaseinjector3_command_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi3_address_w = build_core_dynamicmcucore_sdram_phaseinjector3_address_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi3_baddress_w = build_core_dynamicmcucore_sdram_phaseinjector3_baddress_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi3_wrdata_w = build_core_dynamicmcucore_sdram_phaseinjector3_wrdata_storage;
-assign builder_csr_bankarray_csrbank5_dfii_pi3_rddata_w = build_core_dynamicmcucore_sdram_phaseinjector3_rddata_status;
-assign build_core_dynamicmcucore_sdram_phaseinjector3_rddata_rd_stb = builder_csr_bankarray_csrbank5_dfii_pi3_rddata_we;
-assign builder_csr_bankarray_csrbank6_sel = (builder_csr_bankarray_interface6_bank_bus_adr[13:9] == 3'd7);
-assign builder_csr_bankarray_csrbank6_load_r = builder_csr_bankarray_interface6_bank_bus_dat_w;
-always @(*) begin
-    builder_csr_bankarray_csrbank6_load_re = 1'd0;
-    builder_csr_bankarray_csrbank6_load_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 1'd0))) begin
-        builder_csr_bankarray_csrbank6_load_re = builder_csr_bankarray_interface6_bank_bus_we;
-        builder_csr_bankarray_csrbank6_load_we = builder_csr_bankarray_interface6_bank_bus_re;
-    end
-end
-assign builder_csr_bankarray_csrbank6_reload_r = builder_csr_bankarray_interface6_bank_bus_dat_w;
-always @(*) begin
-    builder_csr_bankarray_csrbank6_reload_re = 1'd0;
-    builder_csr_bankarray_csrbank6_reload_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 1'd1))) begin
-        builder_csr_bankarray_csrbank6_reload_re = builder_csr_bankarray_interface6_bank_bus_we;
-        builder_csr_bankarray_csrbank6_reload_we = builder_csr_bankarray_interface6_bank_bus_re;
-    end
-end
-assign builder_csr_bankarray_csrbank6_en_r = builder_csr_bankarray_interface6_bank_bus_dat_w[0];
-always @(*) begin
-    builder_csr_bankarray_csrbank6_en_re = 1'd0;
-    builder_csr_bankarray_csrbank6_en_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 2'd2))) begin
-        builder_csr_bankarray_csrbank6_en_re = builder_csr_bankarray_interface6_bank_bus_we;
-        builder_csr_bankarray_csrbank6_en_we = builder_csr_bankarray_interface6_bank_bus_re;
-    end
-end
-assign builder_csr_bankarray_csrbank6_update_value_r = builder_csr_bankarray_interface6_bank_bus_dat_w[0];
-always @(*) begin
-    builder_csr_bankarray_csrbank6_update_value_re = 1'd0;
-    builder_csr_bankarray_csrbank6_update_value_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 2'd3))) begin
-        builder_csr_bankarray_csrbank6_update_value_re = builder_csr_bankarray_interface6_bank_bus_we;
-        builder_csr_bankarray_csrbank6_update_value_we = builder_csr_bankarray_interface6_bank_bus_re;
-    end
-end
-assign builder_csr_bankarray_csrbank6_value_r = builder_csr_bankarray_interface6_bank_bus_dat_w;
-always @(*) begin
-    builder_csr_bankarray_csrbank6_value_re = 1'd0;
-    builder_csr_bankarray_csrbank6_value_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 3'd4))) begin
-        builder_csr_bankarray_csrbank6_value_re = builder_csr_bankarray_interface6_bank_bus_we;
-        builder_csr_bankarray_csrbank6_value_we = builder_csr_bankarray_interface6_bank_bus_re;
-    end
-end
-assign builder_csr_bankarray_csrbank6_ev_status_r = builder_csr_bankarray_interface6_bank_bus_dat_w[0];
-always @(*) begin
-    builder_csr_bankarray_csrbank6_ev_status_re = 1'd0;
-    builder_csr_bankarray_csrbank6_ev_status_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 3'd5))) begin
-        builder_csr_bankarray_csrbank6_ev_status_re = builder_csr_bankarray_interface6_bank_bus_we;
-        builder_csr_bankarray_csrbank6_ev_status_we = builder_csr_bankarray_interface6_bank_bus_re;
-    end
-end
-assign builder_csr_bankarray_csrbank6_ev_pending_r = builder_csr_bankarray_interface6_bank_bus_dat_w[0];
-always @(*) begin
-    builder_csr_bankarray_csrbank6_ev_pending_re = 1'd0;
-    builder_csr_bankarray_csrbank6_ev_pending_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 3'd6))) begin
-        builder_csr_bankarray_csrbank6_ev_pending_re = builder_csr_bankarray_interface6_bank_bus_we;
-        builder_csr_bankarray_csrbank6_ev_pending_we = builder_csr_bankarray_interface6_bank_bus_re;
-    end
-end
-assign builder_csr_bankarray_csrbank6_ev_enable_r = builder_csr_bankarray_interface6_bank_bus_dat_w[0];
-always @(*) begin
-    builder_csr_bankarray_csrbank6_ev_enable_re = 1'd0;
-    builder_csr_bankarray_csrbank6_ev_enable_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank6_sel & (builder_csr_bankarray_interface6_bank_bus_adr[8:0] == 3'd7))) begin
-        builder_csr_bankarray_csrbank6_ev_enable_re = builder_csr_bankarray_interface6_bank_bus_we;
-        builder_csr_bankarray_csrbank6_ev_enable_we = builder_csr_bankarray_interface6_bank_bus_re;
-    end
-end
-assign builder_csr_bankarray_csrbank6_load_w = build_core_dynamicmcucore_dynamicmcucore_load_storage;
-assign builder_csr_bankarray_csrbank6_reload_w = build_core_dynamicmcucore_dynamicmcucore_reload_storage;
-assign builder_csr_bankarray_csrbank6_en_w = build_core_dynamicmcucore_dynamicmcucore_en_storage;
-assign builder_csr_bankarray_csrbank6_update_value_w = build_core_dynamicmcucore_dynamicmcucore_update_value_storage;
-assign builder_csr_bankarray_csrbank6_value_w = build_core_dynamicmcucore_dynamicmcucore_value_status;
-assign build_core_dynamicmcucore_dynamicmcucore_value_rd_stb = builder_csr_bankarray_csrbank6_value_we;
-assign build_core_dynamicmcucore_dynamicmcucore_status_status = build_core_dynamicmcucore_dynamicmcucore_zero0;
-assign builder_csr_bankarray_csrbank6_ev_status_w = build_core_dynamicmcucore_dynamicmcucore_status_status;
-assign build_core_dynamicmcucore_dynamicmcucore_status_rd_stb = builder_csr_bankarray_csrbank6_ev_status_we;
-assign build_core_dynamicmcucore_dynamicmcucore_pending_status = build_core_dynamicmcucore_dynamicmcucore_zero1;
-assign builder_csr_bankarray_csrbank6_ev_pending_w = build_core_dynamicmcucore_dynamicmcucore_pending_status;
-assign build_core_dynamicmcucore_dynamicmcucore_pending_rd_stb = builder_csr_bankarray_csrbank6_ev_pending_we;
-assign build_core_dynamicmcucore_dynamicmcucore_zero2 = build_core_dynamicmcucore_dynamicmcucore_enable_storage;
-assign builder_csr_bankarray_csrbank6_ev_enable_w = build_core_dynamicmcucore_dynamicmcucore_enable_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi3_command_w = build_core_dynamicmcucore_sdram_phaseinjector3_command_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi3_address_w = build_core_dynamicmcucore_sdram_phaseinjector3_address_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi3_baddress_w = build_core_dynamicmcucore_sdram_phaseinjector3_baddress_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi3_wrdata_w = build_core_dynamicmcucore_sdram_phaseinjector3_wrdata_storage;
+assign builder_csr_bankarray_csrbank6_dfii_pi3_rddata_w = build_core_dynamicmcucore_sdram_phaseinjector3_rddata_status;
+assign build_core_dynamicmcucore_sdram_phaseinjector3_rddata_rd_stb = builder_csr_bankarray_csrbank6_dfii_pi3_rddata_we;
 assign builder_csr_bankarray_csrbank7_sel = (builder_csr_bankarray_interface7_bank_bus_adr[13:9] == 4'd8);
-assign build_core_dynamicmcucore_uart_core_rxtx_r = builder_csr_bankarray_interface7_bank_bus_dat_w[7:0];
+assign builder_csr_bankarray_csrbank7_load_r = builder_csr_bankarray_interface7_bank_bus_dat_w;
 always @(*) begin
-    build_core_dynamicmcucore_uart_core_rxtx_re = 1'd0;
-    build_core_dynamicmcucore_uart_core_rxtx_we = 1'd0;
+    builder_csr_bankarray_csrbank7_load_re = 1'd0;
+    builder_csr_bankarray_csrbank7_load_we = 1'd0;
     if ((builder_csr_bankarray_csrbank7_sel & (builder_csr_bankarray_interface7_bank_bus_adr[8:0] == 1'd0))) begin
-        build_core_dynamicmcucore_uart_core_rxtx_re = builder_csr_bankarray_interface7_bank_bus_we;
-        build_core_dynamicmcucore_uart_core_rxtx_we = builder_csr_bankarray_interface7_bank_bus_re;
+        builder_csr_bankarray_csrbank7_load_re = builder_csr_bankarray_interface7_bank_bus_we;
+        builder_csr_bankarray_csrbank7_load_we = builder_csr_bankarray_interface7_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank7_txfull_r = builder_csr_bankarray_interface7_bank_bus_dat_w[0];
+assign builder_csr_bankarray_csrbank7_reload_r = builder_csr_bankarray_interface7_bank_bus_dat_w;
 always @(*) begin
-    builder_csr_bankarray_csrbank7_txfull_re = 1'd0;
-    builder_csr_bankarray_csrbank7_txfull_we = 1'd0;
+    builder_csr_bankarray_csrbank7_reload_re = 1'd0;
+    builder_csr_bankarray_csrbank7_reload_we = 1'd0;
     if ((builder_csr_bankarray_csrbank7_sel & (builder_csr_bankarray_interface7_bank_bus_adr[8:0] == 1'd1))) begin
-        builder_csr_bankarray_csrbank7_txfull_re = builder_csr_bankarray_interface7_bank_bus_we;
-        builder_csr_bankarray_csrbank7_txfull_we = builder_csr_bankarray_interface7_bank_bus_re;
+        builder_csr_bankarray_csrbank7_reload_re = builder_csr_bankarray_interface7_bank_bus_we;
+        builder_csr_bankarray_csrbank7_reload_we = builder_csr_bankarray_interface7_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank7_rxempty_r = builder_csr_bankarray_interface7_bank_bus_dat_w[0];
+assign builder_csr_bankarray_csrbank7_en_r = builder_csr_bankarray_interface7_bank_bus_dat_w[0];
 always @(*) begin
-    builder_csr_bankarray_csrbank7_rxempty_re = 1'd0;
-    builder_csr_bankarray_csrbank7_rxempty_we = 1'd0;
+    builder_csr_bankarray_csrbank7_en_re = 1'd0;
+    builder_csr_bankarray_csrbank7_en_we = 1'd0;
     if ((builder_csr_bankarray_csrbank7_sel & (builder_csr_bankarray_interface7_bank_bus_adr[8:0] == 2'd2))) begin
-        builder_csr_bankarray_csrbank7_rxempty_re = builder_csr_bankarray_interface7_bank_bus_we;
-        builder_csr_bankarray_csrbank7_rxempty_we = builder_csr_bankarray_interface7_bank_bus_re;
+        builder_csr_bankarray_csrbank7_en_re = builder_csr_bankarray_interface7_bank_bus_we;
+        builder_csr_bankarray_csrbank7_en_we = builder_csr_bankarray_interface7_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank7_ev_status_r = builder_csr_bankarray_interface7_bank_bus_dat_w[1:0];
+assign builder_csr_bankarray_csrbank7_update_value_r = builder_csr_bankarray_interface7_bank_bus_dat_w[0];
+always @(*) begin
+    builder_csr_bankarray_csrbank7_update_value_re = 1'd0;
+    builder_csr_bankarray_csrbank7_update_value_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank7_sel & (builder_csr_bankarray_interface7_bank_bus_adr[8:0] == 2'd3))) begin
+        builder_csr_bankarray_csrbank7_update_value_re = builder_csr_bankarray_interface7_bank_bus_we;
+        builder_csr_bankarray_csrbank7_update_value_we = builder_csr_bankarray_interface7_bank_bus_re;
+    end
+end
+assign builder_csr_bankarray_csrbank7_value_r = builder_csr_bankarray_interface7_bank_bus_dat_w;
+always @(*) begin
+    builder_csr_bankarray_csrbank7_value_re = 1'd0;
+    builder_csr_bankarray_csrbank7_value_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank7_sel & (builder_csr_bankarray_interface7_bank_bus_adr[8:0] == 3'd4))) begin
+        builder_csr_bankarray_csrbank7_value_re = builder_csr_bankarray_interface7_bank_bus_we;
+        builder_csr_bankarray_csrbank7_value_we = builder_csr_bankarray_interface7_bank_bus_re;
+    end
+end
+assign builder_csr_bankarray_csrbank7_ev_status_r = builder_csr_bankarray_interface7_bank_bus_dat_w[0];
 always @(*) begin
     builder_csr_bankarray_csrbank7_ev_status_re = 1'd0;
     builder_csr_bankarray_csrbank7_ev_status_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank7_sel & (builder_csr_bankarray_interface7_bank_bus_adr[8:0] == 2'd3))) begin
+    if ((builder_csr_bankarray_csrbank7_sel & (builder_csr_bankarray_interface7_bank_bus_adr[8:0] == 3'd5))) begin
         builder_csr_bankarray_csrbank7_ev_status_re = builder_csr_bankarray_interface7_bank_bus_we;
         builder_csr_bankarray_csrbank7_ev_status_we = builder_csr_bankarray_interface7_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank7_ev_pending_r = builder_csr_bankarray_interface7_bank_bus_dat_w[1:0];
+assign builder_csr_bankarray_csrbank7_ev_pending_r = builder_csr_bankarray_interface7_bank_bus_dat_w[0];
 always @(*) begin
     builder_csr_bankarray_csrbank7_ev_pending_re = 1'd0;
     builder_csr_bankarray_csrbank7_ev_pending_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank7_sel & (builder_csr_bankarray_interface7_bank_bus_adr[8:0] == 3'd4))) begin
+    if ((builder_csr_bankarray_csrbank7_sel & (builder_csr_bankarray_interface7_bank_bus_adr[8:0] == 3'd6))) begin
         builder_csr_bankarray_csrbank7_ev_pending_re = builder_csr_bankarray_interface7_bank_bus_we;
         builder_csr_bankarray_csrbank7_ev_pending_we = builder_csr_bankarray_interface7_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank7_ev_enable_r = builder_csr_bankarray_interface7_bank_bus_dat_w[1:0];
+assign builder_csr_bankarray_csrbank7_ev_enable_r = builder_csr_bankarray_interface7_bank_bus_dat_w[0];
 always @(*) begin
     builder_csr_bankarray_csrbank7_ev_enable_re = 1'd0;
     builder_csr_bankarray_csrbank7_ev_enable_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank7_sel & (builder_csr_bankarray_interface7_bank_bus_adr[8:0] == 3'd5))) begin
+    if ((builder_csr_bankarray_csrbank7_sel & (builder_csr_bankarray_interface7_bank_bus_adr[8:0] == 3'd7))) begin
         builder_csr_bankarray_csrbank7_ev_enable_re = builder_csr_bankarray_interface7_bank_bus_we;
         builder_csr_bankarray_csrbank7_ev_enable_we = builder_csr_bankarray_interface7_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank7_txempty_r = builder_csr_bankarray_interface7_bank_bus_dat_w[0];
+assign builder_csr_bankarray_csrbank7_load_w = build_core_dynamicmcucore_dynamicmcucore_load_storage;
+assign builder_csr_bankarray_csrbank7_reload_w = build_core_dynamicmcucore_dynamicmcucore_reload_storage;
+assign builder_csr_bankarray_csrbank7_en_w = build_core_dynamicmcucore_dynamicmcucore_en_storage;
+assign builder_csr_bankarray_csrbank7_update_value_w = build_core_dynamicmcucore_dynamicmcucore_update_value_storage;
+assign builder_csr_bankarray_csrbank7_value_w = build_core_dynamicmcucore_dynamicmcucore_value_status;
+assign build_core_dynamicmcucore_dynamicmcucore_value_rd_stb = builder_csr_bankarray_csrbank7_value_we;
+assign build_core_dynamicmcucore_dynamicmcucore_status_status = build_core_dynamicmcucore_dynamicmcucore_zero0;
+assign builder_csr_bankarray_csrbank7_ev_status_w = build_core_dynamicmcucore_dynamicmcucore_status_status;
+assign build_core_dynamicmcucore_dynamicmcucore_status_rd_stb = builder_csr_bankarray_csrbank7_ev_status_we;
+assign build_core_dynamicmcucore_dynamicmcucore_pending_status = build_core_dynamicmcucore_dynamicmcucore_zero1;
+assign builder_csr_bankarray_csrbank7_ev_pending_w = build_core_dynamicmcucore_dynamicmcucore_pending_status;
+assign build_core_dynamicmcucore_dynamicmcucore_pending_rd_stb = builder_csr_bankarray_csrbank7_ev_pending_we;
+assign build_core_dynamicmcucore_dynamicmcucore_zero2 = build_core_dynamicmcucore_dynamicmcucore_enable_storage;
+assign builder_csr_bankarray_csrbank7_ev_enable_w = build_core_dynamicmcucore_dynamicmcucore_enable_storage;
+assign builder_csr_bankarray_csrbank8_sel = (builder_csr_bankarray_interface8_bank_bus_adr[13:9] == 4'd9);
+assign build_core_dynamicmcucore_uart_core_rxtx_r = builder_csr_bankarray_interface8_bank_bus_dat_w[7:0];
 always @(*) begin
-    builder_csr_bankarray_csrbank7_txempty_re = 1'd0;
-    builder_csr_bankarray_csrbank7_txempty_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank7_sel & (builder_csr_bankarray_interface7_bank_bus_adr[8:0] == 3'd6))) begin
-        builder_csr_bankarray_csrbank7_txempty_re = builder_csr_bankarray_interface7_bank_bus_we;
-        builder_csr_bankarray_csrbank7_txempty_we = builder_csr_bankarray_interface7_bank_bus_re;
+    build_core_dynamicmcucore_uart_core_rxtx_re = 1'd0;
+    build_core_dynamicmcucore_uart_core_rxtx_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank8_sel & (builder_csr_bankarray_interface8_bank_bus_adr[8:0] == 1'd0))) begin
+        build_core_dynamicmcucore_uart_core_rxtx_re = builder_csr_bankarray_interface8_bank_bus_we;
+        build_core_dynamicmcucore_uart_core_rxtx_we = builder_csr_bankarray_interface8_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank7_rxfull_r = builder_csr_bankarray_interface7_bank_bus_dat_w[0];
+assign builder_csr_bankarray_csrbank8_txfull_r = builder_csr_bankarray_interface8_bank_bus_dat_w[0];
 always @(*) begin
-    builder_csr_bankarray_csrbank7_rxfull_re = 1'd0;
-    builder_csr_bankarray_csrbank7_rxfull_we = 1'd0;
-    if ((builder_csr_bankarray_csrbank7_sel & (builder_csr_bankarray_interface7_bank_bus_adr[8:0] == 3'd7))) begin
-        builder_csr_bankarray_csrbank7_rxfull_re = builder_csr_bankarray_interface7_bank_bus_we;
-        builder_csr_bankarray_csrbank7_rxfull_we = builder_csr_bankarray_interface7_bank_bus_re;
+    builder_csr_bankarray_csrbank8_txfull_re = 1'd0;
+    builder_csr_bankarray_csrbank8_txfull_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank8_sel & (builder_csr_bankarray_interface8_bank_bus_adr[8:0] == 1'd1))) begin
+        builder_csr_bankarray_csrbank8_txfull_re = builder_csr_bankarray_interface8_bank_bus_we;
+        builder_csr_bankarray_csrbank8_txfull_we = builder_csr_bankarray_interface8_bank_bus_re;
     end
 end
-assign builder_csr_bankarray_csrbank7_txfull_w = build_core_dynamicmcucore_uart_core_txfull_status;
-assign build_core_dynamicmcucore_uart_core_txfull_rd_stb = builder_csr_bankarray_csrbank7_txfull_we;
-assign builder_csr_bankarray_csrbank7_rxempty_w = build_core_dynamicmcucore_uart_core_rxempty_status;
-assign build_core_dynamicmcucore_uart_core_rxempty_rd_stb = builder_csr_bankarray_csrbank7_rxempty_we;
+assign builder_csr_bankarray_csrbank8_rxempty_r = builder_csr_bankarray_interface8_bank_bus_dat_w[0];
+always @(*) begin
+    builder_csr_bankarray_csrbank8_rxempty_re = 1'd0;
+    builder_csr_bankarray_csrbank8_rxempty_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank8_sel & (builder_csr_bankarray_interface8_bank_bus_adr[8:0] == 2'd2))) begin
+        builder_csr_bankarray_csrbank8_rxempty_re = builder_csr_bankarray_interface8_bank_bus_we;
+        builder_csr_bankarray_csrbank8_rxempty_we = builder_csr_bankarray_interface8_bank_bus_re;
+    end
+end
+assign builder_csr_bankarray_csrbank8_ev_status_r = builder_csr_bankarray_interface8_bank_bus_dat_w[1:0];
+always @(*) begin
+    builder_csr_bankarray_csrbank8_ev_status_re = 1'd0;
+    builder_csr_bankarray_csrbank8_ev_status_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank8_sel & (builder_csr_bankarray_interface8_bank_bus_adr[8:0] == 2'd3))) begin
+        builder_csr_bankarray_csrbank8_ev_status_re = builder_csr_bankarray_interface8_bank_bus_we;
+        builder_csr_bankarray_csrbank8_ev_status_we = builder_csr_bankarray_interface8_bank_bus_re;
+    end
+end
+assign builder_csr_bankarray_csrbank8_ev_pending_r = builder_csr_bankarray_interface8_bank_bus_dat_w[1:0];
+always @(*) begin
+    builder_csr_bankarray_csrbank8_ev_pending_re = 1'd0;
+    builder_csr_bankarray_csrbank8_ev_pending_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank8_sel & (builder_csr_bankarray_interface8_bank_bus_adr[8:0] == 3'd4))) begin
+        builder_csr_bankarray_csrbank8_ev_pending_re = builder_csr_bankarray_interface8_bank_bus_we;
+        builder_csr_bankarray_csrbank8_ev_pending_we = builder_csr_bankarray_interface8_bank_bus_re;
+    end
+end
+assign builder_csr_bankarray_csrbank8_ev_enable_r = builder_csr_bankarray_interface8_bank_bus_dat_w[1:0];
+always @(*) begin
+    builder_csr_bankarray_csrbank8_ev_enable_re = 1'd0;
+    builder_csr_bankarray_csrbank8_ev_enable_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank8_sel & (builder_csr_bankarray_interface8_bank_bus_adr[8:0] == 3'd5))) begin
+        builder_csr_bankarray_csrbank8_ev_enable_re = builder_csr_bankarray_interface8_bank_bus_we;
+        builder_csr_bankarray_csrbank8_ev_enable_we = builder_csr_bankarray_interface8_bank_bus_re;
+    end
+end
+assign builder_csr_bankarray_csrbank8_txempty_r = builder_csr_bankarray_interface8_bank_bus_dat_w[0];
+always @(*) begin
+    builder_csr_bankarray_csrbank8_txempty_re = 1'd0;
+    builder_csr_bankarray_csrbank8_txempty_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank8_sel & (builder_csr_bankarray_interface8_bank_bus_adr[8:0] == 3'd6))) begin
+        builder_csr_bankarray_csrbank8_txempty_re = builder_csr_bankarray_interface8_bank_bus_we;
+        builder_csr_bankarray_csrbank8_txempty_we = builder_csr_bankarray_interface8_bank_bus_re;
+    end
+end
+assign builder_csr_bankarray_csrbank8_rxfull_r = builder_csr_bankarray_interface8_bank_bus_dat_w[0];
+always @(*) begin
+    builder_csr_bankarray_csrbank8_rxfull_re = 1'd0;
+    builder_csr_bankarray_csrbank8_rxfull_we = 1'd0;
+    if ((builder_csr_bankarray_csrbank8_sel & (builder_csr_bankarray_interface8_bank_bus_adr[8:0] == 3'd7))) begin
+        builder_csr_bankarray_csrbank8_rxfull_re = builder_csr_bankarray_interface8_bank_bus_we;
+        builder_csr_bankarray_csrbank8_rxfull_we = builder_csr_bankarray_interface8_bank_bus_re;
+    end
+end
+assign builder_csr_bankarray_csrbank8_txfull_w = build_core_dynamicmcucore_uart_core_txfull_status;
+assign build_core_dynamicmcucore_uart_core_txfull_rd_stb = builder_csr_bankarray_csrbank8_txfull_we;
+assign builder_csr_bankarray_csrbank8_rxempty_w = build_core_dynamicmcucore_uart_core_rxempty_status;
+assign build_core_dynamicmcucore_uart_core_rxempty_rd_stb = builder_csr_bankarray_csrbank8_rxempty_we;
 always @(*) begin
     build_core_dynamicmcucore_uart_core_status_status = 2'd0;
     build_core_dynamicmcucore_uart_core_status_status[0] = build_core_dynamicmcucore_uart_core_tx0;
     build_core_dynamicmcucore_uart_core_status_status[1] = build_core_dynamicmcucore_uart_core_rx0;
 end
-assign builder_csr_bankarray_csrbank7_ev_status_w = build_core_dynamicmcucore_uart_core_status_status;
-assign build_core_dynamicmcucore_uart_core_status_rd_stb = builder_csr_bankarray_csrbank7_ev_status_we;
+assign builder_csr_bankarray_csrbank8_ev_status_w = build_core_dynamicmcucore_uart_core_status_status;
+assign build_core_dynamicmcucore_uart_core_status_rd_stb = builder_csr_bankarray_csrbank8_ev_status_we;
 always @(*) begin
     build_core_dynamicmcucore_uart_core_pending_status = 2'd0;
     build_core_dynamicmcucore_uart_core_pending_status[0] = build_core_dynamicmcucore_uart_core_tx1;
     build_core_dynamicmcucore_uart_core_pending_status[1] = build_core_dynamicmcucore_uart_core_rx1;
 end
-assign builder_csr_bankarray_csrbank7_ev_pending_w = build_core_dynamicmcucore_uart_core_pending_status;
-assign build_core_dynamicmcucore_uart_core_pending_rd_stb = builder_csr_bankarray_csrbank7_ev_pending_we;
+assign builder_csr_bankarray_csrbank8_ev_pending_w = build_core_dynamicmcucore_uart_core_pending_status;
+assign build_core_dynamicmcucore_uart_core_pending_rd_stb = builder_csr_bankarray_csrbank8_ev_pending_we;
 assign build_core_dynamicmcucore_uart_core_tx2 = build_core_dynamicmcucore_uart_core_enable_storage[0];
 assign build_core_dynamicmcucore_uart_core_rx2 = build_core_dynamicmcucore_uart_core_enable_storage[1];
-assign builder_csr_bankarray_csrbank7_ev_enable_w = build_core_dynamicmcucore_uart_core_enable_storage;
-assign builder_csr_bankarray_csrbank7_txempty_w = build_core_dynamicmcucore_uart_core_txempty_status;
-assign build_core_dynamicmcucore_uart_core_txempty_rd_stb = builder_csr_bankarray_csrbank7_txempty_we;
-assign builder_csr_bankarray_csrbank7_rxfull_w = build_core_dynamicmcucore_uart_core_rxfull_status;
-assign build_core_dynamicmcucore_uart_core_rxfull_rd_stb = builder_csr_bankarray_csrbank7_rxfull_we;
+assign builder_csr_bankarray_csrbank8_ev_enable_w = build_core_dynamicmcucore_uart_core_enable_storage;
+assign builder_csr_bankarray_csrbank8_txempty_w = build_core_dynamicmcucore_uart_core_txempty_status;
+assign build_core_dynamicmcucore_uart_core_txempty_rd_stb = builder_csr_bankarray_csrbank8_txempty_we;
+assign builder_csr_bankarray_csrbank8_rxfull_w = build_core_dynamicmcucore_uart_core_rxfull_status;
+assign build_core_dynamicmcucore_uart_core_rxfull_rd_stb = builder_csr_bankarray_csrbank8_rxfull_we;
 assign builder_csr_interconnect_adr = builder_interface1_adr;
 assign builder_csr_interconnect_re = builder_interface1_re;
 assign builder_csr_interconnect_we = builder_interface1_we;
@@ -11965,6 +12195,7 @@ assign builder_csr_bankarray_interface4_bank_bus_adr = builder_csr_interconnect_
 assign builder_csr_bankarray_interface5_bank_bus_adr = builder_csr_interconnect_adr;
 assign builder_csr_bankarray_interface6_bank_bus_adr = builder_csr_interconnect_adr;
 assign builder_csr_bankarray_interface7_bank_bus_adr = builder_csr_interconnect_adr;
+assign builder_csr_bankarray_interface8_bank_bus_adr = builder_csr_interconnect_adr;
 assign builder_csr_bankarray_sram_bus_adr = builder_csr_interconnect_adr;
 assign builder_csr_bankarray_interface0_bank_bus_re = builder_csr_interconnect_re;
 assign builder_csr_bankarray_interface1_bank_bus_re = builder_csr_interconnect_re;
@@ -11974,6 +12205,7 @@ assign builder_csr_bankarray_interface4_bank_bus_re = builder_csr_interconnect_r
 assign builder_csr_bankarray_interface5_bank_bus_re = builder_csr_interconnect_re;
 assign builder_csr_bankarray_interface6_bank_bus_re = builder_csr_interconnect_re;
 assign builder_csr_bankarray_interface7_bank_bus_re = builder_csr_interconnect_re;
+assign builder_csr_bankarray_interface8_bank_bus_re = builder_csr_interconnect_re;
 assign builder_csr_bankarray_sram_bus_re = builder_csr_interconnect_re;
 assign builder_csr_bankarray_interface0_bank_bus_we = builder_csr_interconnect_we;
 assign builder_csr_bankarray_interface1_bank_bus_we = builder_csr_interconnect_we;
@@ -11983,6 +12215,7 @@ assign builder_csr_bankarray_interface4_bank_bus_we = builder_csr_interconnect_w
 assign builder_csr_bankarray_interface5_bank_bus_we = builder_csr_interconnect_we;
 assign builder_csr_bankarray_interface6_bank_bus_we = builder_csr_interconnect_we;
 assign builder_csr_bankarray_interface7_bank_bus_we = builder_csr_interconnect_we;
+assign builder_csr_bankarray_interface8_bank_bus_we = builder_csr_interconnect_we;
 assign builder_csr_bankarray_sram_bus_we = builder_csr_interconnect_we;
 assign builder_csr_bankarray_interface0_bank_bus_dat_w = builder_csr_interconnect_dat_w;
 assign builder_csr_bankarray_interface1_bank_bus_dat_w = builder_csr_interconnect_dat_w;
@@ -11992,8 +12225,9 @@ assign builder_csr_bankarray_interface4_bank_bus_dat_w = builder_csr_interconnec
 assign builder_csr_bankarray_interface5_bank_bus_dat_w = builder_csr_interconnect_dat_w;
 assign builder_csr_bankarray_interface6_bank_bus_dat_w = builder_csr_interconnect_dat_w;
 assign builder_csr_bankarray_interface7_bank_bus_dat_w = builder_csr_interconnect_dat_w;
+assign builder_csr_bankarray_interface8_bank_bus_dat_w = builder_csr_interconnect_dat_w;
 assign builder_csr_bankarray_sram_bus_dat_w = builder_csr_interconnect_dat_w;
-assign builder_csr_interconnect_dat_r = ((((((((builder_csr_bankarray_interface0_bank_bus_dat_r | builder_csr_bankarray_interface1_bank_bus_dat_r) | builder_csr_bankarray_interface2_bank_bus_dat_r) | builder_csr_bankarray_interface3_bank_bus_dat_r) | builder_csr_bankarray_interface4_bank_bus_dat_r) | builder_csr_bankarray_interface5_bank_bus_dat_r) | builder_csr_bankarray_interface6_bank_bus_dat_r) | builder_csr_bankarray_interface7_bank_bus_dat_r) | builder_csr_bankarray_sram_bus_dat_r);
+assign builder_csr_interconnect_dat_r = (((((((((builder_csr_bankarray_interface0_bank_bus_dat_r | builder_csr_bankarray_interface1_bank_bus_dat_r) | builder_csr_bankarray_interface2_bank_bus_dat_r) | builder_csr_bankarray_interface3_bank_bus_dat_r) | builder_csr_bankarray_interface4_bank_bus_dat_r) | builder_csr_bankarray_interface5_bank_bus_dat_r) | builder_csr_bankarray_interface6_bank_bus_dat_r) | builder_csr_bankarray_interface7_bank_bus_dat_r) | builder_csr_bankarray_interface8_bank_bus_dat_r) | builder_csr_bankarray_sram_bus_dat_r);
 always @(*) begin
     builder_rhs_self0 = 30'd0;
     case (builder_grant)
@@ -17396,268 +17630,291 @@ always @(posedge sys_clk_1) begin
     build_core_dma_writer_litedramdmawriter_loop_wr_stb <= builder_csr_bankarray_csrbank3_engine_writer_loop_re;
     build_core_dma_writer_litedramdmawriter_offset_wr_stb <= builder_csr_bankarray_csrbank3_engine_writer_offset_re;
     build_core_dma_wr_stb <= builder_csr_bankarray_csrbank3_cycles_re;
-    builder_csr_bankarray_sel_r <= builder_csr_bankarray_sel;
     builder_csr_bankarray_interface4_bank_bus_dat_r <= 1'd0;
     if (builder_csr_bankarray_csrbank4_sel) begin
         case (builder_csr_bankarray_interface4_bank_bus_adr[8:0])
             1'd0: begin
-                builder_csr_bankarray_interface4_bank_bus_dat_r <= builder_csr_bankarray_csrbank4_out_w;
+                builder_csr_bankarray_interface4_bank_bus_dat_r <= builder_csr_bankarray_csrbank4_ev_status_w;
+            end
+            1'd1: begin
+                builder_csr_bankarray_interface4_bank_bus_dat_r <= builder_csr_bankarray_csrbank4_ev_pending_w;
+            end
+            2'd2: begin
+                builder_csr_bankarray_interface4_bank_bus_dat_r <= builder_csr_bankarray_csrbank4_ev_enable_w;
             end
         endcase
     end
-    if (builder_csr_bankarray_csrbank4_out_re) begin
-        build_core_leds_storage <= builder_csr_bankarray_csrbank4_out_r;
+    build_core_status_wr_stb <= builder_csr_bankarray_csrbank4_ev_status_re;
+    if (builder_csr_bankarray_csrbank4_ev_pending_re) begin
+        build_core_pending_wr_data <= builder_csr_bankarray_csrbank4_ev_pending_r;
     end
-    build_core_leds_wr_stb <= builder_csr_bankarray_csrbank4_out_re;
+    build_core_pending_wr_stb <= builder_csr_bankarray_csrbank4_ev_pending_re;
+    if (builder_csr_bankarray_csrbank4_ev_enable_re) begin
+        build_core_enable_storage <= builder_csr_bankarray_csrbank4_ev_enable_r;
+    end
+    build_core_enable_wr_stb <= builder_csr_bankarray_csrbank4_ev_enable_re;
+    builder_csr_bankarray_sel_r <= builder_csr_bankarray_sel;
     builder_csr_bankarray_interface5_bank_bus_dat_r <= 1'd0;
     if (builder_csr_bankarray_csrbank5_sel) begin
         case (builder_csr_bankarray_interface5_bank_bus_adr[8:0])
             1'd0: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_control_w;
-            end
-            1'd1: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi0_command_w;
-            end
-            2'd2: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= build_core_dynamicmcucore_sdram_phaseinjector0_command_issue_w;
-            end
-            2'd3: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi0_address_w;
-            end
-            3'd4: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi0_baddress_w;
-            end
-            3'd5: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi0_wrdata_w;
-            end
-            3'd6: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi0_rddata_w;
-            end
-            3'd7: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi1_command_w;
-            end
-            4'd8: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= build_core_dynamicmcucore_sdram_phaseinjector1_command_issue_w;
-            end
-            4'd9: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi1_address_w;
-            end
-            4'd10: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi1_baddress_w;
-            end
-            4'd11: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi1_wrdata_w;
-            end
-            4'd12: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi1_rddata_w;
-            end
-            4'd13: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi2_command_w;
-            end
-            4'd14: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= build_core_dynamicmcucore_sdram_phaseinjector2_command_issue_w;
-            end
-            4'd15: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi2_address_w;
-            end
-            5'd16: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi2_baddress_w;
-            end
-            5'd17: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi2_wrdata_w;
-            end
-            5'd18: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi2_rddata_w;
-            end
-            5'd19: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi3_command_w;
-            end
-            5'd20: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= build_core_dynamicmcucore_sdram_phaseinjector3_command_issue_w;
-            end
-            5'd21: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi3_address_w;
-            end
-            5'd22: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi3_baddress_w;
-            end
-            5'd23: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi3_wrdata_w;
-            end
-            5'd24: begin
-                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_dfii_pi3_rddata_w;
+                builder_csr_bankarray_interface5_bank_bus_dat_r <= builder_csr_bankarray_csrbank5_out_w;
             end
         endcase
     end
-    if (builder_csr_bankarray_csrbank5_dfii_control_re) begin
-        build_core_dynamicmcucore_sdram_storage <= builder_csr_bankarray_csrbank5_dfii_control_r;
+    if (builder_csr_bankarray_csrbank5_out_re) begin
+        build_core_leds_storage <= builder_csr_bankarray_csrbank5_out_r;
     end
-    build_core_dynamicmcucore_sdram_wr_stb <= builder_csr_bankarray_csrbank5_dfii_control_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi0_command_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector0_command_storage <= builder_csr_bankarray_csrbank5_dfii_pi0_command_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector0_command_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi0_command_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi0_address_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector0_address_storage <= builder_csr_bankarray_csrbank5_dfii_pi0_address_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector0_address_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi0_address_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi0_baddress_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector0_baddress_storage <= builder_csr_bankarray_csrbank5_dfii_pi0_baddress_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector0_baddress_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi0_baddress_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi0_wrdata_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector0_wrdata_storage <= builder_csr_bankarray_csrbank5_dfii_pi0_wrdata_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector0_wrdata_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi0_wrdata_re;
-    build_core_dynamicmcucore_sdram_phaseinjector0_rddata_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi0_rddata_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi1_command_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector1_command_storage <= builder_csr_bankarray_csrbank5_dfii_pi1_command_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector1_command_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi1_command_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi1_address_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector1_address_storage <= builder_csr_bankarray_csrbank5_dfii_pi1_address_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector1_address_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi1_address_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi1_baddress_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector1_baddress_storage <= builder_csr_bankarray_csrbank5_dfii_pi1_baddress_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector1_baddress_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi1_baddress_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi1_wrdata_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector1_wrdata_storage <= builder_csr_bankarray_csrbank5_dfii_pi1_wrdata_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector1_wrdata_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi1_wrdata_re;
-    build_core_dynamicmcucore_sdram_phaseinjector1_rddata_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi1_rddata_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi2_command_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector2_command_storage <= builder_csr_bankarray_csrbank5_dfii_pi2_command_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector2_command_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi2_command_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi2_address_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector2_address_storage <= builder_csr_bankarray_csrbank5_dfii_pi2_address_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector2_address_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi2_address_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi2_baddress_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector2_baddress_storage <= builder_csr_bankarray_csrbank5_dfii_pi2_baddress_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector2_baddress_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi2_baddress_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi2_wrdata_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector2_wrdata_storage <= builder_csr_bankarray_csrbank5_dfii_pi2_wrdata_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector2_wrdata_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi2_wrdata_re;
-    build_core_dynamicmcucore_sdram_phaseinjector2_rddata_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi2_rddata_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi3_command_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector3_command_storage <= builder_csr_bankarray_csrbank5_dfii_pi3_command_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector3_command_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi3_command_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi3_address_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector3_address_storage <= builder_csr_bankarray_csrbank5_dfii_pi3_address_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector3_address_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi3_address_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi3_baddress_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector3_baddress_storage <= builder_csr_bankarray_csrbank5_dfii_pi3_baddress_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector3_baddress_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi3_baddress_re;
-    if (builder_csr_bankarray_csrbank5_dfii_pi3_wrdata_re) begin
-        build_core_dynamicmcucore_sdram_phaseinjector3_wrdata_storage <= builder_csr_bankarray_csrbank5_dfii_pi3_wrdata_r;
-    end
-    build_core_dynamicmcucore_sdram_phaseinjector3_wrdata_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi3_wrdata_re;
-    build_core_dynamicmcucore_sdram_phaseinjector3_rddata_wr_stb <= builder_csr_bankarray_csrbank5_dfii_pi3_rddata_re;
+    build_core_leds_wr_stb <= builder_csr_bankarray_csrbank5_out_re;
     builder_csr_bankarray_interface6_bank_bus_dat_r <= 1'd0;
     if (builder_csr_bankarray_csrbank6_sel) begin
         case (builder_csr_bankarray_interface6_bank_bus_adr[8:0])
             1'd0: begin
-                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_load_w;
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_control_w;
             end
             1'd1: begin
-                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_reload_w;
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi0_command_w;
             end
             2'd2: begin
-                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_en_w;
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= build_core_dynamicmcucore_sdram_phaseinjector0_command_issue_w;
             end
             2'd3: begin
-                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_update_value_w;
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi0_address_w;
             end
             3'd4: begin
-                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_value_w;
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi0_baddress_w;
             end
             3'd5: begin
-                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_ev_status_w;
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi0_wrdata_w;
             end
             3'd6: begin
-                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_ev_pending_w;
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi0_rddata_w;
             end
             3'd7: begin
-                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_ev_enable_w;
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi1_command_w;
+            end
+            4'd8: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= build_core_dynamicmcucore_sdram_phaseinjector1_command_issue_w;
+            end
+            4'd9: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi1_address_w;
+            end
+            4'd10: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi1_baddress_w;
+            end
+            4'd11: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi1_wrdata_w;
+            end
+            4'd12: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi1_rddata_w;
+            end
+            4'd13: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi2_command_w;
+            end
+            4'd14: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= build_core_dynamicmcucore_sdram_phaseinjector2_command_issue_w;
+            end
+            4'd15: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi2_address_w;
+            end
+            5'd16: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi2_baddress_w;
+            end
+            5'd17: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi2_wrdata_w;
+            end
+            5'd18: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi2_rddata_w;
+            end
+            5'd19: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi3_command_w;
+            end
+            5'd20: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= build_core_dynamicmcucore_sdram_phaseinjector3_command_issue_w;
+            end
+            5'd21: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi3_address_w;
+            end
+            5'd22: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi3_baddress_w;
+            end
+            5'd23: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi3_wrdata_w;
+            end
+            5'd24: begin
+                builder_csr_bankarray_interface6_bank_bus_dat_r <= builder_csr_bankarray_csrbank6_dfii_pi3_rddata_w;
             end
         endcase
     end
-    if (builder_csr_bankarray_csrbank6_load_re) begin
-        build_core_dynamicmcucore_dynamicmcucore_load_storage <= builder_csr_bankarray_csrbank6_load_r;
+    if (builder_csr_bankarray_csrbank6_dfii_control_re) begin
+        build_core_dynamicmcucore_sdram_storage <= builder_csr_bankarray_csrbank6_dfii_control_r;
     end
-    build_core_dynamicmcucore_dynamicmcucore_load_wr_stb <= builder_csr_bankarray_csrbank6_load_re;
-    if (builder_csr_bankarray_csrbank6_reload_re) begin
-        build_core_dynamicmcucore_dynamicmcucore_reload_storage <= builder_csr_bankarray_csrbank6_reload_r;
+    build_core_dynamicmcucore_sdram_wr_stb <= builder_csr_bankarray_csrbank6_dfii_control_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi0_command_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector0_command_storage <= builder_csr_bankarray_csrbank6_dfii_pi0_command_r;
     end
-    build_core_dynamicmcucore_dynamicmcucore_reload_wr_stb <= builder_csr_bankarray_csrbank6_reload_re;
-    if (builder_csr_bankarray_csrbank6_en_re) begin
-        build_core_dynamicmcucore_dynamicmcucore_en_storage <= builder_csr_bankarray_csrbank6_en_r;
+    build_core_dynamicmcucore_sdram_phaseinjector0_command_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi0_command_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi0_address_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector0_address_storage <= builder_csr_bankarray_csrbank6_dfii_pi0_address_r;
     end
-    build_core_dynamicmcucore_dynamicmcucore_en_wr_stb <= builder_csr_bankarray_csrbank6_en_re;
-    if (builder_csr_bankarray_csrbank6_update_value_re) begin
-        build_core_dynamicmcucore_dynamicmcucore_update_value_storage <= builder_csr_bankarray_csrbank6_update_value_r;
+    build_core_dynamicmcucore_sdram_phaseinjector0_address_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi0_address_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi0_baddress_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector0_baddress_storage <= builder_csr_bankarray_csrbank6_dfii_pi0_baddress_r;
     end
-    build_core_dynamicmcucore_dynamicmcucore_update_value_wr_stb <= builder_csr_bankarray_csrbank6_update_value_re;
-    build_core_dynamicmcucore_dynamicmcucore_value_wr_stb <= builder_csr_bankarray_csrbank6_value_re;
-    build_core_dynamicmcucore_dynamicmcucore_status_wr_stb <= builder_csr_bankarray_csrbank6_ev_status_re;
-    if (builder_csr_bankarray_csrbank6_ev_pending_re) begin
-        build_core_dynamicmcucore_dynamicmcucore_pending_wr_data <= builder_csr_bankarray_csrbank6_ev_pending_r;
+    build_core_dynamicmcucore_sdram_phaseinjector0_baddress_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi0_baddress_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi0_wrdata_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector0_wrdata_storage <= builder_csr_bankarray_csrbank6_dfii_pi0_wrdata_r;
     end
-    build_core_dynamicmcucore_dynamicmcucore_pending_wr_stb <= builder_csr_bankarray_csrbank6_ev_pending_re;
-    if (builder_csr_bankarray_csrbank6_ev_enable_re) begin
-        build_core_dynamicmcucore_dynamicmcucore_enable_storage <= builder_csr_bankarray_csrbank6_ev_enable_r;
+    build_core_dynamicmcucore_sdram_phaseinjector0_wrdata_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi0_wrdata_re;
+    build_core_dynamicmcucore_sdram_phaseinjector0_rddata_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi0_rddata_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi1_command_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector1_command_storage <= builder_csr_bankarray_csrbank6_dfii_pi1_command_r;
     end
-    build_core_dynamicmcucore_dynamicmcucore_enable_wr_stb <= builder_csr_bankarray_csrbank6_ev_enable_re;
+    build_core_dynamicmcucore_sdram_phaseinjector1_command_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi1_command_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi1_address_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector1_address_storage <= builder_csr_bankarray_csrbank6_dfii_pi1_address_r;
+    end
+    build_core_dynamicmcucore_sdram_phaseinjector1_address_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi1_address_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi1_baddress_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector1_baddress_storage <= builder_csr_bankarray_csrbank6_dfii_pi1_baddress_r;
+    end
+    build_core_dynamicmcucore_sdram_phaseinjector1_baddress_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi1_baddress_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi1_wrdata_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector1_wrdata_storage <= builder_csr_bankarray_csrbank6_dfii_pi1_wrdata_r;
+    end
+    build_core_dynamicmcucore_sdram_phaseinjector1_wrdata_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi1_wrdata_re;
+    build_core_dynamicmcucore_sdram_phaseinjector1_rddata_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi1_rddata_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi2_command_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector2_command_storage <= builder_csr_bankarray_csrbank6_dfii_pi2_command_r;
+    end
+    build_core_dynamicmcucore_sdram_phaseinjector2_command_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi2_command_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi2_address_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector2_address_storage <= builder_csr_bankarray_csrbank6_dfii_pi2_address_r;
+    end
+    build_core_dynamicmcucore_sdram_phaseinjector2_address_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi2_address_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi2_baddress_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector2_baddress_storage <= builder_csr_bankarray_csrbank6_dfii_pi2_baddress_r;
+    end
+    build_core_dynamicmcucore_sdram_phaseinjector2_baddress_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi2_baddress_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi2_wrdata_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector2_wrdata_storage <= builder_csr_bankarray_csrbank6_dfii_pi2_wrdata_r;
+    end
+    build_core_dynamicmcucore_sdram_phaseinjector2_wrdata_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi2_wrdata_re;
+    build_core_dynamicmcucore_sdram_phaseinjector2_rddata_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi2_rddata_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi3_command_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector3_command_storage <= builder_csr_bankarray_csrbank6_dfii_pi3_command_r;
+    end
+    build_core_dynamicmcucore_sdram_phaseinjector3_command_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi3_command_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi3_address_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector3_address_storage <= builder_csr_bankarray_csrbank6_dfii_pi3_address_r;
+    end
+    build_core_dynamicmcucore_sdram_phaseinjector3_address_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi3_address_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi3_baddress_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector3_baddress_storage <= builder_csr_bankarray_csrbank6_dfii_pi3_baddress_r;
+    end
+    build_core_dynamicmcucore_sdram_phaseinjector3_baddress_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi3_baddress_re;
+    if (builder_csr_bankarray_csrbank6_dfii_pi3_wrdata_re) begin
+        build_core_dynamicmcucore_sdram_phaseinjector3_wrdata_storage <= builder_csr_bankarray_csrbank6_dfii_pi3_wrdata_r;
+    end
+    build_core_dynamicmcucore_sdram_phaseinjector3_wrdata_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi3_wrdata_re;
+    build_core_dynamicmcucore_sdram_phaseinjector3_rddata_wr_stb <= builder_csr_bankarray_csrbank6_dfii_pi3_rddata_re;
     builder_csr_bankarray_interface7_bank_bus_dat_r <= 1'd0;
     if (builder_csr_bankarray_csrbank7_sel) begin
         case (builder_csr_bankarray_interface7_bank_bus_adr[8:0])
             1'd0: begin
-                builder_csr_bankarray_interface7_bank_bus_dat_r <= build_core_dynamicmcucore_uart_core_rxtx_w;
+                builder_csr_bankarray_interface7_bank_bus_dat_r <= builder_csr_bankarray_csrbank7_load_w;
             end
             1'd1: begin
-                builder_csr_bankarray_interface7_bank_bus_dat_r <= builder_csr_bankarray_csrbank7_txfull_w;
+                builder_csr_bankarray_interface7_bank_bus_dat_r <= builder_csr_bankarray_csrbank7_reload_w;
             end
             2'd2: begin
-                builder_csr_bankarray_interface7_bank_bus_dat_r <= builder_csr_bankarray_csrbank7_rxempty_w;
+                builder_csr_bankarray_interface7_bank_bus_dat_r <= builder_csr_bankarray_csrbank7_en_w;
             end
             2'd3: begin
-                builder_csr_bankarray_interface7_bank_bus_dat_r <= builder_csr_bankarray_csrbank7_ev_status_w;
+                builder_csr_bankarray_interface7_bank_bus_dat_r <= builder_csr_bankarray_csrbank7_update_value_w;
             end
             3'd4: begin
-                builder_csr_bankarray_interface7_bank_bus_dat_r <= builder_csr_bankarray_csrbank7_ev_pending_w;
+                builder_csr_bankarray_interface7_bank_bus_dat_r <= builder_csr_bankarray_csrbank7_value_w;
             end
             3'd5: begin
-                builder_csr_bankarray_interface7_bank_bus_dat_r <= builder_csr_bankarray_csrbank7_ev_enable_w;
+                builder_csr_bankarray_interface7_bank_bus_dat_r <= builder_csr_bankarray_csrbank7_ev_status_w;
             end
             3'd6: begin
-                builder_csr_bankarray_interface7_bank_bus_dat_r <= builder_csr_bankarray_csrbank7_txempty_w;
+                builder_csr_bankarray_interface7_bank_bus_dat_r <= builder_csr_bankarray_csrbank7_ev_pending_w;
             end
             3'd7: begin
-                builder_csr_bankarray_interface7_bank_bus_dat_r <= builder_csr_bankarray_csrbank7_rxfull_w;
+                builder_csr_bankarray_interface7_bank_bus_dat_r <= builder_csr_bankarray_csrbank7_ev_enable_w;
             end
         endcase
     end
-    build_core_dynamicmcucore_uart_core_txfull_wr_stb <= builder_csr_bankarray_csrbank7_txfull_re;
-    build_core_dynamicmcucore_uart_core_rxempty_wr_stb <= builder_csr_bankarray_csrbank7_rxempty_re;
-    build_core_dynamicmcucore_uart_core_status_wr_stb <= builder_csr_bankarray_csrbank7_ev_status_re;
+    if (builder_csr_bankarray_csrbank7_load_re) begin
+        build_core_dynamicmcucore_dynamicmcucore_load_storage <= builder_csr_bankarray_csrbank7_load_r;
+    end
+    build_core_dynamicmcucore_dynamicmcucore_load_wr_stb <= builder_csr_bankarray_csrbank7_load_re;
+    if (builder_csr_bankarray_csrbank7_reload_re) begin
+        build_core_dynamicmcucore_dynamicmcucore_reload_storage <= builder_csr_bankarray_csrbank7_reload_r;
+    end
+    build_core_dynamicmcucore_dynamicmcucore_reload_wr_stb <= builder_csr_bankarray_csrbank7_reload_re;
+    if (builder_csr_bankarray_csrbank7_en_re) begin
+        build_core_dynamicmcucore_dynamicmcucore_en_storage <= builder_csr_bankarray_csrbank7_en_r;
+    end
+    build_core_dynamicmcucore_dynamicmcucore_en_wr_stb <= builder_csr_bankarray_csrbank7_en_re;
+    if (builder_csr_bankarray_csrbank7_update_value_re) begin
+        build_core_dynamicmcucore_dynamicmcucore_update_value_storage <= builder_csr_bankarray_csrbank7_update_value_r;
+    end
+    build_core_dynamicmcucore_dynamicmcucore_update_value_wr_stb <= builder_csr_bankarray_csrbank7_update_value_re;
+    build_core_dynamicmcucore_dynamicmcucore_value_wr_stb <= builder_csr_bankarray_csrbank7_value_re;
+    build_core_dynamicmcucore_dynamicmcucore_status_wr_stb <= builder_csr_bankarray_csrbank7_ev_status_re;
     if (builder_csr_bankarray_csrbank7_ev_pending_re) begin
-        build_core_dynamicmcucore_uart_core_pending_wr_data <= builder_csr_bankarray_csrbank7_ev_pending_r;
+        build_core_dynamicmcucore_dynamicmcucore_pending_wr_data <= builder_csr_bankarray_csrbank7_ev_pending_r;
     end
-    build_core_dynamicmcucore_uart_core_pending_wr_stb <= builder_csr_bankarray_csrbank7_ev_pending_re;
+    build_core_dynamicmcucore_dynamicmcucore_pending_wr_stb <= builder_csr_bankarray_csrbank7_ev_pending_re;
     if (builder_csr_bankarray_csrbank7_ev_enable_re) begin
-        build_core_dynamicmcucore_uart_core_enable_storage <= builder_csr_bankarray_csrbank7_ev_enable_r;
+        build_core_dynamicmcucore_dynamicmcucore_enable_storage <= builder_csr_bankarray_csrbank7_ev_enable_r;
     end
-    build_core_dynamicmcucore_uart_core_enable_wr_stb <= builder_csr_bankarray_csrbank7_ev_enable_re;
-    build_core_dynamicmcucore_uart_core_txempty_wr_stb <= builder_csr_bankarray_csrbank7_txempty_re;
-    build_core_dynamicmcucore_uart_core_rxfull_wr_stb <= builder_csr_bankarray_csrbank7_rxfull_re;
+    build_core_dynamicmcucore_dynamicmcucore_enable_wr_stb <= builder_csr_bankarray_csrbank7_ev_enable_re;
+    builder_csr_bankarray_interface8_bank_bus_dat_r <= 1'd0;
+    if (builder_csr_bankarray_csrbank8_sel) begin
+        case (builder_csr_bankarray_interface8_bank_bus_adr[8:0])
+            1'd0: begin
+                builder_csr_bankarray_interface8_bank_bus_dat_r <= build_core_dynamicmcucore_uart_core_rxtx_w;
+            end
+            1'd1: begin
+                builder_csr_bankarray_interface8_bank_bus_dat_r <= builder_csr_bankarray_csrbank8_txfull_w;
+            end
+            2'd2: begin
+                builder_csr_bankarray_interface8_bank_bus_dat_r <= builder_csr_bankarray_csrbank8_rxempty_w;
+            end
+            2'd3: begin
+                builder_csr_bankarray_interface8_bank_bus_dat_r <= builder_csr_bankarray_csrbank8_ev_status_w;
+            end
+            3'd4: begin
+                builder_csr_bankarray_interface8_bank_bus_dat_r <= builder_csr_bankarray_csrbank8_ev_pending_w;
+            end
+            3'd5: begin
+                builder_csr_bankarray_interface8_bank_bus_dat_r <= builder_csr_bankarray_csrbank8_ev_enable_w;
+            end
+            3'd6: begin
+                builder_csr_bankarray_interface8_bank_bus_dat_r <= builder_csr_bankarray_csrbank8_txempty_w;
+            end
+            3'd7: begin
+                builder_csr_bankarray_interface8_bank_bus_dat_r <= builder_csr_bankarray_csrbank8_rxfull_w;
+            end
+        endcase
+    end
+    build_core_dynamicmcucore_uart_core_txfull_wr_stb <= builder_csr_bankarray_csrbank8_txfull_re;
+    build_core_dynamicmcucore_uart_core_rxempty_wr_stb <= builder_csr_bankarray_csrbank8_rxempty_re;
+    build_core_dynamicmcucore_uart_core_status_wr_stb <= builder_csr_bankarray_csrbank8_ev_status_re;
+    if (builder_csr_bankarray_csrbank8_ev_pending_re) begin
+        build_core_dynamicmcucore_uart_core_pending_wr_data <= builder_csr_bankarray_csrbank8_ev_pending_r;
+    end
+    build_core_dynamicmcucore_uart_core_pending_wr_stb <= builder_csr_bankarray_csrbank8_ev_pending_re;
+    if (builder_csr_bankarray_csrbank8_ev_enable_re) begin
+        build_core_dynamicmcucore_uart_core_enable_storage <= builder_csr_bankarray_csrbank8_ev_enable_r;
+    end
+    build_core_dynamicmcucore_uart_core_enable_wr_stb <= builder_csr_bankarray_csrbank8_ev_enable_re;
+    build_core_dynamicmcucore_uart_core_txempty_wr_stb <= builder_csr_bankarray_csrbank8_txempty_re;
+    build_core_dynamicmcucore_uart_core_rxfull_wr_stb <= builder_csr_bankarray_csrbank8_rxfull_re;
     if (sys_rst) begin
         build_core_dynamicmcucore_dynamicmcucore_reset_storage <= 2'd0;
         build_core_dynamicmcucore_dynamicmcucore_reset_wr_stb <= 1'd0;
@@ -18106,6 +18363,11 @@ always @(posedge sys_clk_1) begin
         build_core_leds_wr_stb <= 1'd0;
         build_core_leds_counter <= 22'd0;
         build_core_leds_hb <= 1'd0;
+        build_core_status_wr_stb <= 1'd0;
+        build_core_pending_wr_stb <= 1'd0;
+        build_core_pending_wr_data <= 8'd0;
+        build_core_enable_storage <= 8'd0;
+        build_core_enable_wr_stb <= 1'd0;
         builder_interface1_re <= 1'd0;
         builder_interface1_we <= 1'd0;
         builder_selected_r <= 1'd0;
@@ -18267,10 +18529,10 @@ IDELAYCTRL IDELAYCTRL(
 );
 
 //------------------------------------------------------------------------------
-// Memory rom: 6975-words x 32-bit
+// Memory rom: 6983-words x 32-bit
 //------------------------------------------------------------------------------
 // Port 0 | Read: Sync  | Write: ---- | 
-reg [31:0] rom[0:6974];
+reg [31:0] rom[0:6982];
 initial begin
 	$readmemh("dynamic_mcu_core_rom.init", rom);
 end
@@ -18318,44 +18580,38 @@ assign builder_csr_bankarray_dat_r = mem_dat0;
 //------------------------------------------------------------------------------
 // Memory storage: 16-words x 10-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Sync  | Write: ---- | 
 reg [9:0] storage[0:15];
-reg [9:0] storage_dat0;
 reg [9:0] storage_dat1;
 always @(posedge sys_clk_1) begin
 	if (build_core_dynamicmcucore_uart_core_tx_fifo_wrport_we)
 		storage[build_core_dynamicmcucore_uart_core_tx_fifo_wrport_adr] <= build_core_dynamicmcucore_uart_core_tx_fifo_wrport_dat_w;
-	storage_dat0 <= storage[build_core_dynamicmcucore_uart_core_tx_fifo_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 	if (build_core_dynamicmcucore_uart_core_tx_fifo_rdport_re) begin
 		storage_dat1 <= storage[build_core_dynamicmcucore_uart_core_tx_fifo_rdport_adr];
 	end
 end
-assign build_core_dynamicmcucore_uart_core_tx_fifo_wrport_dat_r = storage_dat0;
 assign build_core_dynamicmcucore_uart_core_tx_fifo_rdport_dat_r = storage_dat1;
 
 
 //------------------------------------------------------------------------------
 // Memory storage_1: 16-words x 10-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Sync  | Write: ---- | 
 reg [9:0] storage_1[0:15];
-reg [9:0] storage_1_dat0;
 reg [9:0] storage_1_dat1;
 always @(posedge sys_clk_1) begin
 	if (build_core_dynamicmcucore_uart_core_rx_fifo_wrport_we)
 		storage_1[build_core_dynamicmcucore_uart_core_rx_fifo_wrport_adr] <= build_core_dynamicmcucore_uart_core_rx_fifo_wrport_dat_w;
-	storage_1_dat0 <= storage_1[build_core_dynamicmcucore_uart_core_rx_fifo_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 	if (build_core_dynamicmcucore_uart_core_rx_fifo_rdport_re) begin
 		storage_1_dat1 <= storage_1[build_core_dynamicmcucore_uart_core_rx_fifo_rdport_adr];
 	end
 end
-assign build_core_dynamicmcucore_uart_core_rx_fifo_wrport_dat_r = storage_1_dat0;
 assign build_core_dynamicmcucore_uart_core_rx_fifo_rdport_dat_r = storage_1_dat1;
 
 
@@ -20929,144 +21185,120 @@ IOBUF IOBUF_15(
 //------------------------------------------------------------------------------
 // Memory storage_2: 8-words x 24-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [23:0] storage_2[0:7];
-reg [23:0] storage_2_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_dynamicmcucore_sdram_bankmachine0_wrport_we)
 		storage_2[build_core_dynamicmcucore_sdram_bankmachine0_wrport_adr] <= build_core_dynamicmcucore_sdram_bankmachine0_wrport_dat_w;
-	storage_2_dat0 <= storage_2[build_core_dynamicmcucore_sdram_bankmachine0_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_dynamicmcucore_sdram_bankmachine0_wrport_dat_r = storage_2_dat0;
 assign build_core_dynamicmcucore_sdram_bankmachine0_rdport_dat_r = storage_2[build_core_dynamicmcucore_sdram_bankmachine0_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_3: 8-words x 24-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [23:0] storage_3[0:7];
-reg [23:0] storage_3_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_dynamicmcucore_sdram_bankmachine1_wrport_we)
 		storage_3[build_core_dynamicmcucore_sdram_bankmachine1_wrport_adr] <= build_core_dynamicmcucore_sdram_bankmachine1_wrport_dat_w;
-	storage_3_dat0 <= storage_3[build_core_dynamicmcucore_sdram_bankmachine1_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_dynamicmcucore_sdram_bankmachine1_wrport_dat_r = storage_3_dat0;
 assign build_core_dynamicmcucore_sdram_bankmachine1_rdport_dat_r = storage_3[build_core_dynamicmcucore_sdram_bankmachine1_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_4: 8-words x 24-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [23:0] storage_4[0:7];
-reg [23:0] storage_4_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_dynamicmcucore_sdram_bankmachine2_wrport_we)
 		storage_4[build_core_dynamicmcucore_sdram_bankmachine2_wrport_adr] <= build_core_dynamicmcucore_sdram_bankmachine2_wrport_dat_w;
-	storage_4_dat0 <= storage_4[build_core_dynamicmcucore_sdram_bankmachine2_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_dynamicmcucore_sdram_bankmachine2_wrport_dat_r = storage_4_dat0;
 assign build_core_dynamicmcucore_sdram_bankmachine2_rdport_dat_r = storage_4[build_core_dynamicmcucore_sdram_bankmachine2_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_5: 8-words x 24-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [23:0] storage_5[0:7];
-reg [23:0] storage_5_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_dynamicmcucore_sdram_bankmachine3_wrport_we)
 		storage_5[build_core_dynamicmcucore_sdram_bankmachine3_wrport_adr] <= build_core_dynamicmcucore_sdram_bankmachine3_wrport_dat_w;
-	storage_5_dat0 <= storage_5[build_core_dynamicmcucore_sdram_bankmachine3_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_dynamicmcucore_sdram_bankmachine3_wrport_dat_r = storage_5_dat0;
 assign build_core_dynamicmcucore_sdram_bankmachine3_rdport_dat_r = storage_5[build_core_dynamicmcucore_sdram_bankmachine3_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_6: 8-words x 24-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [23:0] storage_6[0:7];
-reg [23:0] storage_6_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_dynamicmcucore_sdram_bankmachine4_wrport_we)
 		storage_6[build_core_dynamicmcucore_sdram_bankmachine4_wrport_adr] <= build_core_dynamicmcucore_sdram_bankmachine4_wrport_dat_w;
-	storage_6_dat0 <= storage_6[build_core_dynamicmcucore_sdram_bankmachine4_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_dynamicmcucore_sdram_bankmachine4_wrport_dat_r = storage_6_dat0;
 assign build_core_dynamicmcucore_sdram_bankmachine4_rdport_dat_r = storage_6[build_core_dynamicmcucore_sdram_bankmachine4_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_7: 8-words x 24-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [23:0] storage_7[0:7];
-reg [23:0] storage_7_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_dynamicmcucore_sdram_bankmachine5_wrport_we)
 		storage_7[build_core_dynamicmcucore_sdram_bankmachine5_wrport_adr] <= build_core_dynamicmcucore_sdram_bankmachine5_wrport_dat_w;
-	storage_7_dat0 <= storage_7[build_core_dynamicmcucore_sdram_bankmachine5_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_dynamicmcucore_sdram_bankmachine5_wrport_dat_r = storage_7_dat0;
 assign build_core_dynamicmcucore_sdram_bankmachine5_rdport_dat_r = storage_7[build_core_dynamicmcucore_sdram_bankmachine5_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_8: 8-words x 24-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [23:0] storage_8[0:7];
-reg [23:0] storage_8_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_dynamicmcucore_sdram_bankmachine6_wrport_we)
 		storage_8[build_core_dynamicmcucore_sdram_bankmachine6_wrport_adr] <= build_core_dynamicmcucore_sdram_bankmachine6_wrport_dat_w;
-	storage_8_dat0 <= storage_8[build_core_dynamicmcucore_sdram_bankmachine6_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_dynamicmcucore_sdram_bankmachine6_wrport_dat_r = storage_8_dat0;
 assign build_core_dynamicmcucore_sdram_bankmachine6_rdport_dat_r = storage_8[build_core_dynamicmcucore_sdram_bankmachine6_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_9: 8-words x 24-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [23:0] storage_9[0:7];
-reg [23:0] storage_9_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_dynamicmcucore_sdram_bankmachine7_wrport_we)
 		storage_9[build_core_dynamicmcucore_sdram_bankmachine7_wrport_adr] <= build_core_dynamicmcucore_sdram_bankmachine7_wrport_dat_w;
-	storage_9_dat0 <= storage_9[build_core_dynamicmcucore_sdram_bankmachine7_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_dynamicmcucore_sdram_bankmachine7_wrport_dat_r = storage_9_dat0;
 assign build_core_dynamicmcucore_sdram_bankmachine7_rdport_dat_r = storage_9[build_core_dynamicmcucore_sdram_bankmachine7_rdport_adr];
 
 
@@ -21090,228 +21322,192 @@ assign build_core_dynamicmcucore_tag_port_dat_r = tag_mem_dat0;
 //------------------------------------------------------------------------------
 // Memory storage_10: 16-words x 80-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Sync  | Write: ---- | 
 reg [79:0] storage_10[0:15];
-reg [79:0] storage_10_dat0;
 reg [79:0] storage_10_dat1;
 always @(posedge sys_clk_1) begin
 	if (build_core_write_w_buffer_wrport_we)
 		storage_10[build_core_write_w_buffer_wrport_adr] <= build_core_write_w_buffer_wrport_dat_w;
-	storage_10_dat0 <= storage_10[build_core_write_w_buffer_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 	if (build_core_write_w_buffer_rdport_re) begin
 		storage_10_dat1 <= storage_10[build_core_write_w_buffer_rdport_adr];
 	end
 end
-assign build_core_write_w_buffer_wrport_dat_r = storage_10_dat0;
 assign build_core_write_w_buffer_rdport_dat_r = storage_10_dat1;
 
 
 //------------------------------------------------------------------------------
 // Memory storage_11: 16-words x 6-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [5:0] storage_11[0:15];
-reg [5:0] storage_11_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_write_id_buffer_wrport_we)
 		storage_11[build_core_write_id_buffer_wrport_adr] <= build_core_write_id_buffer_wrport_dat_w;
-	storage_11_dat0 <= storage_11[build_core_write_id_buffer_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_write_id_buffer_wrport_dat_r = storage_11_dat0;
 assign build_core_write_id_buffer_rdport_dat_r = storage_11[build_core_write_id_buffer_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_12: 16-words x 8-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [7:0] storage_12[0:15];
-reg [7:0] storage_12_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_write_resp_buffer_wrport_we)
 		storage_12[build_core_write_resp_buffer_wrport_adr] <= build_core_write_resp_buffer_wrport_dat_w;
-	storage_12_dat0 <= storage_12[build_core_write_resp_buffer_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_write_resp_buffer_wrport_dat_r = storage_12_dat0;
 assign build_core_write_resp_buffer_rdport_dat_r = storage_12[build_core_write_resp_buffer_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_13: 16-words x 74-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Sync  | Write: ---- | 
 reg [73:0] storage_13[0:15];
-reg [73:0] storage_13_dat0;
 reg [73:0] storage_13_dat1;
 always @(posedge sys_clk_1) begin
 	if (build_core_read_r_buffer_wrport_we)
 		storage_13[build_core_read_r_buffer_wrport_adr] <= build_core_read_r_buffer_wrport_dat_w;
-	storage_13_dat0 <= storage_13[build_core_read_r_buffer_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 	if (build_core_read_r_buffer_rdport_re) begin
 		storage_13_dat1 <= storage_13[build_core_read_r_buffer_rdport_adr];
 	end
 end
-assign build_core_read_r_buffer_wrport_dat_r = storage_13_dat0;
 assign build_core_read_r_buffer_rdport_dat_r = storage_13_dat1;
 
 
 //------------------------------------------------------------------------------
 // Memory storage_14: 16-words x 6-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [5:0] storage_14[0:15];
-reg [5:0] storage_14_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_read_id_buffer_wrport_we)
 		storage_14[build_core_read_id_buffer_wrport_adr] <= build_core_read_id_buffer_wrport_dat_w;
-	storage_14_dat0 <= storage_14[build_core_read_id_buffer_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_read_id_buffer_wrport_dat_r = storage_14_dat0;
 assign build_core_read_id_buffer_rdport_dat_r = storage_14[build_core_read_id_buffer_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_15: 32-words x 130-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [129:0] storage_15[0:31];
-reg [129:0] storage_15_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_axis_dma_writer_fifo_wrport_we)
 		storage_15[build_core_axis_dma_writer_fifo_wrport_adr] <= build_core_axis_dma_writer_fifo_wrport_dat_w;
-	storage_15_dat0 <= storage_15[build_core_axis_dma_writer_fifo_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_axis_dma_writer_fifo_wrport_dat_r = storage_15_dat0;
 assign build_core_axis_dma_writer_fifo_rdport_dat_r = storage_15[build_core_axis_dma_writer_fifo_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_16: 32-words x 3-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [2:0] storage_16[0:31];
-reg [2:0] storage_16_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_axis_dma_reader_res_fifo_wrport_we)
 		storage_16[build_core_axis_dma_reader_res_fifo_wrport_adr] <= build_core_axis_dma_reader_res_fifo_wrport_dat_w;
-	storage_16_dat0 <= storage_16[build_core_axis_dma_reader_res_fifo_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_axis_dma_reader_res_fifo_wrport_dat_r = storage_16_dat0;
 assign build_core_axis_dma_reader_res_fifo_rdport_dat_r = storage_16[build_core_axis_dma_reader_res_fifo_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_17: 32-words x 130-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [129:0] storage_17[0:31];
-reg [129:0] storage_17_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_axis_dma_reader_fifo_wrport_we)
 		storage_17[build_core_axis_dma_reader_fifo_wrport_adr] <= build_core_axis_dma_reader_fifo_wrport_dat_w;
-	storage_17_dat0 <= storage_17[build_core_axis_dma_reader_fifo_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_axis_dma_reader_fifo_wrport_dat_r = storage_17_dat0;
 assign build_core_axis_dma_reader_fifo_rdport_dat_r = storage_17[build_core_axis_dma_reader_fifo_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_18: 64-words x 3-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [2:0] storage_18[0:63];
-reg [2:0] storage_18_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_dma_reader_res_fifo_wrport_we)
 		storage_18[build_core_dma_reader_res_fifo_wrport_adr] <= build_core_dma_reader_res_fifo_wrport_dat_w;
-	storage_18_dat0 <= storage_18[build_core_dma_reader_res_fifo_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_dma_reader_res_fifo_wrport_dat_r = storage_18_dat0;
 assign build_core_dma_reader_res_fifo_rdport_dat_r = storage_18[build_core_dma_reader_res_fifo_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_19: 64-words x 130-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [129:0] storage_19[0:63];
-reg [129:0] storage_19_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_dma_reader_fifo_wrport_we)
 		storage_19[build_core_dma_reader_fifo_wrport_adr] <= build_core_dma_reader_fifo_wrport_dat_w;
-	storage_19_dat0 <= storage_19[build_core_dma_reader_fifo_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_dma_reader_fifo_wrport_dat_r = storage_19_dat0;
 assign build_core_dma_reader_fifo_rdport_dat_r = storage_19[build_core_dma_reader_fifo_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_20: 64-words x 130-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Async | Write: ---- | 
 reg [129:0] storage_20[0:63];
-reg [129:0] storage_20_dat0;
 always @(posedge sys_clk_1) begin
 	if (build_core_dma_writer_fifo_wrport_we)
 		storage_20[build_core_dma_writer_fifo_wrport_adr] <= build_core_dma_writer_fifo_wrport_dat_w;
-	storage_20_dat0 <= storage_20[build_core_dma_writer_fifo_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 end
-assign build_core_dma_writer_fifo_wrport_dat_r = storage_20_dat0;
 assign build_core_dma_writer_fifo_rdport_dat_r = storage_20[build_core_dma_writer_fifo_rdport_adr];
 
 
 //------------------------------------------------------------------------------
 // Memory storage_21: 64-words x 130-bit
 //------------------------------------------------------------------------------
-// Port 0 | Read: Sync  | Write: Sync | Mode: Read-First 
+// Port 0 | Read: ----  | Write: Sync | Mode: Read-First 
 // Port 1 | Read: Sync  | Write: ---- | 
 reg [129:0] storage_21[0:63];
-reg [129:0] storage_21_dat0;
 reg [129:0] storage_21_dat1;
 always @(posedge sys_clk_1) begin
 	if (build_core_dma_wrport_we)
 		storage_21[build_core_dma_wrport_adr] <= build_core_dma_wrport_dat_w;
-	storage_21_dat0 <= storage_21[build_core_dma_wrport_adr];
 end
 always @(posedge sys_clk_1) begin
 	if (build_core_dma_rdport_re) begin
 		storage_21_dat1 <= storage_21[build_core_dma_rdport_adr];
 	end
 end
-assign build_core_dma_wrport_dat_r = storage_21_dat0;
 assign build_core_dma_rdport_dat_r = storage_21_dat1;
 
 
@@ -21887,5 +22083,5 @@ FDPE #(
 endmodule
 
 // -----------------------------------------------------------------------------
-//  Auto-Generated by LiteX on 2026-12-25 09:24:39.
+//  Auto-Generated by LiteX on 2026-12-25 17:10:12.
 //------------------------------------------------------------------------------

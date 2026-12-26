@@ -19,6 +19,7 @@ module dynamic_mcu #(
     parameter integer ENABLE_JTAG = 1,
     parameter integer ENABLE_UART = 1,
     parameter integer ENABLE_GPIO = 1,
+    parameter integer ENABLE_EXT_IRQ = 1,
     parameter integer STAGE_ID = 8,
     parameter integer SYS_CLK_FREQ_HZ = 100000000
 ) (
@@ -37,6 +38,7 @@ module dynamic_mcu #(
   output wire ddram_ras_n,
   output wire ddram_reset_n,
   output wire ddram_we_n,
+    input  wire [7:0] ext_irq,
   input wire jtag_tck,
   input wire jtag_tdi,
   output wire jtag_tdo,
@@ -139,6 +141,7 @@ module dynamic_mcu #(
     wire ddram_ras_n_core;
     wire ddram_reset_n_core;
     wire ddram_we_n_core;
+    wire [7:0] ext_irq_gated = ENABLE_EXT_IRQ ? ext_irq : 0;
     wire jtag_tck_gated = ENABLE_JTAG ? jtag_tck : 0;
     wire jtag_tdi_gated = ENABLE_JTAG ? jtag_tdi : 0;
     wire jtag_tdo_core;
@@ -242,6 +245,7 @@ module dynamic_mcu #(
         .ddram_ras_n(ddram_ras_n_core),
         .ddram_reset_n(ddram_reset_n_core),
         .ddram_we_n(ddram_we_n_core),
+        .ext_irq(ext_irq_gated),
         .jtag_tck(jtag_tck_gated),
         .jtag_tdi(jtag_tdi_gated),
         .jtag_tdo(jtag_tdo_core),
