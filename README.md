@@ -183,3 +183,10 @@ Package the IP, then build the Pt V2 wrapper (gj-007). Neither step programs the
     ./migen-soc/scripts/build_stage3.sh
 
 Outputs (not committed): `migen-soc/build/stage3_ptv2_ip/ptv2_stage3_top.bit`. The packaged IP sources under `ip_repo/dynamic_mcu_1.0/` are committed.
+
+## Bare-Metal C SDK & Feature Reference
+
+A compiler-verified bare-metal RV32IM C SDK lives in `sdk/` (`dynamic_mcu.h`, `dynamic_periph.h`, `crt0.S`, `linker.ld`, `examples/hello_dma_irq.c`, `Makefile`), with full architecture, configurator, CSR map, interrupt, and companion-IP documentation in [`docs/SDK.md`](docs/SDK.md).
+
+    cd ~/projects/dynamic-mcu/sdk
+    PATH=/usr/bin:/bin:$PATH make
