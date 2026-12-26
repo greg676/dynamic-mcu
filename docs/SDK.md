@@ -14,7 +14,7 @@
 - **No Vitis platform lock-in:** The SoC, memory map, CSRs, and DDR3 controller are defined in Python (`migen-soc/cores/dynamic_mcu_core.py`) and drop straight into any Vivado Block Design alongside standard AMD AXI IP (`axi_dma`, `axi_gpio`, `axi_iic`, `axi_quad_spi`, SmartConnect) and custom companion IP (`dynamic_sdio`, audio TDM/I2S).
 - **Strict board/core separation:** All board-specific pins, buffers, and XDC constraints live in the top-level wrapper (`migen-soc/targets/stage3_ptv2_ip/`), keeping `ip_repo/dynamic_mcu_1.0/` portable across the Alchitry Pt V2 and other AMD 7-series / Zynq / Kria boards.
 - **Verified fallback ladder:** Earlier standalone stages (`stage0_minimal.py`, `stage1_ddr3.py`, `stage2_dma_jtag.py`) remain untouched as known-good fallbacks.
-- **Standing hardware rules:** All Pt V2 board loads are **SRAM-only** (`openFPGALoader --write-sram`; never flash unless explicitly requested), and every image/app blinks an onboard LED (`P19..W20`) at a clearly distinct rate.
+- **Standing hardware rules:** All Pt V2 board loads are **SRAM-only** (`openFPGALoader --write-sram`; never flash unless explicitly requested), and every image/app identifies itself on `led[0]` (`P19`) with N quick blinks followed by a 0.5 s off pause, repeating (Migen / `dynamic-mcu` uses N = 1).
 
 ---
 
@@ -28,7 +28,7 @@ Double-clicking `dynamic_mcu_0` in Vivado IP Integrator opens the 5-page `xgui` 
 | **2. CPU and Debug JTAG** | `ENABLE_JTAG` | `VexRiscv_Debug` (RV32IM, L1 I/D cache, hardware debug). External JTAG (`TCK` oversampled by `sys_clk`) connects through a JTAG-to-Wishbone bridge (TAP ID `0x10001fff`). |
 | **3. Memory / DDR3** | `ENABLE_DDR3` | LiteDRAM x16 DDR3 controller (256 MiB `MT41K128M16` @ 800 MT/s, 1:4 ratio, 16-byte DRAM word) + 8 KiB write-back L2 cache, 64 KiB ROM (LiteX BIOS), 32 KiB SRAM. |
 | **4. AXI and DMA Interfaces** | `ENABLE_S_AXI_DDR`, `S_AXI_DDR_DATA_WIDTH` (64/128), `S_AXI_DDR_ID_WIDTH`, `ENABLE_M_AXI_DP`, `ENABLE_AXIS_DMA`, `ENABLE_COPY_DMA` | MicroBlaze-style optional bus ports: 64-bit AXI4 slave to DDR3, 32-bit AXI4-Lite peripheral master, 32-bit AXI4-Stream DMA, and internal DDR3-to-DDR3 `LiteDRAMCopyDMA` with hardware cycle counter. |
-| **5. Peripherals** | `ENABLE_UART`, `ENABLE_GPIO`, `STAGE_ID` (default `8` = `1000`), `ENABLE_EXT_IRQ` | Mirrored 115200-baud UART (FTDI + CMSIS-DAP probe), 8-bit status LEDs (`leds[0]` 15 Hz heartbeat, `leds[1]` PLL lock, `leds[2]` DMA done, `leds[7:4]` CSR `leds_out`), and 8-bit active-high level `ext_irq[7:0]` (tied `0` if unconnected). |
+| **5. Peripherals** | `ENABLE_UART`, `ENABLE_GPIO`, `STAGE_ID` (default `8` = `1000`), `ENABLE_EXT_IRQ` | Mirrored 115200-baud UART (FTDI + CMSIS-DAP probe), 8-bit status LEDs (`leds[0]` LED ID: 1 quick 100 ms blink + 0.5 s off, repeating, `leds[1]` PLL lock, `leds[2]` DMA done, `leds[7:4]` CSR `leds_out`), and 8-bit active-high level `ext_irq[7:0]` (tied `0` if unconnected). |
 
 ---
 

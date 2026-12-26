@@ -33,7 +33,7 @@ proc init_gui { IPINST } {
   ipgui::add_param $IPINST -name "ENABLE_UART" -parent $pg_per -widget checkBox
   ipgui::add_param $IPINST -name "ENABLE_GPIO" -parent $pg_per -widget checkBox
   ipgui::add_param $IPINST -name "STAGE_ID" -parent $pg_per -widget textEdit
-  ipgui::add_static_text $IPINST -name "led_txt" -parent $pg_per -text "leds[0] 15 Hz heartbeat, leds[1] PLL lock, leds[2] copy DMA done, leds[3] spare, leds[7:4] STAGE_ID (leds[4] = LSB)."
+  ipgui::add_static_text $IPINST -name "led_txt" -parent $pg_per -text "leds[0] LED ID: 1 quick blink (100 ms) + 0.5 s off, repeating, leds[1] PLL lock, leds[2] copy DMA done, leds[3] spare, leds[7:4] STAGE_ID (leds[4] = LSB)."
   ipgui::add_param $IPINST -name "ENABLE_EXT_IRQ" -parent $pg_per -widget checkBox
   ipgui::add_static_text $IPINST -name "irq_txt" -parent $pg_per -text "8-bit active-high level-sensitive external interrupt bus ext_irq[7:0] (EventManager CSRs ext_irq_ev_status/pending/enable, tied 0 if unconnected)."
 }

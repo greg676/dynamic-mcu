@@ -834,7 +834,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>36681d52</spirit:value>
+            <spirit:value>97326c61</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -850,7 +850,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>36681d52</spirit:value>
+            <spirit:value>97326c61</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -864,7 +864,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>cf2a0932</spirit:value>
+            <spirit:value>ecd894b7</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -3510,14 +3510,14 @@
       <xilinx:vendorDisplayName>greg676</xilinx:vendorDisplayName>
       <xilinx:vendorURL>https://github.com/greg676/dynamic-mcu</xilinx:vendorURL>
       <xilinx:coreRevision>1</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-12-26T01:10:21Z</xilinx:coreCreationDateTime>
+      <xilinx:coreCreationDateTime>2026-12-26T02:51:54Z</xilinx:coreCreationDateTime>
     </xilinx:coreExtensions>
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2025.2</xilinx:xilinxVersion>
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="f42a1b45"/>
       <xilinx:checksum xilinx:scope="addressSpaces" xilinx:value="62a1d00f"/>
       <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="a8972720"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="1dbb8acc"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="b556d041"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="8de661e7"/>
       <xilinx:checksum xilinx:scope="hdlParameters" xilinx:value="0f400fe2"/>
       <xilinx:checksum xilinx:scope="parameters" xilinx:value="e2f9e00a"/>

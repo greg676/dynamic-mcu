@@ -8,7 +8,7 @@ board constraints. Every external connection is a logical port:
   ddram_*                        DDR3 device interface (7-series PHY inside the core)
   uart_tx / uart_rx              115200 console
   jtag_tck/tms/tdi/tdo           external JTAG debug (VexRiscvJTAGBridge)
-  leds[7:0]                      heartbeat / PLL lock / DMA done / 4-bit stage ID
+  leds[7:0]                      LED ID blinks / PLL lock / DMA done / 4-bit stage ID
   s_axi_ddr_*                    AXI4 slave  -> LiteDRAM (AMD AXI DMA etc.)
   m_axi_dp_*                     AXI4-Lite master, CPU window 0x80000000 + 64 MiB
   s_axis_*                       AXI4-Stream slave  -> DDR3 (stream writer DMA)
@@ -50,7 +50,12 @@ from vexriscv_jtag_bridge import VexRiscvJTAGBridge  # noqa: E402
 M_AXI_DP_BASE = 0x80000000
 M_AXI_DP_SIZE = 0x04000000
 MAIN_RAM_BASE = 0x40000000
-HEARTBEAT_HZ = 15.0
+# LED ID on leds[0]: N quick blinks, then a 0.5 s off pause, repeating.
+# Migen / dynamic-mcu uses N = 1 (100 ms on, 500 ms off, 600 ms period).
+LED_ID_BLINKS = 1
+LED_ID_ON_S = 0.100
+LED_ID_GAP_S = 0.100    # off time between blinks when N > 1
+LED_ID_PAUSE_S = 0.500  # off pause after the Nth blink
 
 
 # Configuration ------------------------------------------------------------------------------------
@@ -166,19 +171,50 @@ class CoreCRG(LiteXModule):
 
 # Status LEDs --------------------------------------------------------------------------------------
 
+class LedIdBlink(LiteXModule):
+    """LED ID pattern: n quick blinks (on_s on, gap_s off between blinks),
+    then pause_s off, repeating. Starts with the first blink on."""
+
+    def __init__(self, pad, sys_clk_freq, n=LED_ID_BLINKS,
+                 on_s=LED_ID_ON_S, gap_s=LED_ID_GAP_S, pause_s=LED_ID_PAUSE_S):
+        if n < 1:
+            raise ValueError("LED ID blink count must be >= 1")
+        on_cycles = max(1, int(round(sys_clk_freq * on_s)))
+        gap_cycles = max(1, int(round(sys_clk_freq * gap_s)))
+        pause_cycles = max(1, int(round(sys_clk_freq * pause_s)))
+        timer = Signal(max=max(on_cycles, gap_cycles, pause_cycles))
+        blinks = Signal(max=n + 1)
+        led = Signal()
+        self.comb += pad.eq(led)
+
+        def phase(cycles, *next_state):
+            return If(timer == cycles - 1, timer.eq(0), *next_state).Else(timer.eq(timer + 1))
+
+        ST_ON, ST_GAP, ST_PAUSE = 0, 1, 2
+        state = Signal(2, reset=ST_ON)
+        self.comb += led.eq(state == ST_ON)
+        self.sync += [
+            If(state == ST_ON,
+                phase(on_cycles,
+                    If(blinks == n - 1, state.eq(ST_PAUSE)).Else(state.eq(ST_GAP))),
+            ).Elif(state == ST_GAP,
+                phase(gap_cycles, blinks.eq(blinks + 1), state.eq(ST_ON)),
+            ).Else(
+                phase(pause_cycles, blinks.eq(0), state.eq(ST_ON)),
+            )
+        ]
+
+
 class StatusLEDs(LiteXModule):
-    """leds[0] 15 Hz heartbeat, leds[1] PLL lock, leds[2] DMA done, leds[3] spare,
+    """leds[0] LED ID (N quick blinks + 0.5 s off; N = 1 for dynamic-mcu),
+    leds[1] PLL lock, leds[2] DMA done, leds[3] spare,
     leds[7:4] stage ID (leds[4] = LSB). CSR out overrides leds[7:4]."""
 
     def __init__(self, pads, sys_clk_freq, stage_id, locked, dma_done):
         self.out = CSRStorage(4, reset=stage_id, name="out",
             description="Stage ID on leds[7:4] (bit 0 = leds[4]).")
-        toggle = int(round(sys_clk_freq / (2 * HEARTBEAT_HZ)))
-        counter = Signal(max=toggle)
-        hb = Signal()
-        self.sync += If(counter == toggle - 1, counter.eq(0), hb.eq(~hb)).Else(counter.eq(counter + 1))
+        self.led_id = LedIdBlink(pads[0], sys_clk_freq)
         self.comb += [
-            pads[0].eq(hb),
             pads[1].eq(locked),
             pads[2].eq(dma_done),
             pads[3].eq(0),

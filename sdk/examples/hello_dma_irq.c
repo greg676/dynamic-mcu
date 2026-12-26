@@ -95,7 +95,7 @@ int main(void) {
     dmcu_uart_putu32(g_ext_irq_count);
     dmcu_uart_puts("\n");
 
-    /* 4. Blink leds[7:4] at ~4 Hz (125 ms half-period) — distinct from 1 Hz / 5 Hz / 15 Hz */
+    /* 4. Blink leds[7:4] at ~4 Hz (125 ms half-period) — distinct from the leds[0] LED ID (1 quick blink + 0.5 s off) */
     dmcu_uart_puts("Blinking leds[7:4] at 4 Hz...\n");
     uint8_t phase = 0U;
     for (;;) {

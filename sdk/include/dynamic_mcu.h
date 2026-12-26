@@ -181,7 +181,7 @@ static inline void dmcu_identifier_read(char *buf, size_t max_len) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Status LEDs (leds[7:4]; leds[0]=15Hz hb, [1]=PLL, [2]=DMA done)            */
+/* Status LEDs (leds[7:4]; leds[0]=LED ID 1 blink + 0.5s off, [1]=PLL, [2]=DMA done)            */
 /* -------------------------------------------------------------------------- */
 
 static inline void dmcu_leds_set(uint8_t value) {

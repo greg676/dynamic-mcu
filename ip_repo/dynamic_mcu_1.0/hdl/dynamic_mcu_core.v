@@ -11,7 +11,7 @@
 // Device     : xc7a100t
 // Hierarchy  : disabled
 // LiteX sha1 : 95cb5ff
-// Date       : 2026-12-25 17:10:10
+// Date       : 2026-12-25 18:51:43
 //------------------------------------------------------------------------------
 
 `timescale 1ns / 1ps
@@ -241,18 +241,6 @@ DynamicMCUCore
 │    ├── [BB:ISERDESE2]
 │    ├── [BB:IDELAYE2]
 │    ├── [BB:IOBUF]
-│    ├── [BB:ISERDESE2]
-│    ├── [BB:IDELAYE2]
-│    ├── [BB:IOBUF]
-│    ├── [BB:OSERDESE2]
-│    ├── [BB:ISERDESE2]
-│    ├── [BB:IDELAYE2]
-│    ├── [BB:IOBUF]
-│    ├── [BB:OSERDESE2]
-│    ├── [BB:ISERDESE2]
-│    ├── [BB:IDELAYE2]
-│    ├── [BB:IOBUF]
-│    ├── [BB:OSERDESE2]
 │    ├── [BB:OSERDESE2]
 │    ├── [BB:ISERDESE2]
 │    ├── [BB:IDELAYE2]
@@ -285,6 +273,24 @@ DynamicMCUCore
 │    ├── [BB:ISERDESE2]
 │    ├── [BB:IDELAYE2]
 │    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:ISERDESE2]
+│    ├── [BB:IDELAYE2]
+│    ├── [BB:IOBUF]
+│    ├── [BB:OSERDESE2]
+│    ├── [BB:OSERDESE2]
 │    ├── [BB:OSERDESE2]
 │    ├── [BB:OBUFDS]
 │    ├── [BB:OSERDESE2]
@@ -308,9 +314,6 @@ DynamicMCUCore
 │    ├── [BB:OSERDESE2]
 │    ├── [BB:OSERDESE2]
 │    ├── [BB:OSERDESE2]
-│    ├── [BB:OSERDESE2]
-│    ├── [BB:OSERDESE2]
-│    ├── [BB:OSERDESE2]
 │    ├── [BB:IOBUFDS]
 │    ├── [BB:OSERDESE2]
 │    ├── [BB:IOBUFDS]
@@ -319,10 +322,7 @@ DynamicMCUCore
 │    ├── [BB:OSERDESE2]
 │    ├── [BB:OSERDESE2]
 │    ├── [BB:ISERDESE2]
-│    ├── [BB:IDELAYE2]
-│    ├── [BB:IOBUF]
-│    ├── [BB:OSERDESE2]
-│    └── [BB:ISERDESE2]
+│    └── [BB:OSERDESE2]
 ├── sdram (LiteDRAMCore)
 │    ├── dfii (DFIInjector)
 │    │    ├── pi0 (PhaseInjector)
@@ -516,6 +516,7 @@ DynamicMCUCore
 │                   └── fifo (SyncFIFO)
 ├── jtag_bridge (VexRiscvJTAGBridge)
 ├── leds (StatusLEDs)
+│    └── led_id (LedIdBlink)
 ├── ext_irq (ExternalIRQ)
 │    └── ev (EventManager)
 │         ├── eventsourcelevel_0 (EventSourceLevel) [Gen]
@@ -1173,19 +1174,6 @@ reg    [23:0] build_core_axis_dma_writer_sink_sink_payload_address = 24'd0;
 reg   [127:0] build_core_axis_dma_writer_sink_sink_payload_data = 128'd0;
 wire          build_core_axis_dma_writer_sink_sink_ready;
 reg           build_core_axis_dma_writer_sink_sink_valid = 1'd0;
-wire          build_core_bus_ack;
-reg    [29:0] build_core_bus_adr = 30'd0;
-reg     [1:0] build_core_bus_bte = 2'd0;
-reg     [2:0] build_core_bus_cti = 3'd0;
-reg           build_core_bus_cyc = 1'd0;
-wire   [31:0] build_core_bus_dat_r;
-reg    [31:0] build_core_bus_dat_w = 32'd0;
-wire          build_core_bus_err;
-reg     [3:0] build_core_bus_sel = 4'd0;
-reg           build_core_bus_stb = 1'd0;
-reg           build_core_bus_we = 1'd0;
-reg           build_core_busy = 1'd0;
-reg           build_core_bypass = 1'd0;
 wire          build_core_ce;
 wire          build_core_clkin_signal;
 wire          build_core_clkout0;
@@ -1194,13 +1182,9 @@ wire          build_core_clkout2;
 wire          build_core_clkout_buf0;
 wire          build_core_clkout_buf1;
 wire          build_core_clkout_buf2;
-reg           build_core_cmd_bit_data = 1'd0;
-reg           build_core_cmd_bit_last = 1'd0;
-reg           build_core_cmd_bit_valid = 1'd0;
 reg           build_core_cmd_done = 1'd0;
 reg           build_core_cmd_done_wishbone2axilite_next_value0 = 1'd0;
 reg           build_core_cmd_done_wishbone2axilite_next_value_ce0 = 1'd0;
-reg     [7:0] build_core_count = 8'd0;
 reg           build_core_data_done = 1'd0;
 reg           build_core_data_done_wishbone2axilite_next_value1 = 1'd0;
 reg           build_core_data_done_wishbone2axilite_next_value_ce1 = 1'd0;
@@ -1425,8 +1409,6 @@ reg           build_core_dma_writer_sink_sink_valid = 1'd0;
 reg     [5:0] build_core_dma_wrport_adr = 6'd0;
 wire  [129:0] build_core_dma_wrport_dat_w;
 wire          build_core_dma_wrport_we;
-reg    [31:0] build_core_dr_id = 32'd0;
-reg    [33:0] build_core_dr_rsp = 34'd0;
 reg           build_core_dynamicmcucore_aborted = 1'd0;
 reg           build_core_dynamicmcucore_aborted_litedramwishbone2native_next_value = 1'd0;
 reg           build_core_dynamicmcucore_aborted_litedramwishbone2native_next_value_ce = 1'd0;
@@ -3189,15 +3171,59 @@ wire          build_core_ext62;
 wire          build_core_ext70;
 wire          build_core_ext71;
 wire          build_core_ext72;
-wire          build_core_fall;
 reg           build_core_grant = 1'd0;
 reg           build_core_ic_reset = 1'd1;
-reg     [3:0] build_core_ir = 4'd1;
-reg     [3:0] build_core_ir_shift = 4'd0;
 wire          build_core_irq;
-reg    [21:0] build_core_leds_counter = 22'd0;
-reg           build_core_leds_hb = 1'd0;
+wire          build_core_jtag_bridge_bus_ack;
+reg    [29:0] build_core_jtag_bridge_bus_adr = 30'd0;
+reg     [1:0] build_core_jtag_bridge_bus_bte = 2'd0;
+reg     [2:0] build_core_jtag_bridge_bus_cti = 3'd0;
+reg           build_core_jtag_bridge_bus_cyc = 1'd0;
+wire   [31:0] build_core_jtag_bridge_bus_dat_r;
+reg    [31:0] build_core_jtag_bridge_bus_dat_w = 32'd0;
+wire          build_core_jtag_bridge_bus_err;
+reg     [3:0] build_core_jtag_bridge_bus_sel = 4'd0;
+reg           build_core_jtag_bridge_bus_stb = 1'd0;
+reg           build_core_jtag_bridge_bus_we = 1'd0;
+reg           build_core_jtag_bridge_busy = 1'd0;
+reg           build_core_jtag_bridge_bypass = 1'd0;
+reg           build_core_jtag_bridge_cmd_bit_data = 1'd0;
+reg           build_core_jtag_bridge_cmd_bit_last = 1'd0;
+reg           build_core_jtag_bridge_cmd_bit_valid = 1'd0;
+reg     [7:0] build_core_jtag_bridge_count = 8'd0;
+reg    [31:0] build_core_jtag_bridge_dr_id = 32'd0;
+reg    [33:0] build_core_jtag_bridge_dr_rsp = 34'd0;
+wire          build_core_jtag_bridge_fall;
+reg     [3:0] build_core_jtag_bridge_ir = 4'd1;
+reg     [3:0] build_core_jtag_bridge_ir_shift = 4'd0;
+reg    [31:0] build_core_jtag_bridge_mem_addr = 32'd0;
+reg    [31:0] build_core_jtag_bridge_mem_data = 32'd0;
+reg     [1:0] build_core_jtag_bridge_mem_size = 2'd0;
+reg           build_core_jtag_bridge_mem_start = 1'd0;
+reg           build_core_jtag_bridge_mem_wr = 1'd0;
+reg     [3:0] build_core_jtag_bridge_nxt = 4'd0;
+reg     [1:0] build_core_jtag_bridge_rd_lane = 2'd0;
+wire          build_core_jtag_bridge_rise;
+reg           build_core_jtag_bridge_rsp_capture = 1'd0;
+reg    [31:0] build_core_jtag_bridge_rsp_data = 32'd0;
+reg           build_core_jtag_bridge_rsp_error = 1'd0;
+reg           build_core_jtag_bridge_rsp_valid = 1'd0;
+reg     [3:0] build_core_jtag_bridge_sel = 4'd0;
+wire   [74:0] build_core_jtag_bridge_shifted;
+reg    [74:0] build_core_jtag_bridge_shreg = 75'd0;
+reg     [3:0] build_core_jtag_bridge_state = 4'd0;
+reg           build_core_jtag_bridge_tck_d = 1'd0;
+wire          build_core_jtag_bridge_tck_s;
+wire          build_core_jtag_bridge_tdi_s;
+reg           build_core_jtag_bridge_tdo_comb = 1'd0;
+reg           build_core_jtag_bridge_tdo_reg = 1'd0;
+wire          build_core_jtag_bridge_tms_s;
+reg    [31:0] build_core_jtag_bridge_wdata = 32'd0;
+reg           build_core_leds_blinks = 1'd0;
+wire          build_core_leds_led;
+reg     [1:0] build_core_leds_state = 2'd0;
 reg     [3:0] build_core_leds_storage = 4'd8;
+reg    [25:0] build_core_leds_timer = 26'd0;
 reg           build_core_leds_wr_stb = 1'd0;
 wire          build_core_locked0;
 wire          build_core_locked1;
@@ -3228,12 +3254,6 @@ wire   [31:0] build_core_m_axis_payload_data;
 wire    [3:0] build_core_m_axis_payload_keep;
 wire          build_core_m_axis_ready;
 wire          build_core_m_axis_valid;
-reg    [31:0] build_core_mem_addr = 32'd0;
-reg    [31:0] build_core_mem_data = 32'd0;
-reg     [1:0] build_core_mem_size = 2'd0;
-reg           build_core_mem_start = 1'd0;
-reg           build_core_mem_wr = 1'd0;
-reg     [3:0] build_core_nxt = 4'd0;
 wire          build_core_pending_rd_stb;
 reg     [7:0] build_core_pending_status = 8'd0;
 reg     [7:0] build_core_pending_wr_data = 8'd0;
@@ -3392,7 +3412,6 @@ wire   [15:0] build_core_port_port_wdata_payload_we;
 wire          build_core_port_port_wdata_ready;
 wire          build_core_port_port_wdata_valid;
 reg           build_core_power_down = 1'd0;
-reg     [1:0] build_core_rd_lane = 2'd0;
 wire          build_core_read_ar_first;
 wire          build_core_read_ar_last;
 wire    [3:0] build_core_read_ar_param_id;
@@ -3560,11 +3579,6 @@ wire          build_core_read_source_source_valid;
 reg     [1:0] build_core_request = 2'd0;
 wire          build_core_reset;
 reg     [3:0] build_core_reset_counter = 4'd15;
-wire          build_core_rise;
-reg           build_core_rsp_capture = 1'd0;
-reg    [31:0] build_core_rsp_data = 32'd0;
-reg           build_core_rsp_error = 1'd0;
-reg           build_core_rsp_valid = 1'd0;
 reg           build_core_s_axi_ddr_ar_first = 1'd0;
 reg           build_core_s_axi_ddr_ar_last = 1'd0;
 reg           build_core_s_axi_ddr_ar_param_dest = 1'd0;
@@ -3630,19 +3644,9 @@ wire   [31:0] build_core_s_axis_payload_data;
 wire    [3:0] build_core_s_axis_payload_keep;
 wire          build_core_s_axis_ready;
 wire          build_core_s_axis_valid;
-reg     [3:0] build_core_sel = 4'd0;
-wire   [74:0] build_core_shifted;
-reg    [74:0] build_core_shreg = 75'd0;
-reg     [3:0] build_core_state = 4'd0;
 wire          build_core_status_rd_stb;
 reg     [7:0] build_core_status_status = 8'd0;
 reg           build_core_status_wr_stb = 1'd0;
-reg           build_core_tck_d = 1'd0;
-wire          build_core_tck_s;
-wire          build_core_tdi_s;
-reg           build_core_tdo_comb = 1'd0;
-reg           build_core_tdo_reg = 1'd0;
-wire          build_core_tms_s;
 reg           build_core_wb_ack = 1'd0;
 wire   [29:0] build_core_wb_adr;
 wire    [1:0] build_core_wb_bte;
@@ -3654,7 +3658,6 @@ reg           build_core_wb_err = 1'd0;
 wire    [3:0] build_core_wb_sel;
 wire          build_core_wb_stb;
 wire          build_core_wb_we;
-reg    [31:0] build_core_wdata = 32'd0;
 wire          build_core_write_aw_first;
 wire          build_core_write_aw_last;
 wire    [3:0] build_core_write_aw_param_id;
@@ -4680,14 +4683,14 @@ assign builder_shared_cti = builder_rhs_self6;
 assign builder_shared_bte = builder_rhs_self7;
 assign build_core_dynamicmcucore_dynamicmcucore_ibus_ibus_dat_r = builder_shared_dat_r;
 assign build_core_dynamicmcucore_dynamicmcucore_dbus_dbus_dat_r = builder_shared_dat_r;
-assign build_core_bus_dat_r = builder_shared_dat_r;
+assign build_core_jtag_bridge_bus_dat_r = builder_shared_dat_r;
 assign build_core_dynamicmcucore_dynamicmcucore_ibus_ibus_ack = (builder_shared_ack & (builder_grant == 1'd0));
 assign build_core_dynamicmcucore_dynamicmcucore_dbus_dbus_ack = (builder_shared_ack & (builder_grant == 1'd1));
-assign build_core_bus_ack = (builder_shared_ack & (builder_grant == 2'd2));
+assign build_core_jtag_bridge_bus_ack = (builder_shared_ack & (builder_grant == 2'd2));
 assign build_core_dynamicmcucore_dynamicmcucore_ibus_ibus_err = (builder_shared_err & (builder_grant == 1'd0));
 assign build_core_dynamicmcucore_dynamicmcucore_dbus_dbus_err = (builder_shared_err & (builder_grant == 1'd1));
-assign build_core_bus_err = (builder_shared_err & (builder_grant == 2'd2));
-assign builder_request = {build_core_bus_cyc, build_core_dynamicmcucore_dynamicmcucore_dbus_dbus_cyc, build_core_dynamicmcucore_dynamicmcucore_ibus_ibus_cyc};
+assign build_core_jtag_bridge_bus_err = (builder_shared_err & (builder_grant == 2'd2));
+assign builder_request = {build_core_jtag_bridge_bus_cyc, build_core_dynamicmcucore_dynamicmcucore_dbus_dbus_cyc, build_core_dynamicmcucore_dynamicmcucore_ibus_ibus_cyc};
 always @(*) begin
     builder_slave_sel = 6'd0;
     builder_slave_sel[0] = (builder_shared_adr[29:6] == 24'hf00f00);
@@ -10955,107 +10958,108 @@ assign build_core_dma_syncfifo_dout = build_core_dma_rdport_dat_r;
 assign build_core_dma_rdport_re = build_core_dma_do_read;
 assign build_core_dma_syncfifo_writable = (build_core_dma_level0 != 7'd64);
 assign build_core_dma_syncfifo_readable = (build_core_dma_level0 != 1'd0);
-assign build_core_rise = (build_core_tck_s & (~build_core_tck_d));
-assign build_core_fall = ((~build_core_tck_s) & build_core_tck_d);
+assign build_core_jtag_bridge_rise = (build_core_jtag_bridge_tck_s & (~build_core_jtag_bridge_tck_d));
+assign build_core_jtag_bridge_fall = ((~build_core_jtag_bridge_tck_s) & build_core_jtag_bridge_tck_d);
 always @(*) begin
-    build_core_nxt = 4'd0;
-    case (build_core_state)
+    build_core_jtag_bridge_nxt = 4'd0;
+    case (build_core_jtag_bridge_state)
         1'd0: begin
-            build_core_nxt = (build_core_tms_s ? 1'd0 : 1'd1);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 1'd0 : 1'd1);
         end
         1'd1: begin
-            build_core_nxt = (build_core_tms_s ? 2'd2 : 1'd1);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 2'd2 : 1'd1);
         end
         2'd2: begin
-            build_core_nxt = (build_core_tms_s ? 4'd9 : 2'd3);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 4'd9 : 2'd3);
         end
         2'd3: begin
-            build_core_nxt = (build_core_tms_s ? 3'd5 : 3'd4);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 3'd5 : 3'd4);
         end
         3'd4: begin
-            build_core_nxt = (build_core_tms_s ? 3'd5 : 3'd4);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 3'd5 : 3'd4);
         end
         3'd5: begin
-            build_core_nxt = (build_core_tms_s ? 4'd8 : 3'd6);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 4'd8 : 3'd6);
         end
         3'd6: begin
-            build_core_nxt = (build_core_tms_s ? 3'd7 : 3'd6);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 3'd7 : 3'd6);
         end
         3'd7: begin
-            build_core_nxt = (build_core_tms_s ? 4'd8 : 3'd4);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 4'd8 : 3'd4);
         end
         4'd8: begin
-            build_core_nxt = (build_core_tms_s ? 2'd2 : 1'd1);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 2'd2 : 1'd1);
         end
         4'd9: begin
-            build_core_nxt = (build_core_tms_s ? 1'd0 : 4'd10);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 1'd0 : 4'd10);
         end
         4'd10: begin
-            build_core_nxt = (build_core_tms_s ? 4'd12 : 4'd11);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 4'd12 : 4'd11);
         end
         4'd11: begin
-            build_core_nxt = (build_core_tms_s ? 4'd12 : 4'd11);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 4'd12 : 4'd11);
         end
         4'd12: begin
-            build_core_nxt = (build_core_tms_s ? 4'd15 : 4'd13);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 4'd15 : 4'd13);
         end
         4'd13: begin
-            build_core_nxt = (build_core_tms_s ? 4'd14 : 4'd13);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 4'd14 : 4'd13);
         end
         4'd14: begin
-            build_core_nxt = (build_core_tms_s ? 4'd15 : 4'd11);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 4'd15 : 4'd11);
         end
         4'd15: begin
-            build_core_nxt = (build_core_tms_s ? 2'd2 : 1'd1);
+            build_core_jtag_bridge_nxt = (build_core_jtag_bridge_tms_s ? 2'd2 : 1'd1);
         end
     endcase
 end
 always @(*) begin
-    build_core_tdo_comb = 1'd0;
-    build_core_tdo_comb = build_core_bypass;
-    if ((build_core_state == 4'd11)) begin
-        build_core_tdo_comb = build_core_ir_shift[0];
+    build_core_jtag_bridge_tdo_comb = 1'd0;
+    build_core_jtag_bridge_tdo_comb = build_core_jtag_bridge_bypass;
+    if ((build_core_jtag_bridge_state == 4'd11)) begin
+        build_core_jtag_bridge_tdo_comb = build_core_jtag_bridge_ir_shift[0];
     end
-    if ((build_core_state == 3'd4)) begin
-        if ((build_core_ir == 1'd1)) begin
-            build_core_tdo_comb = build_core_dr_id[0];
+    if ((build_core_jtag_bridge_state == 3'd4)) begin
+        if ((build_core_jtag_bridge_ir == 1'd1)) begin
+            build_core_jtag_bridge_tdo_comb = build_core_jtag_bridge_dr_id[0];
         end else begin
-            if ((build_core_ir == 2'd3)) begin
-                build_core_tdo_comb = build_core_dr_rsp[0];
+            if ((build_core_jtag_bridge_ir == 2'd3)) begin
+                build_core_jtag_bridge_tdo_comb = build_core_jtag_bridge_dr_rsp[0];
             end else begin
-                build_core_tdo_comb = build_core_bypass;
+                build_core_jtag_bridge_tdo_comb = build_core_jtag_bridge_bypass;
             end
         end
     end
 end
-assign jtag_tdo = build_core_tdo_reg;
-assign build_core_shifted = {build_core_cmd_bit_data, build_core_shreg[74:1]};
+assign jtag_tdo = build_core_jtag_bridge_tdo_reg;
+assign build_core_jtag_bridge_shifted = {build_core_jtag_bridge_cmd_bit_data, build_core_jtag_bridge_shreg[74:1]};
 always @(*) begin
-    build_core_sel = 4'd0;
-    build_core_wdata = 32'd0;
-    case (build_core_mem_size)
+    build_core_jtag_bridge_sel = 4'd0;
+    build_core_jtag_bridge_wdata = 32'd0;
+    case (build_core_jtag_bridge_mem_size)
         1'd0: begin
-            build_core_sel = (build_core_mem_addr[1] ? (build_core_mem_addr[0] ? 4'd8 : 3'd4) : (build_core_mem_addr[0] ? 2'd2 : 1'd1));
-            build_core_wdata = {build_core_mem_data[7:0], build_core_mem_data[7:0], build_core_mem_data[7:0], build_core_mem_data[7:0]};
+            build_core_jtag_bridge_sel = (build_core_jtag_bridge_mem_addr[1] ? (build_core_jtag_bridge_mem_addr[0] ? 4'd8 : 3'd4) : (build_core_jtag_bridge_mem_addr[0] ? 2'd2 : 1'd1));
+            build_core_jtag_bridge_wdata = {build_core_jtag_bridge_mem_data[7:0], build_core_jtag_bridge_mem_data[7:0], build_core_jtag_bridge_mem_data[7:0], build_core_jtag_bridge_mem_data[7:0]};
         end
         1'd1: begin
-            build_core_sel = (build_core_mem_addr[1] ? 4'd12 : 2'd3);
-            build_core_wdata = {build_core_mem_data[15:0], build_core_mem_data[15:0]};
+            build_core_jtag_bridge_sel = (build_core_jtag_bridge_mem_addr[1] ? 4'd12 : 2'd3);
+            build_core_jtag_bridge_wdata = {build_core_jtag_bridge_mem_data[15:0], build_core_jtag_bridge_mem_data[15:0]};
         end
         default: begin
-            build_core_sel = 4'd15;
-            build_core_wdata = build_core_mem_data;
+            build_core_jtag_bridge_sel = 4'd15;
+            build_core_jtag_bridge_wdata = build_core_jtag_bridge_mem_data;
         end
     endcase
 end
 always @(*) begin
     leds = 8'd0;
-    leds[0] = build_core_leds_hb;
     leds[1] = build_core_locked0;
     leds[2] = build_core_dma_writer_litedramdmawriter_done_status;
     leds[3] = 1'd0;
     leds[7:4] = build_core_leds_storage;
+    leds[0] = build_core_leds_led;
 end
+assign build_core_leds_led = (build_core_leds_state == 1'd0);
 assign build_core_eventsourcelevel0_trigger = ext_irq[0];
 assign build_core_eventsourcelevel1_trigger = ext_irq[1];
 assign build_core_eventsourcelevel2_trigger = ext_irq[2];
@@ -12238,7 +12242,7 @@ always @(*) begin
             builder_rhs_self0 = build_core_dynamicmcucore_dynamicmcucore_dbus_dbus_adr;
         end
         default: begin
-            builder_rhs_self0 = build_core_bus_adr;
+            builder_rhs_self0 = build_core_jtag_bridge_bus_adr;
         end
     endcase
 end
@@ -12252,7 +12256,7 @@ always @(*) begin
             builder_rhs_self1 = build_core_dynamicmcucore_dynamicmcucore_dbus_dbus_dat_w;
         end
         default: begin
-            builder_rhs_self1 = build_core_bus_dat_w;
+            builder_rhs_self1 = build_core_jtag_bridge_bus_dat_w;
         end
     endcase
 end
@@ -12266,7 +12270,7 @@ always @(*) begin
             builder_rhs_self2 = build_core_dynamicmcucore_dynamicmcucore_dbus_dbus_sel;
         end
         default: begin
-            builder_rhs_self2 = build_core_bus_sel;
+            builder_rhs_self2 = build_core_jtag_bridge_bus_sel;
         end
     endcase
 end
@@ -12280,7 +12284,7 @@ always @(*) begin
             builder_rhs_self3 = build_core_dynamicmcucore_dynamicmcucore_dbus_dbus_cyc;
         end
         default: begin
-            builder_rhs_self3 = build_core_bus_cyc;
+            builder_rhs_self3 = build_core_jtag_bridge_bus_cyc;
         end
     endcase
 end
@@ -12294,7 +12298,7 @@ always @(*) begin
             builder_rhs_self4 = build_core_dynamicmcucore_dynamicmcucore_dbus_dbus_stb;
         end
         default: begin
-            builder_rhs_self4 = build_core_bus_stb;
+            builder_rhs_self4 = build_core_jtag_bridge_bus_stb;
         end
     endcase
 end
@@ -12308,7 +12312,7 @@ always @(*) begin
             builder_rhs_self5 = build_core_dynamicmcucore_dynamicmcucore_dbus_dbus_we;
         end
         default: begin
-            builder_rhs_self5 = build_core_bus_we;
+            builder_rhs_self5 = build_core_jtag_bridge_bus_we;
         end
     endcase
 end
@@ -12322,7 +12326,7 @@ always @(*) begin
             builder_rhs_self6 = build_core_dynamicmcucore_dynamicmcucore_dbus_dbus_cti;
         end
         default: begin
-            builder_rhs_self6 = build_core_bus_cti;
+            builder_rhs_self6 = build_core_jtag_bridge_bus_cti;
         end
     endcase
 end
@@ -12336,7 +12340,7 @@ always @(*) begin
             builder_rhs_self7 = build_core_dynamicmcucore_dynamicmcucore_dbus_dbus_bte;
         end
         default: begin
-            builder_rhs_self7 = build_core_bus_bte;
+            builder_rhs_self7 = build_core_jtag_bridge_bus_bte;
         end
     endcase
 end
@@ -13902,9 +13906,9 @@ assign builder_xilinxasyncresetsynchronizerimpl0_async_reset = (~build_core_lock
 assign builder_xilinxasyncresetsynchronizerimpl1_async_reset = (~build_core_locked1);
 assign builder_xilinxasyncresetsynchronizerimpl2_async_reset = (~build_core_locked1);
 assign build_core_dynamicmcucore_uart_core_rx_rx = builder_xilinxmultiregimpl01;
-assign build_core_tck_s = builder_xilinxmultiregimpl11;
-assign build_core_tms_s = builder_xilinxmultiregimpl21;
-assign build_core_tdi_s = builder_xilinxmultiregimpl31;
+assign build_core_jtag_bridge_tck_s = builder_xilinxmultiregimpl11;
+assign build_core_jtag_bridge_tms_s = builder_xilinxmultiregimpl21;
+assign build_core_jtag_bridge_tdi_s = builder_xilinxmultiregimpl31;
 
 
 //------------------------------------------------------------------------------
@@ -17277,93 +17281,117 @@ always @(posedge sys_clk_1) begin
             build_core_dma_level0 <= (build_core_dma_level0 - 1'd1);
         end
     end
-    build_core_tck_d <= build_core_tck_s;
-    build_core_cmd_bit_valid <= 1'd0;
-    build_core_rsp_capture <= 1'd0;
-    if (build_core_rise) begin
-        build_core_state <= build_core_nxt;
-        build_core_bypass <= build_core_tdi_s;
-        if ((build_core_state == 1'd0)) begin
-            build_core_ir <= 1'd1;
+    build_core_jtag_bridge_tck_d <= build_core_jtag_bridge_tck_s;
+    build_core_jtag_bridge_cmd_bit_valid <= 1'd0;
+    build_core_jtag_bridge_rsp_capture <= 1'd0;
+    if (build_core_jtag_bridge_rise) begin
+        build_core_jtag_bridge_state <= build_core_jtag_bridge_nxt;
+        build_core_jtag_bridge_bypass <= build_core_jtag_bridge_tdi_s;
+        if ((build_core_jtag_bridge_state == 1'd0)) begin
+            build_core_jtag_bridge_ir <= 1'd1;
         end
-        if ((build_core_state == 4'd10)) begin
-            build_core_ir_shift <= 1'd1;
+        if ((build_core_jtag_bridge_state == 4'd10)) begin
+            build_core_jtag_bridge_ir_shift <= 1'd1;
         end
-        if ((build_core_state == 4'd11)) begin
-            build_core_ir_shift <= {build_core_tdi_s, build_core_ir_shift[3:1]};
+        if ((build_core_jtag_bridge_state == 4'd11)) begin
+            build_core_jtag_bridge_ir_shift <= {build_core_jtag_bridge_tdi_s, build_core_jtag_bridge_ir_shift[3:1]};
         end
-        if ((build_core_state == 4'd15)) begin
-            build_core_ir <= build_core_ir_shift;
+        if ((build_core_jtag_bridge_state == 4'd15)) begin
+            build_core_jtag_bridge_ir <= build_core_jtag_bridge_ir_shift;
         end
-        if (((build_core_state == 2'd3) & (build_core_ir == 1'd1))) begin
-            build_core_dr_id <= 29'h10001fff;
+        if (((build_core_jtag_bridge_state == 2'd3) & (build_core_jtag_bridge_ir == 1'd1))) begin
+            build_core_jtag_bridge_dr_id <= 29'h10001fff;
         end
-        if (((build_core_state == 3'd4) & (build_core_ir == 1'd1))) begin
-            build_core_dr_id <= {build_core_tdi_s, build_core_dr_id[31:1]};
+        if (((build_core_jtag_bridge_state == 3'd4) & (build_core_jtag_bridge_ir == 1'd1))) begin
+            build_core_jtag_bridge_dr_id <= {build_core_jtag_bridge_tdi_s, build_core_jtag_bridge_dr_id[31:1]};
         end
-        if (((build_core_state == 2'd3) & (build_core_ir == 2'd3))) begin
-            build_core_rsp_capture <= 1'd1;
+        if (((build_core_jtag_bridge_state == 2'd3) & (build_core_jtag_bridge_ir == 2'd3))) begin
+            build_core_jtag_bridge_rsp_capture <= 1'd1;
         end
-        if (((build_core_state == 3'd4) & (build_core_ir == 2'd3))) begin
-            build_core_dr_rsp <= {build_core_tdi_s, build_core_dr_rsp[33:1]};
+        if (((build_core_jtag_bridge_state == 3'd4) & (build_core_jtag_bridge_ir == 2'd3))) begin
+            build_core_jtag_bridge_dr_rsp <= {build_core_jtag_bridge_tdi_s, build_core_jtag_bridge_dr_rsp[33:1]};
         end
-        if (((build_core_state == 3'd4) & (build_core_ir == 2'd2))) begin
-            build_core_cmd_bit_valid <= 1'd1;
-            build_core_cmd_bit_data <= build_core_tdi_s;
-            build_core_cmd_bit_last <= build_core_tms_s;
+        if (((build_core_jtag_bridge_state == 3'd4) & (build_core_jtag_bridge_ir == 2'd2))) begin
+            build_core_jtag_bridge_cmd_bit_valid <= 1'd1;
+            build_core_jtag_bridge_cmd_bit_data <= build_core_jtag_bridge_tdi_s;
+            build_core_jtag_bridge_cmd_bit_last <= build_core_jtag_bridge_tms_s;
         end
     end
-    if (build_core_fall) begin
-        build_core_tdo_reg <= build_core_tdo_comb;
+    if (build_core_jtag_bridge_fall) begin
+        build_core_jtag_bridge_tdo_reg <= build_core_jtag_bridge_tdo_comb;
     end
-    build_core_mem_start <= 1'd0;
-    if (build_core_cmd_bit_valid) begin
-        build_core_shreg <= build_core_shifted;
-        if (build_core_cmd_bit_last) begin
-            build_core_count <= 1'd0;
-            if (((build_core_count == 7'd74) & (build_core_shifted[7:0] == 1'd0))) begin
-                build_core_mem_start <= 1'd1;
-                build_core_mem_addr <= build_core_shifted[39:8];
-                build_core_mem_data <= build_core_shifted[71:40];
-                build_core_mem_wr <= build_core_shifted[72];
-                build_core_mem_size <= build_core_shifted[74:73];
+    build_core_jtag_bridge_mem_start <= 1'd0;
+    if (build_core_jtag_bridge_cmd_bit_valid) begin
+        build_core_jtag_bridge_shreg <= build_core_jtag_bridge_shifted;
+        if (build_core_jtag_bridge_cmd_bit_last) begin
+            build_core_jtag_bridge_count <= 1'd0;
+            if (((build_core_jtag_bridge_count == 7'd74) & (build_core_jtag_bridge_shifted[7:0] == 1'd0))) begin
+                build_core_jtag_bridge_mem_start <= 1'd1;
+                build_core_jtag_bridge_mem_addr <= build_core_jtag_bridge_shifted[39:8];
+                build_core_jtag_bridge_mem_data <= build_core_jtag_bridge_shifted[71:40];
+                build_core_jtag_bridge_mem_wr <= build_core_jtag_bridge_shifted[72];
+                build_core_jtag_bridge_mem_size <= build_core_jtag_bridge_shifted[74:73];
             end
         end else begin
-            if ((build_core_count != 8'hff)) begin
-                build_core_count <= (build_core_count + 1'd1);
+            if ((build_core_jtag_bridge_count != 8'hff)) begin
+                build_core_jtag_bridge_count <= (build_core_jtag_bridge_count + 1'd1);
             end
         end
     end
-    if (build_core_cmd_bit_valid) begin
-        build_core_rsp_valid <= 1'd0;
+    if (build_core_jtag_bridge_cmd_bit_valid) begin
+        build_core_jtag_bridge_rsp_valid <= 1'd0;
     end
-    if (build_core_rsp_capture) begin
-        build_core_dr_rsp <= {build_core_rsp_data, build_core_rsp_error, build_core_rsp_valid};
+    if (build_core_jtag_bridge_rsp_capture) begin
+        build_core_jtag_bridge_dr_rsp <= {build_core_jtag_bridge_rsp_data, build_core_jtag_bridge_rsp_error, build_core_jtag_bridge_rsp_valid};
     end
-    if ((build_core_mem_start & (~build_core_busy))) begin
-        build_core_busy <= 1'd1;
-        build_core_rd_lane <= build_core_mem_addr[1:0];
-        build_core_bus_cyc <= 1'd1;
-        build_core_bus_stb <= 1'd1;
-        build_core_bus_we <= build_core_mem_wr;
-        build_core_bus_adr <= build_core_mem_addr[31:2];
-        build_core_bus_dat_w <= build_core_wdata;
-        build_core_bus_sel <= build_core_sel;
+    if ((build_core_jtag_bridge_mem_start & (~build_core_jtag_bridge_busy))) begin
+        build_core_jtag_bridge_busy <= 1'd1;
+        build_core_jtag_bridge_rd_lane <= build_core_jtag_bridge_mem_addr[1:0];
+        build_core_jtag_bridge_bus_cyc <= 1'd1;
+        build_core_jtag_bridge_bus_stb <= 1'd1;
+        build_core_jtag_bridge_bus_we <= build_core_jtag_bridge_mem_wr;
+        build_core_jtag_bridge_bus_adr <= build_core_jtag_bridge_mem_addr[31:2];
+        build_core_jtag_bridge_bus_dat_w <= build_core_jtag_bridge_wdata;
+        build_core_jtag_bridge_bus_sel <= build_core_jtag_bridge_sel;
     end
-    if ((build_core_busy & (build_core_bus_ack | build_core_bus_err))) begin
-        build_core_busy <= 1'd0;
-        build_core_bus_cyc <= 1'd0;
-        build_core_bus_stb <= 1'd0;
-        build_core_bus_we <= 1'd0;
-        build_core_rsp_valid <= 1'd1;
-        build_core_rsp_error <= build_core_bus_err;
-        build_core_rsp_data <= (build_core_bus_dat_r >>> (build_core_rd_lane * 4'd8));
+    if ((build_core_jtag_bridge_busy & (build_core_jtag_bridge_bus_ack | build_core_jtag_bridge_bus_err))) begin
+        build_core_jtag_bridge_busy <= 1'd0;
+        build_core_jtag_bridge_bus_cyc <= 1'd0;
+        build_core_jtag_bridge_bus_stb <= 1'd0;
+        build_core_jtag_bridge_bus_we <= 1'd0;
+        build_core_jtag_bridge_rsp_valid <= 1'd1;
+        build_core_jtag_bridge_rsp_error <= build_core_jtag_bridge_bus_err;
+        build_core_jtag_bridge_rsp_data <= (build_core_jtag_bridge_bus_dat_r >>> (build_core_jtag_bridge_rd_lane * 4'd8));
     end
-    if ((build_core_leds_counter == 22'd3333332)) begin
-        build_core_leds_counter <= 1'd0;
-        build_core_leds_hb <= (~build_core_leds_hb);
+    if ((build_core_leds_state == 1'd0)) begin
+        if ((build_core_leds_timer == 24'd9999999)) begin
+            build_core_leds_timer <= 1'd0;
+            if ((build_core_leds_blinks == 1'd0)) begin
+                build_core_leds_state <= 2'd2;
+            end else begin
+                build_core_leds_state <= 1'd1;
+            end
+        end else begin
+            build_core_leds_timer <= (build_core_leds_timer + 1'd1);
+        end
     end else begin
-        build_core_leds_counter <= (build_core_leds_counter + 1'd1);
+        if ((build_core_leds_state == 1'd1)) begin
+            if ((build_core_leds_timer == 24'd9999999)) begin
+                build_core_leds_timer <= 1'd0;
+                build_core_leds_blinks <= (build_core_leds_blinks + 1'd1);
+                build_core_leds_state <= 1'd0;
+            end else begin
+                build_core_leds_timer <= (build_core_leds_timer + 1'd1);
+            end
+        end else begin
+            if ((build_core_leds_timer == 26'd49999999)) begin
+                build_core_leds_timer <= 1'd0;
+                build_core_leds_blinks <= 1'd0;
+                build_core_leds_state <= 1'd0;
+            end else begin
+                build_core_leds_timer <= (build_core_leds_timer + 1'd1);
+            end
+        end
     end
     builder_wishbone2csr_state <= builder_wishbone2csr_next_state;
     if (builder_interface1_dat_w_wishbone2csr_next_value_ce0) begin
@@ -18332,37 +18360,38 @@ always @(posedge sys_clk_1) begin
         build_core_dma_status <= 32'd0;
         build_core_dma_wr_stb <= 1'd0;
         build_core_dma_running <= 1'd0;
-        build_core_bus_cyc <= 1'd0;
-        build_core_bus_stb <= 1'd0;
-        build_core_bus_we <= 1'd0;
-        build_core_tck_d <= 1'd0;
-        build_core_state <= 4'd0;
-        build_core_ir <= 4'd1;
-        build_core_ir_shift <= 4'd0;
-        build_core_bypass <= 1'd0;
-        build_core_dr_id <= 32'd0;
-        build_core_dr_rsp <= 34'd0;
-        build_core_cmd_bit_valid <= 1'd0;
-        build_core_cmd_bit_data <= 1'd0;
-        build_core_cmd_bit_last <= 1'd0;
-        build_core_rsp_capture <= 1'd0;
-        build_core_tdo_reg <= 1'd0;
-        build_core_shreg <= 75'd0;
-        build_core_count <= 8'd0;
-        build_core_mem_start <= 1'd0;
-        build_core_mem_addr <= 32'd0;
-        build_core_mem_data <= 32'd0;
-        build_core_mem_wr <= 1'd0;
-        build_core_mem_size <= 2'd0;
-        build_core_rsp_valid <= 1'd0;
-        build_core_rsp_error <= 1'd0;
-        build_core_rsp_data <= 32'd0;
-        build_core_busy <= 1'd0;
-        build_core_rd_lane <= 2'd0;
+        build_core_jtag_bridge_bus_cyc <= 1'd0;
+        build_core_jtag_bridge_bus_stb <= 1'd0;
+        build_core_jtag_bridge_bus_we <= 1'd0;
+        build_core_jtag_bridge_tck_d <= 1'd0;
+        build_core_jtag_bridge_state <= 4'd0;
+        build_core_jtag_bridge_ir <= 4'd1;
+        build_core_jtag_bridge_ir_shift <= 4'd0;
+        build_core_jtag_bridge_bypass <= 1'd0;
+        build_core_jtag_bridge_dr_id <= 32'd0;
+        build_core_jtag_bridge_dr_rsp <= 34'd0;
+        build_core_jtag_bridge_cmd_bit_valid <= 1'd0;
+        build_core_jtag_bridge_cmd_bit_data <= 1'd0;
+        build_core_jtag_bridge_cmd_bit_last <= 1'd0;
+        build_core_jtag_bridge_rsp_capture <= 1'd0;
+        build_core_jtag_bridge_tdo_reg <= 1'd0;
+        build_core_jtag_bridge_shreg <= 75'd0;
+        build_core_jtag_bridge_count <= 8'd0;
+        build_core_jtag_bridge_mem_start <= 1'd0;
+        build_core_jtag_bridge_mem_addr <= 32'd0;
+        build_core_jtag_bridge_mem_data <= 32'd0;
+        build_core_jtag_bridge_mem_wr <= 1'd0;
+        build_core_jtag_bridge_mem_size <= 2'd0;
+        build_core_jtag_bridge_rsp_valid <= 1'd0;
+        build_core_jtag_bridge_rsp_error <= 1'd0;
+        build_core_jtag_bridge_rsp_data <= 32'd0;
+        build_core_jtag_bridge_busy <= 1'd0;
+        build_core_jtag_bridge_rd_lane <= 2'd0;
         build_core_leds_storage <= 4'd8;
         build_core_leds_wr_stb <= 1'd0;
-        build_core_leds_counter <= 22'd0;
-        build_core_leds_hb <= 1'd0;
+        build_core_leds_timer <= 26'd0;
+        build_core_leds_blinks <= 1'd0;
+        build_core_leds_state <= 2'd0;
         build_core_status_wr_stb <= 1'd0;
         build_core_pending_wr_stb <= 1'd0;
         build_core_pending_wr_data <= 8'd0;
@@ -22083,5 +22112,5 @@ FDPE #(
 endmodule
 
 // -----------------------------------------------------------------------------
-//  Auto-Generated by LiteX on 2026-12-25 17:10:12.
+//  Auto-Generated by LiteX on 2026-12-25 18:51:44.
 //------------------------------------------------------------------------------
